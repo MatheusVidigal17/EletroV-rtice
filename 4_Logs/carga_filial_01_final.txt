@@ -1,0 +1,255 @@
+﻿Empresa 99 / Filial 01 - GRAVAÇÃO - 30/12/26 13:49:03
+Pasta: \eletrovertice\dados\
+
+=== CT1 ===
+AVISO: CT1_DESC01 cortado em 40: Almoxarifado de EPIs e materiais de segurança
+AVISO: CT1_DESC01 cortado em 40: Retenções sofridas a compensar (IRRF e CSLL)
+AVISO: CT1_DESC01 cortado em 40: Tributos sobre faturamento antecipado a apropriar
+AVISO: CT1_DESC01 cortado em 40: Salário-família e salário-maternidade a compensar
+AVISO: CT1_DESC01 cortado em 40: Receita de serviços de engenharia/projetos
+AVISO: CT1_DESC01 cortado em 40: Receita de serviços de instalação/manutenção
+AVISO: CT1_DESC01 cortado em 40: Custo dos produtos e mercadorias vendidos
+AVISO: CT1_DESC01 cortado em 40: Equipamentos e depreciação alocados a contratos
+AVISO: CT1_DESC01 cortado em 40: Despesas administrativas, comerciais e gerais
+Incluídos: 0 | Já existiam: 107 | Erros: 0
+
+=== CTT ===
+AVISO: CTT_DESC01 cortado em 40: Almoxarifado de Matéria-Prima - Cariacica
+AVISO: CTT_DESC01 cortado em 40: Almoxarifado de Produto/Expedição - Cariacica
+AVISO: CTT_DESC01 cortado em 40: Engenharia Corporativa e Projetos (fam. 40)
+AVISO: CTT_DESC01 cortado em 40: Almoxarifado de Matéria-Prima - Joinville
+AVISO: CTT_DESC01 cortado em 40: Almoxarifado de Produto Acabado - Joinville
+AVISO: CTT_DESC01 cortado em 40: Faturamento e Apoio Comercial - Joinville
+AVISO: CTT_DESC01 cortado em 40: Suporte Técnico de Engenharia - Joinville (fam. 40)
+AVISO: CTT_DESC01 cortado em 40: Qualidade e Inspeção de Recebimento - Guarulhos
+AVISO: CTT_DESC01 cortado em 40: Manutenção de Ativos Logísticos - Guarulhos
+AVISO: CTT_DESC01 cortado em 40: Coordenação de Projetos e Serviços - Guarulhos (fam. 40)
+Incluídos: 0 | Já existiam: 52 | Erros: 0
+
+=== CTD ===
+Incluídos: 0 | Já existiam: 15 | Erros: 0
+
+=== SED ===
+AVISO: campo ED_CCOBRG não existe e será ignorado.
+AVISO: ED_DESCRIC cortado em 30: RECEBIMENTO DE VENDA DE PRODUTO
+AVISO: ED_DESCRIC cortado em 30: RECEBIMENTO DE SERVICO OU CONTRATO
+AVISO: ED_DESCRIC cortado em 30: PAGAMENTO DE FORNECEDOR DE MATERIA PRIMA E REVENDA
+AVISO: ED_DESCRIC cortado em 30: PAGAMENTO DE FORNECEDOR DE SERVICO
+AVISO: ED_DESCRIC cortado em 30: DESPESAS COMERCIAIS E MARKETING
+AVISO: ED_DESCRIC cortado em 30: RECEITAS E DESPESAS FINANCEIRAS
+AVISO: ED_DESCRIC cortado em 30: AQUISICAO DE IMOBILIZADO E INTANGIVEL
+AVISO: ED_DESCRIC cortado em 30: VENDA DE ATIVO E OUTRAS ENTRADAS
+Incluídos: 0 | Já existiam: 12 | Erros: 0
+
+=== SA6 ===
+Incluídos: 0 | Já existiam: 2 | Erros: 0
+
+=== SE4 ===
+AVISO: E4_DESCRI cortado em 15: A VISTA CONTRA ENTREGA
+AVISO: E4_DESCRI cortado em 15: PIX OU CARTAO ECOMMERCE D1
+AVISO: E4_DESCRI cortado em 15: 28 DIAS DA EMISSAO
+AVISO: E4_DESCRI cortado em 15: 30 DIAS DA EMISSAO
+AVISO: E4_DESCRI cortado em 15: 45 DIAS DA EMISSAO
+AVISO: E4_DESCRI cortado em 15: EMPENHO ORGAO PUBLICO 30 DDL
+AVISO: E4_DESCRI cortado em 15: ANTECIPADO VENDA ENTREGA FUTURA
+Incluídos: 0 | Já existiam: 10 | Erros: 0
+
+=== SA1 ===
+Incluídos: 0 | Já existiam: 30 | Erros: 0
+
+=== SA2 ===
+Incluídos: 0 | Já existiam: 25 | Erros: 0
+
+=== SA4 ===
+AVISO: A4_NREDUZ cortado em 15: EXPRESSO SUL FIC
+AVISO: A4_NREDUZ cortado em 15: VALE MINEIRO FIC
+Incluídos: 0 | Já existiam: 6 | Erros: 0
+
+=== CADASTROS DE APOIO ===
+Já existia: NNR 01
+Já existia: SAH CJ
+Já existia: SAH PR
+Já existia: SAH RL
+Já existia: SYD 85395100
+Já existia: SYD 85395200
+Já existia: SYD 94051190
+Já existia: SYD 94054200
+Já existia: SX5-02 EP
+
+=== SB1 ===
+Incluídos: 0 | Já existiam: 45 | Erros: 0
+
+=== SF4 ===
+Incluídos: 0 | Já existiam: 50 | Erros: 0
+
+=== SH1 ===
+AVISO: H1_DESCRI cortado em 30: CABINE PINTURA ELETROSTATICA ES
+AVISO: H1_DESCRI cortado em 30: USINAGEM E DOBRA BARRAMENTO COBRE ES
+AVISO: H1_DESCRI cortado em 30: BANCADA MONTAGEM ELETROMECANICA ES
+AVISO: H1_DESCRI cortado em 30: LABORATORIO ENSAIO ELETRICO E HI-POT ES
+AVISO: H1_DESCRI cortado em 30: EXPEDICAO E EMBALAGEM INDUSTRIAL ES
+Incluídos: 0 | Já existiam: 7 | Erros: 0
+
+=== SG1 ===
+Incluídos: 0 | Já existiam: 24 | Erros: 0
+
+=== SG2 ===
+Incluídos: 0 | Já existiam: 15 | Erros: 0
+
+=== RCE ===
+AVISO: campo RCE_DIAS não existe e será ignorado.
+AVISO: RCE_DESCRI cortado em 40: SINDICATO DOS METALURGICOS DO ESPIRITO SANTO FIC
+AVISO: RCE_DESCRI cortado em 40: SINDICATO DOS METALURGICOS DE JOINVILLE E REGIAO FIC
+AVISO: RCE_DESCRI cortado em 40: SINDICATO DOS EMPREGADOS NO COMERCIO E LOGISTICA DE GUARULHOS FIC
+AVISO: RCE_DESCRI cortado em 40: SINDICATO DOS ENGENHEIROS E TECNICOS INDUSTRIAIS FIC
+Incluídos: 0 | Já existiam: 4 | Erros: 0
+
+=== SR6 ===
+AVISO: campo R6_HRDIA não existe e será ignorado.
+AVISO: campo R6_HRSEM não existe e será ignorado.
+Incluídos: 0 | Já existiam: 4 | Erros: 0
+
+=== JORNADA DOS TURNOS (SR6) ===
+Completado: 001 R6_ESNOTU=2 R6_TPJORN=04 R6_TPJOR1=4 
+Completado: 002 R6_ESNOTU=2 R6_TPJORN=04 R6_TPJOR1=4 
+Completado: 003 R6_ESNOTU=1 R6_TPJORN=04 R6_TPJOR1=4 
+Completado: 004 R6_ESNOTU=2 R6_TPJORN=04 R6_TPJOR1=4 
+Completados: 4
+
+=== SRJ ===
+AVISO: RJ_DESC cortado em 20: GERENTE DE UNIDADE E OPERACOES
+AVISO: RJ_DESC cortado em 20: COORDENADOR CONTABIL E FISCAL
+AVISO: RJ_DESC cortado em 20: ANALISTA CONTABIL E FISCAL
+AVISO: RJ_DESC cortado em 20: ANALISTA DE RECURSOS HUMANOS E DP
+AVISO: RJ_DESC cortado em 20: ANALISTA DE TECNOLOGIA DA INFORMACAO
+AVISO: RJ_DESC cortado em 20: COMPRADOR TECNICO E SUPRIMENTOS
+AVISO: RJ_DESC cortado em 20: ENGENHEIRO ELETRICISTA DE PROJETOS
+AVISO: RJ_DESC cortado em 20: TECNICO ELETROTECNICO DE CAMPO
+AVISO: RJ_DESC cortado em 20: TECNICO EM SEGURANCA DO TRABALHO SESMT
+AVISO: RJ_DESC cortado em 20: SUPERVISOR DE PRODUCAO INDUSTRIAL
+AVISO: RJ_DESC cortado em 20: MONTADOR DE PAINEIS E QUADROS ELETRICOS
+AVISO: RJ_DESC cortado em 20: OPERADOR DE CORTE E DOBRA CNC
+AVISO: RJ_DESC cortado em 20: MONTADOR DE LUMINARIAS LED
+AVISO: RJ_DESC cortado em 20: INSPETOR DE QUALIDADE INDUSTRIAL
+AVISO: RJ_DESC cortado em 20: OPERADOR DE EMPILHADEIRA E LOGISTICA
+AVISO: RJ_DESC cortado em 20: ANALISTA COMERCIAL E ECOMMERCE
+Incluídos: 0 | Já existiam: 18 | Erros: 0
+
+=== SRV ===
+AVISO: RV_DESC cortado em 20: HORAS NORMAIS TRABALHADAS
+AVISO: RV_DESC cortado em 20: REPOUSO SEMANAL REMUNERADO DSR
+AVISO: RV_DESC cortado em 20: ADICIONAL NOTURNO 20 POR CENTO
+AVISO: RV_DESC cortado em 20: REFLEXO ADICIONAL NOTURNO SOBRE DSR
+AVISO: RV_DESC cortado em 20: HORA EXTRA 50 POR CENTO
+AVISO: RV_DESC cortado em 20: HORA EXTRA 100 POR CENTO
+AVISO: RV_DESC cortado em 20: REFLEXO HORAS EXTRAS SOBRE DSR
+AVISO: RV_DESC cortado em 20: ADICIONAL INSALUBRIDADE GRAU MEDIO 20 POR CENTO
+AVISO: RV_DESC cortado em 20: ADICIONAL PERICULOSIDADE ELETRICIDADE 30 POR CENTO
+AVISO: RV_DESC cortado em 20: FERIAS GOZADAS NO MES
+AVISO: RV_DESC cortado em 20: ADICIONAL UM TERCO CONSTITUCIONAL DE FERIAS
+AVISO: RV_DESC cortado em 20: ABONO PECUNIARIO DE FERIAS
+AVISO: RV_DESC cortado em 20: UM TERCO SOBRE ABONO PECUNIARIO DE FERIAS
+AVISO: RV_DESC cortado em 20: PRIMEIRA PARCELA DECIMO TERCEIRO SALARIO
+AVISO: RV_DESC cortado em 20: SEGUNDA PARCELA DECIMO TERCEIRO SALARIO
+AVISO: RV_DESC cortado em 20: DIFERENCA DECIMO TERCEIRO SALARIO VARIAVEIS
+AVISO: RV_DESC cortado em 20: VALE TRANSPORTE CONCEDIDO INDENIZATORIO
+AVISO: RV_DESC cortado em 20: VALE REFEICAO E ALIMENTACAO PAT
+AVISO: RV_DESC cortado em 20: AUXILIO CRECHE INDENIZATORIO
+AVISO: RV_DESC cortado em 20: SALARIO FAMILIA COTA LEGAL
+AVISO: RV_DESC cortado em 20: SALARIO MATERNIDADE AFASTAMENTO
+AVISO: RV_DESC cortado em 20: DESCONTO INSS SEGURADO FOLHA
+AVISO: RV_DESC cortado em 20: DESCONTO INSS SOBRE DECIMO TERCEIRO
+AVISO: RV_DESC cortado em 20: DESCONTO PENSAO ALIMENTICIA JUDICIAL
+AVISO: RV_DESC cortado em 20: DESCONTO ADIANTAMENTO SALARIAL QUINZENAL
+AVISO: RV_DESC cortado em 20: DESCONTO VALE TRANSPORTE COTA EMPREGADO 6 POR CENTO
+AVISO: RV_DESCDET cortado em 50: DESCONTO VALE TRANSPORTE COTA EMPREGADO 6 POR CENTO
+AVISO: RV_DESC cortado em 20: DESCONTO COPARTICIPACAO PLANO ASSISTENCIAL
+AVISO: RV_DESC cortado em 20: DESCONTO PRIMEIRA PARCELA DECIMO TERCEIRO PAGA
+AVISO: RV_DESC cortado em 20: BASE CALCULO FGTS MENSAL
+AVISO: RV_DESC cortado em 20: BASE CALCULO IRRF MENSAL
+AVISO: RV_DESC cortado em 20: FGTS MENSAL 8 POR CENTO DEPOSITADO
+AVISO: RV_DESC cortado em 20: PROVISAO MENSAL DECIMO TERCEIRO SALARIO
+Incluídos: 0 | Já existiam: 49 | Erros: 0
+
+=== SRA ===
+AVISO: RA_NOME cortado em 30: HENRIQUE MONTEIRO VASCONCELOS FIC
+Incluídos: 0 | Já existiam: 14 | Erros: 0
+
+=== SRB ===
+Opções RB_TIPIR: 1=s/Lim.Idade;2=Ate 21 Anos;3=Ate 24 Anos;4=Nao é Dep.
+Opções RB_TIPSF: 1=s/Lim.Idade;2=Ate 14 Anos;3=Nao é Dependente
+Incluídos: 0 | Já existiam: 8 | Erros: 0
+
+=== PARÂMETROS DA ETAPA 4 ===
+Data base: 30/12/26
+MV_ULMES: 01/01/97
+MV_DATAFIN: 01/01/80
+MV_ULTDEPR: 01/01/80
+MV_ATFMOED: 1
+Calendário contábil: 02  período 05 situação 1
+
+=== SB9 ===
+Índice 1: B9_FILIAL+B9_COD+B9_LOCAL+DTOS(B9_DATA)
+Incluídos: 0 | Já existiam: 15 | Erros: 0
+
+=== CONFERÊNCIA DO ESTOQUE (SB9 x SB2) ===
+Conferem: 15 | Diferenças: 0
+
+=== SE1 ===
+Índice 1: E1_FILIAL+E1_PREFIXO+E1_NUM+E1_PARCELA+E1_TIPO
+Incluídos: 0 | Já existiam: 4 | Erros: 0
+
+=== SE2 ===
+Índice 1: E2_FILIAL+E2_PREFIXO+E2_NUM+E2_PARCELA+E2_TIPO+E2_FORNECE+E2_LOJA
+Incluídos: 0 | Já existiam: 4 | Erros: 0
+
+=== SALDO DOS BANCOS (SE5) ===
+Já existia: banco 901
+Já existia: banco 902
+
+=== SN1 ===
+Índice 1: N1_FILIAL+N1_CBASE+N1_ITEM
+Incluídos: 0 | Já existiam: 4 | Erros: 0
+
+=== CT2 ===
+AVISO: 5 linhas do lote 008854 (EV04 BELEM) ficaram de fora.
+ATENÇÃO: obrigatório sem dado no CSV: CT2_DTLP
+Índice 1: CT2_FILIAL+DTOS(CT2_DATA)+CT2_LOTE+CT2_SBLOTE+CT2_DOC+CT2_LINHA+CT2_TPSALD+CT2_EMPORI+CT2_FILORI+CT2_MOEDLC
+Incluídos: 0 | Já existiam: 17 | Erros: 0
+
+=== PERÍODOS DE CÁLCULO DA FOLHA (RCH) ===
+ATENÇÃO: não há períodos de 2027 para o processo 00001.
+
+=== SRF ===
+Índice 1: RF_FILIAL+RF_MAT+DTOS(RF_DATABAS)+RF_PD
+Incluídos: 0 | Já existiam: 14 | Erros: 0
+
+=== PERÍODOS DE FÉRIAS DA ADMISSÃO (SRF) ===
+Excluídos: 0
+
+=== SRD ===
+Índice 1: RD_FILIAL+RD_MAT+RD_DATARQ+RD_PD+RD_SEMANA+RD_SEQ+RD_CC+RD_PROCES
+Incluídos: 0 | Já existiam: 420 | Erros: 0
+
+=== TN0 ===
+AVISO: campo TN0_DESAGE não existe e será ignorado.
+AVISO: campo TNE_NOME não existe e será ignorado.
+AVISO: campo TN0_INSALU não existe e será ignorado.
+AVISO: campo TN0_PERICU não existe e será ignorado.
+Índice 1: TN0_FILIAL+TN0_NUMRIS
+Incluídos: 0 | Já existiam: 6 | Erros: 0
+
+=== TN3 ===
+Índice 1: TN3_FILIAL+TN3_FORNEC+TN3_LOJA+TN3_CODEPI+TN3_NUMCAP
+Incluídos: 0 | Já existiam: 4 | Erros: 0
+
+=== ASO (TMY) ===
+Tabela SX5-P1: 1=Medico Trab; 2=Enfermeiro Trab; 3=Auxiliar Enferm Trab; 4=Eng Seg Trab; 5=Tec Seg Trab; 6=Medico; 7=Enfermeiro; 8=Aux Enferm; 9=Tec de Enfermagem do Trab; A=Fisioterapeuta; B=Outros; C=Médico Terceiro; 
+Incluídos: 0 | Já existiam: 14 | Erros: 0
+
+=== TREINAMENTOS DE NR (RA4) ===
+Tabela SX5-R1: 001=Tecnica; 
+Tabela SX5-R5: A=Ano(s); D=Dia(s); H=Hora(s); M=Mes(es); 
+Tabela SX5-R6: C=Curso; E=Evento; L=E-Learning; P=Palestra; S=Seminario; 
+Incluídos: 0 | Já existiam: 9 | Erros: 0
+Log salvo no servidor em \eletrovertice\carga_20261230_134925.log

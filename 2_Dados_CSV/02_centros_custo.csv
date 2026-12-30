@@ -1,0 +1,53 @@
+﻿CTT_FILIAL;CTT_CUSTO;CTT_DESC01;CTT_CLASSE;CTT_BLOQ
+;011001;Diretoria Executiva;2;2
+;011002;Financeiro Corporativo;2;2
+;011003;Contabilidade;2;2
+;011004;Fiscal;2;2
+;011005;Recursos Humanos;2;2
+;011006;Departamento Pessoal;2;2
+;011007;Tecnologia da Informação;2;2
+;011008;Jurídico;2;2
+;011009;Compras Corporativas;2;2
+;011011;Auditoria Interna;2;2
+;011012;SESMT Corporativo;2;2
+;012001;Produção de Quadros Elétricos;2;2
+;012002;Produção de Painéis Elétricos;2;2
+;012101;PCP - Cariacica;2;2
+;012201;Almoxarifado de Matéria-Prima - Cariacica;2;2
+;012202;Almoxarifado de Produto/Expedição - Cariacica;2;2
+;012301;Qualidade Industrial - Cariacica;2;2
+;012401;Manutenção Industrial - Cariacica;2;2
+;013001;Comercial e Faturamento - Cariacica;2;2
+;014001;Engenharia Corporativa e Projetos (fam. 40);2;2
+;021001;Gerência e Governança Local - Joinville;2;2
+;021002;Apoio Financeiro - Joinville;2;2
+;021003;Apoio Contábil e Fiscal - Joinville;2;2
+;021004;Compras e Suprimentos - Joinville;2;2
+;021005;RH e DP Local - Joinville;2;2
+;021006;SESMT Local - Joinville;2;2
+;021007;Suporte de TI - Joinville;2;2
+;021008;Apoio Jurídico e Contratual - Joinville;2;2
+;022001;Produção de Luminárias LED;2;2
+;022101;PCP - Joinville;2;2
+;022201;Almoxarifado de Matéria-Prima - Joinville;2;2
+;022202;Almoxarifado de Produto Acabado - Joinville;2;2
+;022301;Qualidade Industrial - Joinville;2;2
+;022401;Manutenção Industrial - Joinville;2;2
+;023001;Faturamento e Apoio Comercial - Joinville;2;2
+;024001;Suporte Técnico de Engenharia - Joinville (fam. 40);2;2
+;031001;Gerência e Governança Local - Guarulhos;2;2
+;031002;Apoio Financeiro - Guarulhos;2;2
+;031003;Apoio Contábil e Fiscal - Guarulhos;2;2
+;031004;Compras e Suprimentos - Guarulhos;2;2
+;031005;RH e DP Local - Guarulhos;2;2
+;031006;SESMT Local - Guarulhos;2;2
+;031007;Suporte de TI - Guarulhos;2;2
+;031008;Apoio Jurídico e Licitações - Guarulhos;2;2
+;032301;Qualidade e Inspeção de Recebimento - Guarulhos;2;2
+;032401;Manutenção de Ativos Logísticos - Guarulhos;2;2
+;033001;Centro de Distribuição;2;2
+;033002;Comercial e Vendas;2;2
+;033003;E-commerce;2;2
+;033004;Faturamento;2;2
+;033005;Logística e Transportes;2;2
+;034001;Coordenação de Projetos e Serviços - Guarulhos (fam. 40);2;2

@@ -1,0 +1,2219 @@
+#include "totvs.ch"
+#include "tlpp-core.th"
+#include "FWMVCDEF.CH"
+
+#define EV_PASTA  "\eletrovertice\dados\"   // dentro do protheus_data
+#define EV_EMP    "99"
+#define EV_FIL    "01"
+#define EV_NORMAL "2"   // CT1_NORMAL das contas sem condição no CSV
+
+/*/{Protheus.doc} EVCARGA
+Carga EletroVértice
+Etapa 1: cadastros contábeis e financeiros.
+Etapa 2: clientes, fornecedores, transportadoras, produtos e TES.
+Etapa 3: produção e RH.
+Etapa 4: estoque, títulos, bancos, ativo, abertura contábil, férias, folha acumulada e SESMT.
+Lê os CSVs e grava pelas rotinas padrão.
+/*/
+User Function EVCARGA()
+    Local aTabs   := {{"CT1", "01_plano_contas.csv"}, ;
+                      {"CTT", "02_centros_custo.csv"}, ;
+                      {"CTD", "03_projetos_item_contabil.csv"}, ;
+                      {"SED", "04_naturezas_financeiras.csv"}, ;
+                      {"SA6", "05_bancos_contas.csv"}, ;
+                      {"SE4", "06_condicoes_pagamento.csv"}, ;
+                      {"SA1", "07_clientes.csv"}, ;
+                      {"SA2", "08_fornecedores.csv"}, ;
+                      {"SA4", "09_transportadoras.csv"}, ;
+                      {"SB1", "10_produtos.csv"}, ;
+                      {"SF4", "13_tes_regras_fiscais.csv"}, ;
+                      {"SH1", "onda0_recursos.csv"}, ;
+                      {"SG1", "11_estruturas_produto_bom.csv"}, ;
+                      {"SG2", "12_roteiros_operacoes.csv"}, ;
+                      {"RCE", "14_sindicatos.csv"}, ;
+                      {"SR6", "15_turnos_trabalho.csv"}, ;
+                      {"SRJ", "16_cargos_funcoes.csv"}, ;
+                      {"SRV", "17_verbas_folha.csv"}, ;
+                      {"SRA", "18_funcionarios.csv"}, ;
+                      {"SRB", "19_dependentes.csv"}, ;
+                      {"SB9", "23_saldos_iniciais_estoque.csv"}, ;
+                      {"SE1", "24_titulos_abertos_receber.csv"}, ;
+                      {"SE2", "25_titulos_abertos_pagar.csv"}, ;
+                      {"SN1", "26_ativo_imobilizado.csv"}, ;
+                      {"CT2", "29_saldos_iniciais_contabeis.csv"}, ;
+                      {"SRF", "28_ferias_periodos.csv"}, ;
+                      {"SRD", "27_acumulados_folha.csv"}, ;
+                      {"TN0", "20_ambientes_riscos_ghe.csv"}, ;
+                      {"TN3", "21_epis_ca.csv"}}
+    Local cPasta  := EV_PASTA
+    Local cArq    := ""
+    Local cFilCar := ""
+    Local lGravar := .F.
+    Private cEvLog  := ""
+    Private oEvProc := Nil
+    Private aEvApoio := {}
+    // Rotinas padrão consultam estas variáveis, que normalmente vêm do browse
+    Private INCLUI  := .T.
+    Private ALTERA  := .F.
+
+    // Executada direto, sem passar pela tela de entrada: pergunta a filial.
+    // Executada por um menu: usa a filial em que o usuário entrou.
+    If Select("SX2") == 0
+        RpcSetEnv(EV_EMP, EV_FIL)
+        cFilCar := AllTrim(cValToChar(FWInputBox("Filial da carga: 01, 02 ou 03", EV_FIL)))
+        If !(cFilCar == "01" .Or. cFilCar == "02" .Or. cFilCar == "03")
+            MsgStop("Filial não informada ou inválida. Nada foi feito.")
+            Return
+        EndIf
+        If !FWFilExist(EV_EMP, cFilCar)
+            MsgStop("A filial " + cFilCar + " não existe na empresa " + EV_EMP + ".")
+            Return
+        EndIf
+        If cFilCar != EV_FIL
+            RpcClearEnv()
+            RpcSetEnv(EV_EMP, cFilCar)
+        EndIf
+        If AllTrim(cFilAnt) != cFilCar
+            MsgStop("Não foi possível entrar na filial " + cFilCar + ". Nada foi feito.")
+            Return
+        EndIf
+    EndIf
+
+    If cEmpAnt != EV_EMP
+        MsgStop("Execute somente na empresa " + EV_EMP + ".")
+        Return
+    EndIf
+
+    // Se os CSVs não estiverem no servidor, pede a pasta do computador
+    If !File(cPasta + aTabs[1][2])
+        cPasta := cGetFile("", "Selecione a pasta dos CSVs", 0, "C:\", .T., ;
+                           nOr(GETF_LOCALHARD, GETF_RETDIRECTORY), .F.)
+        If Empty(cPasta)
+            Return
+        EndIf
+        cPasta := AllTrim(cPasta)
+        If Right(cPasta, 1) != "\"
+            cPasta += "\"
+        EndIf
+    EndIf
+
+    lGravar := MsgYesNo("Filial " + cFilAnt + CRLF + CRLF + "SIM = gravar no Protheus" + CRLF + "NÃO = apenas simular", "Carga EletroVértice")
+
+    EvLog("Empresa " + cEmpAnt + " / Filial " + cFilAnt + " - " + ;
+          IIf(lGravar, "GRAVAÇÃO", "SIMULAÇÃO") + " - " + DToC(Date()) + " " + Time())
+    EvLog("Pasta: " + cPasta)
+
+    oEvProc := MsNewProcess():New({|| EvExecuta(aTabs, cPasta, lGravar)}, ;
+                                  "Carga EletroVértice", "Preparando...", .F.)
+    oEvProc:Activate()
+
+    MakeDir("\eletrovertice")
+    cArq := "\eletrovertice\carga_" + DToS(Date()) + "_" + StrTran(Time(), ":", "") + ".log"
+    MemoWrite(cArq, cEvLog)
+    EvLog("Log salvo no servidor em " + cArq)
+    EvMostra()
+Return
+
+// Percorre as tabelas atualizando a barra de cima
+Static Function EvExecuta(aTabs, cPasta, lGravar)
+    Local nI     := 0
+    Local dAtual := dDataBase
+
+    oEvProc:SetRegua1(Len(aTabs))
+    For nI := 1 To Len(aTabs)
+        If aTabs[nI][1] == "SB1"
+            EvApoio(lGravar)
+        EndIf
+        oEvProc:IncRegua1("Tabela " + aTabs[nI][1] + " (" + cValToChar(nI) + " de " + cValToChar(Len(aTabs)) + ")")
+        If aTabs[nI][1] == "SB9"
+            EvParam4()
+            If lGravar
+                dDataBase := SToD("20270630")   // data da abertura
+            EndIf
+        EndIf
+        If aTabs[nI][1] == "SRD"
+            EvFerIni(lGravar)
+        EndIf
+        If aTabs[nI][1] == "SN1"
+            EvBancos(lGravar)
+        EndIf
+        If aTabs[nI][1] == "SRF"
+            EvParFol()
+        EndIf
+        EvTabela(aTabs[nI][1], cPasta + aTabs[nI][2], lGravar)
+        If aTabs[nI][1] == "SR6"
+            EvTurnos(lGravar)
+        EndIf
+        If aTabs[nI][1] == "SB9"
+            EvConfEst(cPasta + aTabs[nI][2], lGravar)
+        EndIf
+    Next nI
+    EvSaude(cPasta + "22_asos_treinamentos_nr.csv", lGravar)
+    dDataBase := dAtual
+Return
+
+Static Function EvTabela(cTab, cArquivo, lGravar)
+    Local aCsv    := {}
+    Local aCab    := {}
+    Local aLinha  := {}
+    Local aDados  := {}
+    Local aLidos  := {}
+    Local aChave  := EvChave(cTab)
+    Local aFeitas := {}
+    Local aGrupos := {}
+    Local lGrupo  := cTab $ "SG1|SG2|SRB|CT2"
+    Local cPai    := ""
+    Local cCampo  := ""
+    Local cValor  := ""
+    Local cChave  := ""
+    Local cErro   := ""
+    Local lPula   := .F.
+    Local nL      := 0
+    Local nI      := 0
+    Local nPos    := 0
+    Local nTam    := 0
+    Local nOk     := 0
+    Local nExiste := 0
+    Local nErro   := 0
+
+    EvLog(CRLF + "=== " + cTab + " ===")
+    aCsv := EvLeCsv(cArquivo)
+    If Len(aCsv) < 2
+        EvLog("ERRO: arquivo não encontrado ou vazio: " + cArquivo)
+        Return
+    EndIf
+
+    If cTab == "SN1"
+        DbSelectArea("SN3")
+    EndIf
+    DbSelectArea(cTab)
+    (cTab)->(DbSetOrder(1))
+    aCab := aCsv[1]
+
+    // Natureza SPED não vem no CSV: derivada do início da conta
+    If cTab == "CT1"
+        AAdd(aCab, "CT1_NTSPED")
+        nPos := AScan(aCab, {|x| x == "CT1_CONTA"})
+        For nL := 2 To Len(aCsv)
+            AAdd(aCsv[nL], EvNatSped(aCsv[nL][nPos]))
+        Next nL
+    EndIf
+
+    If cTab == "SF4"
+        EvTesComp(aCab, aCsv)
+    EndIf
+    If cTab == "CT2"
+        EvSemEv04(aCab, aCsv)
+    EndIf
+    If cTab $ "SH1|SR6|SRV|SRA|SRB|SE1|SE2|SN1|SRF|SRD|TN0|TN3"
+        EvComplem(cTab, aCab, aCsv)
+    EndIf
+    If cTab == "TN0"
+        EvApoio4(lGravar, aCab, aCsv)
+    EndIf
+
+    For nI := 1 To Len(aCab)
+        // B9_DATA não pode ser informada: o saldo inicial fica com a data em branco
+        If "_FILIAL" $ aCab[nI] .Or. aCab[nI] == "B9_DATA"
+            Loop
+        EndIf
+        If (EvAlias(cTab, aCab[nI]))->(FieldPos(aCab[nI])) == 0
+            EvLog("AVISO: campo " + aCab[nI] + " não existe e será ignorado.")
+        Else
+            AAdd(aLidos, aCab[nI])
+        EndIf
+    Next nI
+    EvObrigat(cTab, aLidos)
+    If cTab == "SN1"
+        EvObrigat("SN3", aLidos)
+    EndIf
+    If cTab $ "SB9|SE1|SE2|SN1|CT2|SRF|SRD|TN0|TN3"
+        EvLog("Índice 1: " + AllTrim(cValToChar((cTab)->(IndexKey(1)))))
+    EndIf
+    If cTab == "SRB"
+        EvLog("Opções RB_TIPIR: " + AllTrim(cValToChar(GetSX3Cache("RB_TIPIR", "X3_CBOX"))))
+        EvLog("Opções RB_TIPSF: " + AllTrim(cValToChar(GetSX3Cache("RB_TIPSF", "X3_CBOX"))))
+    EndIf
+    oEvProc:SetRegua2(Len(aCsv) - 1)
+
+    For nL := 2 To Len(aCsv)
+        oEvProc:IncRegua2("Registro " + cValToChar(nL - 1) + " de " + cValToChar(Len(aCsv) - 1))
+        aLinha := aCsv[nL]
+        aDados := {}
+        cErro  := ""
+        cChave := ""
+        lPula  := .F.
+
+        For nI := 1 To Len(aCab)
+            cCampo := aCab[nI]
+            If "_FILIAL" $ cCampo
+                // Linha de outra filial fica para quando ela estiver logada
+                lPula := !Empty(aLinha[nI]) .And. AllTrim(aLinha[nI]) != AllTrim(cFilAnt)
+                If lPula
+                    Exit
+                EndIf
+                Loop
+            EndIf
+            If AScan(aLidos, {|x| x == cCampo}) == 0
+                Loop
+            EndIf
+
+            cValor := EvAjusta(cCampo, AllTrim(aLinha[nI]))
+            nTam   := TamSX3(cCampo)[1]
+            If Len(cValor) > nTam
+                If EvCorta(cCampo)
+                    EvLog("AVISO: " + cCampo + " cortado em " + cValToChar(nTam) + ": " + cValor)
+                Else
+                    cErro += cCampo + " excede " + cValToChar(nTam) + " posições: " + cValor + ". "
+                EndIf
+            EndIf
+            cErro += EvRefer(cCampo, cValor, aLinha, aCab)
+            If !Empty(cValor)
+                AAdd(aDados, {cCampo, EvTipo(cCampo, cValor, nTam), Nil})
+            EndIf
+        Next nI
+
+        If lPula
+            Loop
+        EndIf
+
+        For nI := 1 To Len(aChave)
+            nPos := AScan(aDados, {|x| x[1] == aChave[nI]})
+            If nPos == 0
+                cErro += "Chave " + aChave[nI] + " vazia. "
+            Else
+                cChave += IIf(ValType(aDados[nPos][2]) == "D", DToS(aDados[nPos][2]), aDados[nPos][2])
+            EndIf
+        Next nI
+
+        If Empty(cErro)
+            If AScan(aFeitas, {|x| x == cChave}) > 0
+                cErro := "Chave repetida no CSV. "
+            Else
+                AAdd(aFeitas, cChave)
+            EndIf
+        EndIf
+
+        If Empty(cErro) .And. EvExiste(cTab, cChave)
+            nExiste++
+            Loop
+        EndIf
+
+        // Estrutura, roteiro e dependentes são gravados juntos, por produto ou matrícula
+        If lGrupo
+            cPai := EvPai(cTab, aDados)
+            nPos := AScan(aGrupos, {|x| x[1] == cPai})
+            If nPos == 0
+                AAdd(aGrupos, {cPai, {}, .F.})
+                nPos := Len(aGrupos)
+            EndIf
+            If Empty(cErro)
+                AAdd(aGrupos[nPos][2], aDados)
+            Else
+                aGrupos[nPos][3] := .T.
+            EndIf
+        EndIf
+
+        If Empty(cErro) .And. lGravar
+            If lGrupo
+                Loop
+            EndIf
+            cErro := EvGrava(cTab, aDados)
+        EndIf
+        If Empty(cErro)
+            nOk++
+            If !lGravar
+                // Na simulação, as próximas tabelas precisam enxergar este registro
+                AAdd(aEvApoio, cTab + AllTrim(cChave))
+            EndIf
+        Else
+            nErro++
+            EvLog("ERRO " + AllTrim(cChave) + ": " + cErro)
+        EndIf
+    Next nL
+
+    If lGrupo .And. lGravar
+        For nI := 1 To Len(aGrupos)
+            If Len(aGrupos[nI][2]) == 0
+                Loop
+            EndIf
+            If aGrupos[nI][3]
+                cErro := "Não gravado: outra linha do mesmo grupo tem erro."
+            Else
+                cErro := EvGrvGrupo(cTab, aGrupos[nI][2])
+            EndIf
+            If Empty(cErro)
+                nOk += Len(aGrupos[nI][2])
+            Else
+                nErro += Len(aGrupos[nI][2])
+                EvLog("ERRO " + AllTrim(aGrupos[nI][1]) + ": " + cErro)
+            EndIf
+        Next nI
+    EndIf
+
+    EvLog(IIf(lGravar, "Incluídos: ", "Aptos a incluir: ") + cValToChar(nOk) + ;
+          " | Já existiam: " + cValToChar(nExiste) + " | Erros: " + cValToChar(nErro))
+Return
+
+// Retorna um array de linhas; a primeira é o cabeçalho
+Static Function EvLeCsv(cArquivo)
+    Local aRet   := {}
+    Local aLinha := {}
+    Local cLinha := ""
+    Local cConv  := ""
+    Local cBom   := Chr(239) + Chr(187) + Chr(191)
+
+    If !File(cArquivo) .Or. FT_FUse(cArquivo) < 0
+        Return aRet
+    EndIf
+
+    FT_FGoTop()
+    While !FT_FEof()
+        cLinha := StrTran(FT_FReadLn(), Chr(13), "")
+        If Len(aRet) == 0 .And. Left(cLinha, 3) == cBom
+            cLinha := SubStr(cLinha, 4)
+        EndIf
+        If !Empty(cLinha)
+            cConv := DecodeUTF8(cLinha)
+            If ValType(cConv) == "C" .And. !Empty(cConv)
+                cLinha := cConv
+            EndIf
+            aLinha := StrTokArr2(cLinha, ";", .T.)
+            If Len(aRet) > 0
+                While Len(aLinha) < Len(aRet[1])
+                    AAdd(aLinha, "")
+                EndDo
+            EndIf
+            AAdd(aRet, aLinha)
+        EndIf
+        FT_FSkip()
+    EndDo
+    FT_FUse()
+Return aRet
+
+// Campos de texto que podem ser cortados sem perder o registro
+Static Function EvCorta(cCampo)
+    Local lCorta := .F.
+    If "COD_MUN" $ cCampo
+        Return lCorta
+    EndIf
+    lCorta := "_DESC" $ cCampo .Or. "_NOME" $ cCampo .Or. "_NREDUZ" $ cCampo .Or. ;
+              "_END" $ cCampo .Or. "_MUN" $ cCampo
+Return lCorta
+
+Static Function EvAjusta(cCampo, cValor)
+    Do Case
+        Case "|" + cCampo + "|" $ "|CT1_CONTA|CT1_CTASUP|ED_CONTA|A6_CONTA|A1_CONTA|A2_CONTA|B1_CONTA|N3_CCONTAB|CT2_DEBITO|CT2_CREDIT|"
+            cValor := StrTran(cValor, ".", "")
+        Case cCampo == "CT1_NORMAL" .And. Empty(cValor)
+            cValor := EV_NORMAL
+        Case cCampo == "CTD_ITEM" .And. TamSX3("CTD_ITEM")[1] < 16
+            // PRJ-01-2027-0001 vira P01270001
+            cValor := "P" + SubStr(cValor, 5, 2) + SubStr(cValor, 10, 2) + Right(cValor, 4)
+        Case cCampo == "TN0_AGENTE"
+            cValor := EvAgente(cValor)[1]
+        Case cCampo == "TN0_ATISAL" .Or. cCampo == "TN0_ATIPER"
+            cValor := EvSimNao(cCampo, cValor)
+        Case cCampo == "RB_GRAUPAR" .And. cValor == "1"
+            cValor := "F"
+        Case cCampo == "RB_TIPIR" .And. cValor == "1"
+            cValor := "2"   // filhos menores: até 21 anos
+        Case cCampo == "RB_TIPSF" .And. cValor == "1"
+            cValor := "2"   // filhos menores: até 14 anos
+        Case cCampo == "RV_DESC"
+            cValor := EvDescVerba(cValor)
+        Case Left(cCampo, 3) == "F4_" .And. (cValor == "S" .Or. cValor == "N")
+            cValor := EvSimNao(cCampo, cValor)
+    EndCase
+Return cValor
+
+Static Function EvNatSped(cConta)
+    Local cNat := "04"
+    Do Case
+        Case Left(cConta, 1) == "1"   ; cNat := "01"
+        Case Left(cConta, 3) == "2.3" ; cNat := "03"
+        Case Left(cConta, 1) == "2"   ; cNat := "02"
+    EndCase
+Return cNat
+
+// Confere se o código existe no cadastro de apoio
+Static Function EvRefer(cCampo, cValor, aLinha, aCab)
+    Local cErro := ""
+    Local cEst  := ""
+    Local nPos  := 0
+
+    If Empty(cValor)
+        Return cErro
+    EndIf
+
+    Do Case
+        Case "|" + cCampo + "|" $ "|G1_COD|G1_COMP|G2_PRODUTO|B9_COD|TN3_CODEPI|"
+            If !EvExiste("SB1", PadR(cValor, TamSX3("B1_COD")[1]))
+                cErro := "Produto " + cValor + " não existe (SB1). "
+            EndIf
+        Case "|" + cCampo + "|" $ "|RA_CC|H1_CCUSTO|N3_CUSTBEM|RD_CC|TN0_CC|"
+            If !EvExiste("CTT", PadR(cValor, TamSX3("CTT_CUSTO")[1]))
+                cErro := "Centro de custo " + cValor + " não existe (CTT). "
+            EndIf
+        Case cCampo == "TN0_AGENTE"
+            If !EvExiste("TMA", PadR(cValor, TamSX3("TMA_AGENTE")[1]))
+                cErro := "Agente " + cValor + " não existe (TMA). "
+            EndIf
+        Case cCampo == "TN0_FONTE"
+            If !EvExiste("TN7", PadR(cValor, TamSX3("TN7_FONTE")[1]))
+                cErro := "Fonte geradora " + cValor + " não existe (TN7). "
+            EndIf
+        Case cCampo == "TN0_CODTAR"
+            If !EvExiste("TN5", PadR(cValor, TamSX3("TN5_CODTAR")[1]))
+                cErro := "Tarefa " + cValor + " não existe (TN5). "
+            EndIf
+        Case cCampo == "TN0_CODAMB"
+            If !EvExiste("TNE", PadR(cValor, TamSX3("TNE_CODAMB")[1]))
+                cErro := "Ambiente " + cValor + " não existe (TNE). "
+            EndIf
+        Case cCampo == "CT2_DATA"
+            If Empty(EvCalend(SToD(cValor)))
+                cErro := "Não há calendário contábil para " + DToC(SToD(cValor)) + " (CTG). "
+            EndIf
+        Case cCampo == "E1_CLIENTE"
+            nPos := AScan(aCab, {|x| x == "E1_LOJA"})
+            If !EvExiste("SA1", PadR(cValor, TamSX3("A1_COD")[1]) + PadR(AllTrim(aLinha[nPos]), TamSX3("A1_LOJA")[1]))
+                cErro := "Cliente " + cValor + " não existe (SA1). "
+            EndIf
+        Case cCampo == "E2_FORNECE"
+            nPos := AScan(aCab, {|x| x == "E2_LOJA"})
+            If !EvExiste("SA2", PadR(cValor, TamSX3("A2_COD")[1]) + PadR(AllTrim(aLinha[nPos]), TamSX3("A2_LOJA")[1]))
+                cErro := "Fornecedor " + cValor + " não existe (SA2). "
+            EndIf
+        Case cCampo == "E1_NATUREZ" .Or. cCampo == "E2_NATUREZ"
+            If !EvExiste("SED", PadR(cValor, TamSX3("ED_CODIGO")[1]))
+                cErro := "Natureza " + cValor + " não existe (SED). "
+            EndIf
+        Case cCampo == "RD_ROTEIR"
+            If !EvExiste("SRY", PadR(cValor, TamSX3("RY_CALCULO")[1]))
+                cErro := "Roteiro " + cValor + " não existe (SRY). "
+            EndIf
+        Case cCampo == "RD_PD" .Or. cCampo == "RF_PD"
+            If !EvExiste("SRV", PadR(cValor, TamSX3("RV_COD")[1]))
+                cErro := "Verba " + cValor + " não existe (SRV). "
+            EndIf
+        Case cCampo == "H1_CALEND"
+            If !EvExiste("SH7", PadR(cValor, TamSX3("H7_CODIGO")[1]))
+                cErro := "Calendário " + cValor + " não existe (SH7). "
+            EndIf
+        Case cCampo == "RA_PROCES" .Or. cCampo == "RD_PROCES"
+            If !EvExiste("RCJ", PadR(cValor, TamSX3("RCJ_CODIGO")[1]))
+                cErro := "Processo " + cValor + " não existe (RCJ). "
+            EndIf
+        Case !Empty(EvTabX5(cCampo))
+            If !EvExisteX5(EvTabX5(cCampo), cValor)
+                cErro := cCampo + " " + cValor + " não existe (SX5-" + EvTabX5(cCampo) + "). "
+            EndIf
+        Case cCampo == "G2_RECURSO"
+            If !EvExiste("SH1", PadR(cValor, TamSX3("H1_CODIGO")[1]))
+                cErro := "Recurso " + cValor + " não existe (SH1). "
+            EndIf
+        Case cCampo == "RA_CODFUNC" .Or. cCampo == "TN0_CODFUN"
+            If !EvExiste("SRJ", PadR(cValor, TamSX3("RJ_FUNCAO")[1]))
+                cErro := "Função " + cValor + " não existe (SRJ). "
+            EndIf
+        Case cCampo == "RA_TNOTRAB"
+            If !EvExiste("SR6", PadR(cValor, TamSX3("R6_TURNO")[1]))
+                cErro := "Turno " + cValor + " não existe (SR6). "
+            EndIf
+        Case cCampo == "RA_SINDICA"
+            If !EvExiste("RCE", PadR(cValor, TamSX3("RCE_CODIGO")[1]))
+                cErro := "Sindicato " + cValor + " não existe (RCE). "
+            EndIf
+        Case "|" + cCampo + "|" $ "|RB_MAT|RD_MAT|RF_MAT|"
+            If !EvExiste("SRA", PadR(cValor, TamSX3("RA_MAT")[1]))
+                cErro := "Funcionário " + cValor + " não existe (SRA). "
+            EndIf
+        Case "|" + cCampo + "|" $ "|A1_COD_MUN|A2_COD_MUN|A4_COD_MUN|"
+            nPos := AScan(aCab, {|x| x == Left(cCampo, 3) + "EST"})
+            cEst := AllTrim(aLinha[nPos])
+            If !EvExiste("CC2", PadR(cEst, TamSX3("CC2_EST")[1]) + PadR(cValor, TamSX3("CC2_CODMUN")[1]))
+                cErro := "Município " + cEst + "/" + cValor + " não existe (CC2). "
+            EndIf
+        Case "|" + cCampo + "|" $ "|A1_CONTA|A2_CONTA|B1_CONTA|N3_CCONTAB|N3_CDEPREC|N3_CCDEPR|CT2_DEBITO|CT2_CREDIT|"
+            If !EvExiste("CT1", PadR(cValor, TamSX3("CT1_CONTA")[1]))
+                cErro := "Conta " + cValor + " não existe (CT1). "
+            EndIf
+        Case cCampo == "B1_UM"
+            If !EvExiste("SAH", PadR(cValor, TamSX3("AH_UNIMED")[1]))
+                cErro := "Unidade " + cValor + " não existe (SAH). "
+            EndIf
+        Case cCampo == "B1_LOCPAD" .Or. cCampo == "B9_LOCAL"
+            If !EvExiste("NNR", PadR(cValor, TamSX3("NNR_CODIGO")[1]))
+                cErro := "Armazém " + cValor + " não existe (NNR). "
+            EndIf
+        Case cCampo == "B1_POSIPI"
+            If !EvExiste("SYD", PadR(cValor, TamSX3("YD_TEC")[1]))
+                cErro := "NCM " + cValor + " não existe (SYD). "
+            EndIf
+        Case cCampo == "B1_TIPO"
+            If !EvExisteX5("02", cValor)
+                cErro := "Tipo de produto " + cValor + " não existe (SX5-02). "
+            EndIf
+        Case cCampo == "F4_CF"
+            If Empty(FWGetSX5("13", cValor))
+                cErro := "CFOP " + cValor + " não existe (SX5-13). "
+            EndIf
+        Case Left(cCampo, 3) $ "F4_|H1_|G1_|G2_|RCE|R6_|RJ_|RV_|RA_|RB_|B9_|E1_|E2_|N1_|N3_|CT2|RF_|RD_|TN0|TN3"
+            cErro := EvOpcao(cCampo, cValor)
+    EndCase
+Return cErro
+
+Static Function EvExiste(cTab, cChave)
+    // Itens de apoio já tratados nesta execução
+    If AScan(aEvApoio, {|x| x == cTab + AllTrim(cChave)}) > 0
+        Return .T.
+    EndIf
+    DbSelectArea(cTab)
+    (cTab)->(DbSetOrder(1))
+Return (cTab)->(MsSeek(xFilial(cTab) + cChave))
+
+Static Function EvExisteX5(cTabela, cChave)
+    If AScan(aEvApoio, {|x| x == "SX5" + cTabela + AllTrim(cChave)}) > 0
+        Return .T.
+    EndIf
+Return !Empty(FWGetSX5(cTabela, cChave))
+
+// Cadastros de apoio exigidos pelos produtos; o primeiro campo é a chave
+Static Function EvApoio(lGravar)
+    Local aItens := {}
+    Local cTab   := ""
+    Local cCod   := ""
+    Local cAcao  := IIf(lGravar, "Incluído: ", "Apto a incluir: ")
+    Local nI     := 0
+
+    AAdd(aItens, {"NNR", {{"NNR_CODIGO", "01"}, {"NNR_DESCRI", "ARMAZEM PADRAO"}}})
+    AAdd(aItens, {"SAH", {{"AH_UNIMED", "CJ"}, {"AH_UMRES", "CONJUNTO"}, {"AH_DESCPO", "CONJUNTO"}}})
+    AAdd(aItens, {"SAH", {{"AH_UNIMED", "PR"}, {"AH_UMRES", "PAR"}, {"AH_DESCPO", "PAR"}}})
+    AAdd(aItens, {"SAH", {{"AH_UNIMED", "RL"}, {"AH_UMRES", "ROLO"}, {"AH_DESCPO", "ROLO"}}})
+    AAdd(aItens, {"SYD", {{"YD_TEC", "85395100"}, {"YD_DESC_P", "MODULOS DE LED"}}})
+    AAdd(aItens, {"SYD", {{"YD_TEC", "85395200"}, {"YD_DESC_P", "LAMPADAS DE LED"}}})
+    AAdd(aItens, {"SYD", {{"YD_TEC", "94051190"}, {"YD_DESC_P", "LUMINARIAS DE TETO OU PAREDE LED"}}})
+    AAdd(aItens, {"SYD", {{"YD_TEC", "94054200"}, {"YD_DESC_P", "OUTRAS LUMINARIAS LED"}}})
+
+    EvLog(CRLF + "=== CADASTROS DE APOIO ===")
+
+    For nI := 1 To Len(aItens)
+        cTab := aItens[nI][1]
+        cCod := aItens[nI][2][1][2]
+        If EvExiste(cTab, PadR(cCod, TamSX3(aItens[nI][2][1][1])[1]))
+            EvLog("Já existia: " + cTab + " " + cCod)
+        Else
+            If lGravar
+                EvInclui(cTab, aItens[nI][2])
+            EndIf
+            AAdd(aEvApoio, cTab + cCod)
+            EvLog(cAcao + cTab + " " + cCod)
+        EndIf
+    Next nI
+
+    If EvExisteX5("02", "EP")
+        EvLog("Já existia: SX5-02 EP")
+    Else
+        If lGravar
+            FwPutSX5(, "02", "EP", "EPI", "EPI", "EPI")
+        EndIf
+        AAdd(aEvApoio, "SX502EP")
+        EvLog(cAcao + "SX5-02 EP")
+    EndIf
+Return
+
+// Inclusão direta, com os valores padrão do dicionário
+Static Function EvInclui(cTab, aCampos)
+    Local aValores := {}
+    Local cCampo   := ""
+    Local nI       := 0
+    Local nPos     := 0
+
+    DbSelectArea(cTab)
+    For nI := 1 To (cTab)->(FCount())
+        cCampo := AllTrim((cTab)->(FieldName(nI)))
+        nPos   := AScan(aCampos, {|x| x[1] == cCampo})
+        Do Case
+            Case "_FILIAL" $ cCampo
+                AAdd(aValores, {nI, xFilial(cTab)})
+            Case nPos > 0
+                AAdd(aValores, {nI, IIf(ValType(aCampos[nPos][2]) == "C", ;
+                                    PadR(aCampos[nPos][2], TamSX3(cCampo)[1]), aCampos[nPos][2])})
+            Case !Empty(GetSX3Cache(cCampo, "X3_CAMPO"))
+                AAdd(aValores, {nI, CriaVar(cCampo, .T.)})
+        EndCase
+    Next nI
+
+    RecLock(cTab, .T.)
+    For nI := 1 To Len(aValores)
+        (cTab)->(FieldPut(aValores[nI][1], aValores[nI][2]))
+    Next nI
+    (cTab)->(MsUnlock())
+Return
+
+Static Function EvGrava(cTab, aDados)
+    Local cAviso := ""
+    Private lMsErroAuto    := .F.
+    Private lMsHelpAuto    := .T.
+    Private lAutoErrNoFile := .T.
+
+    Do Case
+        Case cTab == "CT1"
+            Return EvGrvMvc("CTBA020", "CT1MASTER", aDados)
+        Case cTab == "SA2"
+            Return EvGrvMvc("MATA020", "SA2MASTER", aDados)
+        Case cTab == "SB1"
+            Return EvGrvMvc("MATA010", "SB1MASTER", aDados)
+        Case cTab == "RCE"
+            Return EvGrvMvc("GPEA340", "GPEA340_RCE", aDados)
+        Case cTab == "SRJ"
+            Return EvGrvMvc("GPEA030", "GPEA030_SRJ", aDados)
+        Case cTab == "SRV"
+            Return EvGrvMvc("GPEA040", "SRVMASTER", aDados)
+        Case cTab == "SH1" .Or. cTab == "SR6" .Or. cTab == "TN0" .Or. cTab == "TN3" .Or. cTab == "SRF"
+            // Sem rotina automática documentada: inclusão direta, como nos cadastros de apoio
+            EvInclui(cTab, aDados)
+            Return ""
+        Case cTab == "SRD"
+            // O departamento é iniciado a partir do cadastro do funcionário
+            EvExiste("SRA", PadR(EvValor(aDados, "RD_MAT"), TamSX3("RA_MAT")[1]))
+            EvInclui(cTab, aDados)
+            Return ""
+        Case cTab == "SN1"
+            Return EvGrvAtivo(aDados)
+    EndCase
+
+    // Na SA4 vale a ordem do CSV: o estado precisa vir antes do município
+    If cTab != "SA4"
+        aDados := FWVetByDic(aDados, cTab, .F.)
+    EndIf
+
+    Do Case
+        Case cTab == "CTT"
+            MSExecAuto({|x, y| CTBA030(x, y)}, aDados, 3)
+        Case cTab == "CTD"
+            MSExecAuto({|x, y| CTBA040(x, y)}, aDados, 3)
+        Case cTab == "SED"
+            MSExecAuto({|x, y| FINA010(x, y)}, aDados, 3)
+        Case cTab == "SA6"
+            MSExecAuto({|x, y| MATA070(x, y)}, aDados, 3)
+        Case cTab == "SE4"
+            MSExecAuto({|x, y, z| MATA360(x, y, z)}, aDados, {}, 3)
+        Case cTab == "SA1"
+            MSExecAuto({|x, y| CRMA980(x, y)}, aDados, 3)
+        Case cTab == "SA4"
+            MSExecAuto({|x, y| MATA050(x, y)}, aDados, 3)
+        Case cTab == "SF4"
+            MSExecAuto({|x, y| MATA080(x, y)}, aDados, 3)
+        Case cTab == "SRA"
+            MSExecAuto({|x, y, k, w| GPEA010(x, y, k, w)}, Nil, Nil, aDados, 3)
+            // Sem período de cálculo para férias, a rotina reclama depois de já ter gravado o funcionário
+            cAviso := EvErroAuto()
+            If "roteiro de f" $ cAviso .And. EvExiste("SRA", PadR(EvValor(aDados, "RA_MAT"), TamSX3("RA_MAT")[1]))
+                EvLog("AVISO " + EvValor(aDados, "RA_MAT") + ": gravado; falta período de cálculo para o roteiro de férias.")
+                cAviso := ""
+            EndIf
+            Return cAviso
+        Case cTab == "SB9"
+            MSExecAuto({|x, y| MATA220(x, y)}, aDados, 3)
+        Case cTab == "SE1"
+            MSExecAuto({|x, y| FINA040(x, y)}, aDados, 3)
+            EvMarcaLa(cTab, aDados)
+        Case cTab == "SE2"
+            MSExecAuto({|x, y, z| FINA050(x, y, z)}, aDados, Nil, 3)
+            EvMarcaLa(cTab, aDados)
+        Otherwise
+            Return "Tabela sem rotina de gravação definida."
+    EndCase
+Return EvErroAuto()
+
+// Texto do erro deixado pela rotina automática
+Static Function EvErroAuto()
+    Local cErro := ""
+    Local aErro := {}
+    Local nI    := 0
+
+    If lMsErroAuto
+        aErro := GetAutoGRLog()
+        For nI := 1 To Len(aErro)
+            cErro += AllTrim(aErro[nI]) + " "
+        Next nI
+        If Empty(cErro)
+            cErro := "Rotina automática recusou o registro."
+        EndIf
+    EndIf
+Return cErro
+
+// Gravação das rotinas em MVC
+Static Function EvGrvMvc(cModelo, cSub, aDados)
+    Local oModel := FWLoadModel(cModelo)
+    Local oSub   := Nil
+    Local aErro  := {}
+    Local cErro  := ""
+    Local lOk    := .T.
+    Local nI     := 0
+
+    oModel:SetOperation(MODEL_OPERATION_INSERT)
+    lOk := oModel:Activate()
+    If lOk
+        oSub := oModel:GetModel(cSub)
+        For nI := 1 To Len(aDados)
+            If !oSub:SetValue(aDados[nI][1], aDados[nI][2])
+                lOk := .F.
+                Exit
+            EndIf
+        Next nI
+    EndIf
+
+    lOk := lOk .And. oModel:VldData() .And. oModel:CommitData()
+    If !lOk
+        aErro := oModel:GetErrorMessage()
+        cErro := cValToChar(aErro[4]) + " - " + cValToChar(aErro[6]) + " " + cValToChar(aErro[7])
+    EndIf
+
+    oModel:DeActivate()
+    oModel:Destroy()
+Return cErro
+
+// Lista no log os campos obrigatórios que o CSV não traz
+Static Function EvObrigat(cTab, aLidos)
+    Local aCampos := FWSX3Util():GetAllFields(cTab, .F.)
+    Local cCampo  := ""
+    Local nI      := 0
+
+    For nI := 1 To Len(aCampos)
+        cCampo := AllTrim(aCampos[nI])
+        If X3Obrigat(aCampos[nI]) .And. !("_FILIAL" $ cCampo) ;
+            .And. AScan(aLidos, {|x| x == cCampo}) == 0 ;
+            .And. Empty(GetSX3Cache(aCampos[nI], "X3_RELACAO"))
+            EvLog("ATENÇÃO: obrigatório sem dado no CSV: " + cCampo)
+        EndIf
+    Next nI
+Return
+
+Static Function EvChave(cTab)
+    Local aChave := {}
+    Do Case
+        Case cTab == "CT1" ; aChave := {"CT1_CONTA"}
+        Case cTab == "CTT" ; aChave := {"CTT_CUSTO"}
+        Case cTab == "CTD" ; aChave := {"CTD_ITEM"}
+        Case cTab == "SED" ; aChave := {"ED_CODIGO"}
+        Case cTab == "SA6" ; aChave := {"A6_COD", "A6_AGENCIA", "A6_NUMCON"}
+        Case cTab == "SE4" ; aChave := {"E4_CODIGO"}
+        Case cTab == "SA1" ; aChave := {"A1_COD", "A1_LOJA"}
+        Case cTab == "SA2" ; aChave := {"A2_COD", "A2_LOJA"}
+        Case cTab == "SA4" ; aChave := {"A4_COD"}
+        Case cTab == "SB1" ; aChave := {"B1_COD"}
+        Case cTab == "SF4" ; aChave := {"F4_CODIGO"}
+        Case cTab == "SH1" ; aChave := {"H1_CODIGO"}
+        Case cTab == "SG1" ; aChave := {"G1_COD", "G1_COMP"}
+        Case cTab == "SG2" ; aChave := {"G2_PRODUTO", "G2_CODIGO", "G2_OPERAC"}
+        Case cTab == "RCE" ; aChave := {"RCE_CODIGO"}
+        Case cTab == "SR6" ; aChave := {"R6_TURNO"}
+        Case cTab == "SRJ" ; aChave := {"RJ_FUNCAO"}
+        Case cTab == "SRV" ; aChave := {"RV_COD"}
+        Case cTab == "SRA" ; aChave := {"RA_MAT"}
+        Case cTab == "SRB" ; aChave := {"RB_MAT", "RB_COD"}
+        Case cTab == "SB9" ; aChave := {"B9_COD", "B9_LOCAL"}
+        Case cTab == "SE1" ; aChave := {"E1_PREFIXO", "E1_NUM", "E1_PARCELA", "E1_TIPO"}
+        Case cTab == "SE2" ; aChave := {"E2_PREFIXO", "E2_NUM", "E2_PARCELA", "E2_TIPO", "E2_FORNECE", "E2_LOJA"}
+        Case cTab == "SN1" ; aChave := {"N1_CBASE", "N1_ITEM"}
+        Case cTab == "CT2" ; aChave := {"CT2_DATA", "CT2_LOTE", "CT2_SBLOTE", "CT2_DOC", "CT2_LINHA"}
+        Case cTab == "SRF" ; aChave := {"RF_MAT", "RF_DATABAS"}
+        Case cTab == "SRD" ; aChave := {"RD_MAT", "RD_DATARQ", "RD_PD", "RD_SEMANA"}
+        Case cTab == "TN0" ; aChave := {"TN0_NUMRIS"}
+        Case cTab == "TN3" ; aChave := {"TN3_FORNEC", "TN3_LOJA", "TN3_CODEPI", "TN3_NUMCAP"}
+    EndCase
+Return aChave
+
+Static Function EvLog(cTexto)
+    cEvLog += cTexto + CRLF
+Return
+
+Static Function EvMostra()
+    Local oDlg  := TDialog():New(0, 0, 560, 960, "Carga EletroVértice",,,,,,,,, .T.)
+    Local oMemo := TMultiGet():New(5, 5, {|u| IIf(PCount() > 0, cEvLog := u, cEvLog)}, ;
+                                   oDlg, 470, 265,,,,,, .T.)
+    oMemo:lReadOnly := .T.
+    oDlg:Activate(,,, .T.)
+Return
+
+// Alguns campos usam S/N e outros 1/2, conforme o dicionário
+Static Function EvSimNao(cCampo, cValor)
+    Local cBox := AllTrim(cValToChar(GetSX3Cache(cCampo, "X3_CBOX")))
+    If "1=" $ cBox .And. !((cValor + "=") $ cBox)
+        cValor := IIf(cValor == "S", "1", "2")
+    EndIf
+Return cValor
+
+Static Function EvOpcao(cCampo, cValor)
+    Local cBox  := AllTrim(cValToChar(GetSX3Cache(cCampo, "X3_CBOX")))
+    Local cErro := ""
+    If "=" $ cBox .And. !((";" + cValor + "=") $ (";" + StrTran(cBox, " ", "")))
+        cErro := cCampo + " não aceita " + cValor + " (opções: " + cBox + "). "
+    EndIf
+Return cErro
+
+// Completa os TES com os campos que o CSV não traz
+// Regra: código, texto, calcula ICMS, livro ICMS, poder de terceiros, tratamento
+// Tratamento: C = consumo/ativo com diferencial, D = DIFAL na venda, I = ISS
+Static Function EvTesComp(aCab, aCsv)
+    Local aRegra := {}
+    Local aNovos := {"F4_TEXTO", "F4_ICM", "F4_LFICM", "F4_PODER3", "F4_COMPL", "F4_DIFAL", ;
+                     "F4_MKPCMP", "F4_CONSUMO", "F4_ISS", "F4_LFISS", "F4_IPI", "F4_CREDIPI", ;
+                     "F4_LFIPI", "F4_DESTACA", "F4_INCIDE"}
+    Local aVal   := {}
+    Local cTrat  := ""
+    Local nCod   := AScan(aCab, {|x| x == "F4_CODIGO"})
+    Local nCf    := AScan(aCab, {|x| x == "F4_CF"})
+    Local nCst   := AScan(aCab, {|x| x == "F4_CTIPI"})
+    Local nL     := 0
+    Local nI     := 0
+    Local nR     := 0
+
+    AAdd(aRegra, {"001", "COMPRA MATERIA PRIMA", "S", "T", "N", ""})
+    AAdd(aRegra, {"002", "COMPRA REVENDA",       "S", "T", "N", ""})
+    AAdd(aRegra, {"003", "COMPRA REVENDA ST",    "N", "O", "N", ""})
+    AAdd(aRegra, {"004", "COMPRA USO CONSUMO",   "S", "O", "N", "C"})
+    AAdd(aRegra, {"005", "COMPRA ATIVO IMOB",    "S", "O", "N", "C"})
+    AAdd(aRegra, {"006", "FRETE CONTRATADO",     "S", "T", "N", ""})
+    AAdd(aRegra, {"007", "ENERGIA ELETRICA",     "S", "T", "N", ""})
+    AAdd(aRegra, {"008", "COMUNICACAO",          "N", "O", "N", ""})
+    AAdd(aRegra, {"009", "SERVICO TOMADO ISS",   "S", "N", "N", "I"})
+    AAdd(aRegra, {"010", "RETORNO INDUSTR",      "N", "O", "D", ""})
+    AAdd(aRegra, {"011", "COBRANCA INDUSTR",     "S", "T", "N", ""})
+    AAdd(aRegra, {"012", "RETORNO CONSERTO",     "N", "O", "D", ""})
+    AAdd(aRegra, {"013", "RETORNO DEMONSTRACAO", "N", "O", "D", ""})
+    AAdd(aRegra, {"014", "DEV VENDA PRODUTO",    "S", "T", "N", ""})
+    AAdd(aRegra, {"015", "TRANSF ENT PRODUTO",   "S", "T", "N", ""})
+    AAdd(aRegra, {"016", "TRANSF ENT REVENDA",   "S", "T", "N", ""})
+    AAdd(aRegra, {"017", "TRANSF ENT ATIVO",     "N", "O", "N", ""})
+    AAdd(aRegra, {"018", "TRANSF ENT CONSUMO",   "N", "O", "N", ""})
+    AAdd(aRegra, {"019", "DEV VENDA REVENDA",    "S", "T", "N", ""})
+    AAdd(aRegra, {"020", "DEV VENDA PROD ST",    "S", "T", "N", ""})
+    AAdd(aRegra, {"021", "DEV VENDA REV ST",     "S", "T", "N", ""})
+    AAdd(aRegra, {"501", "VENDA PROD INTERNA",   "S", "T", "N", ""})
+    AAdd(aRegra, {"502", "VENDA PROD INTEREST",  "S", "T", "N", ""})
+    AAdd(aRegra, {"503", "VENDA PROD NAO CONTR", "S", "T", "N", "D"})
+    AAdd(aRegra, {"504", "REVENDA INTERNA",      "S", "T", "N", ""})
+    AAdd(aRegra, {"505", "REVENDA INTERESTAD",   "S", "T", "N", ""})
+    AAdd(aRegra, {"506", "REVENDA ST INTERNA",   "N", "O", "N", ""})
+    AAdd(aRegra, {"507", "REVENDA ST INTEREST",  "N", "O", "N", ""})
+    AAdd(aRegra, {"508", "TRANSF SAI PRODUTO",   "S", "T", "N", ""})
+    AAdd(aRegra, {"509", "TRANSF SAI ATIVO",     "N", "O", "N", ""})
+    AAdd(aRegra, {"510", "TRANSF SAI CONSUMO",   "N", "O", "N", ""})
+    AAdd(aRegra, {"511", "VENDA ATIVO IMOB",     "N", "O", "N", ""})
+    AAdd(aRegra, {"512", "BONIFICACAO",          "S", "T", "N", ""})
+    AAdd(aRegra, {"513", "AMOSTRA GRATIS",       "N", "I", "N", ""})
+    AAdd(aRegra, {"514", "FAT ENTREGA FUTURA",   "N", "O", "N", ""})
+    AAdd(aRegra, {"515", "REMESSA FUTURA PROD",  "S", "T", "N", ""})
+    AAdd(aRegra, {"516", "SERVICO PRESTADO ISS", "S", "N", "N", "I"})
+    AAdd(aRegra, {"517", "VENDA PROD COM ST",    "S", "T", "N", ""})
+    AAdd(aRegra, {"518", "REMESSA INDUSTR",      "N", "O", "R", ""})
+    AAdd(aRegra, {"519", "REMESSA CONSERTO",     "N", "O", "R", ""})
+    AAdd(aRegra, {"520", "REMESSA DEMONSTRACAO", "N", "O", "R", ""})
+    AAdd(aRegra, {"521", "DEV COMPRA INSUMO",    "S", "T", "N", ""})
+    AAdd(aRegra, {"522", "TRANSF SAI REVENDA",   "S", "T", "N", ""})
+    AAdd(aRegra, {"523", "DEV COMPRA REVENDA",   "S", "T", "N", ""})
+    AAdd(aRegra, {"524", "REVENDA NAO CONTRIB",  "S", "T", "N", "D"})
+    AAdd(aRegra, {"525", "REVENDA COM ST",       "S", "T", "N", ""})
+    AAdd(aRegra, {"526", "REMESSA FUTURA REV",   "S", "T", "N", ""})
+    AAdd(aRegra, {"527", "DEV COMPRA REV ST",    "S", "T", "N", ""})
+    AAdd(aRegra, {"528", "DEV COMPRA CONSUMO",   "S", "T", "N", ""})
+    AAdd(aRegra, {"529", "DEV COMPRA ATIVO",     "S", "T", "N", ""})
+
+    For nL := 2 To Len(aCsv)
+        nR := AScan(aRegra, {|x| x[1] == AllTrim(aCsv[nL][nCod])})
+        If nR == 0
+            aVal := Array(Len(aNovos))
+            AFill(aVal, "")
+        Else
+            cTrat := aRegra[nR][6]
+            aVal  := {aRegra[nR][2], aRegra[nR][3], aRegra[nR][4], aRegra[nR][5], ;
+                      IIf(cTrat == "C" .Or. cTrat == "D", "S", "N"), ;
+                      IIf(cTrat == "D", "S", "N"), ;
+                      IIf(cTrat == "D", "S", "N"), ;
+                      IIf(cTrat == "C", "S", "N"), ;
+                      IIf(cTrat == "I", "S", "N"), ;
+                      IIf(cTrat == "I", "T", "N"), ;
+                      "N", "N", IIf(Empty(aCsv[nL][nCst]), "N", "O"), "N", "N"}
+        EndIf
+        // O TES 516 vem sem CFOP; 5933 é o par de saída do 1933 usado no 009
+        If AllTrim(aCsv[nL][nCod]) == "516" .And. Empty(aCsv[nL][nCf])
+            aCsv[nL][nCf] := "5933"
+        EndIf
+        For nI := 1 To Len(aVal)
+            AAdd(aCsv[nL], aVal[nI])
+        Next nI
+    Next nL
+
+    For nI := 1 To Len(aNovos)
+        AAdd(aCab, aNovos[nI])
+    Next nI
+Return
+
+// Converte o texto do CSV para o tipo do campo
+Static Function EvTipo(cCampo, cValor, nTam)
+    Local cTipo := TamSX3(cCampo)[3]
+    Local xRet  := Nil
+    // Aceita decimal com vírgula (1.234,56)
+    If cTipo == "N" .And. "," $ cValor
+        cValor := StrTran(StrTran(cValor, ".", ""), ",", ".")
+    EndIf
+    Do Case
+        Case cTipo == "N" ; xRet := Val(cValor)
+        Case cTipo == "D" ; xRet := SToD(cValor)
+        Otherwise         ; xRet := PadR(cValor, nTam)
+    EndCase
+Return xRet
+
+// Tabela genérica (SX5) que valida o campo
+Static Function EvTabX5(cCampo)
+    Local cTabela := ""
+    Do Case
+        Case cCampo == "RA_NATURAL" ; cTabela := "12"
+        Case cCampo == "RA_VIEMRAI" ; cTabela := "25"
+        Case cCampo == "RA_GRINRAI" ; cTabela := "26"
+        Case cCampo == "RA_ESTCIVI" ; cTabela := "33"
+        Case cCampo == "RA_NACIONA" ; cTabela := "34"
+        Case cCampo == "RA_TIPOADM" ; cTabela := "38"
+        Case cCampo == "RA_TIPOPGT" ; cTabela := "40"
+    EndCase
+Return cTabela
+
+// Completa os campos da etapa 3 que o CSV não traz
+Static Function EvComplem(cTab, aCab, aCsv)
+    Local aNovos := {}
+    Local aVal   := {}
+    Local cCod   := ""
+    Local cNome  := ""
+    Local cFil   := ""
+    Local nCod   := 0
+    Local nNome  := 0
+    Local nFil   := 0
+    Local nL     := 0
+    Local nI     := 0
+
+    Do Case
+        Case cTab == "SH1"
+            aNovos := {"H1_CCUSTO", "H1_CALEND"}
+            nCod   := AScan(aCab, {|x| x == "H1_CODIGO"})
+        Case cTab == "SR6"
+            aNovos := {"R6_HRNORMA"}
+        Case cTab == "SRV"
+            EvVerbas(aCab, aCsv)
+            aNovos := {"RV_TIPO", "RV_DESCDET", "RV_CODFOL", "RV_INCIRF", "RV_INCCP", "RV_INCFGTS"}
+            nCod   := AScan(aCab, {|x| x == "RV_COD"})
+            nNome  := AScan(aCab, {|x| x == "RV_DESC"})
+        Case cTab == "SRA"
+            aNovos := {"RA_ESTCIVI", "RA_NACIONA", "RA_NATURAL", "RA_GRINRAI", "RA_TIPOADM", ;
+                       "RA_PROCES", "RA_HRSEMAN", "RA_HRSDIA", "RA_TIPOPGT", "RA_VIEMRAI"}
+            nCod   := AScan(aCab, {|x| x == "RA_CODFUNC"})
+            nFil   := AScan(aCab, {|x| x == "RA_FILIAL"})
+        Case cTab == "SE1" .Or. cTab == "SE2"
+            aNovos := {Right(cTab, 2) + "_VENCORI", Right(cTab, 2) + "_VENCREA", Right(cTab, 2) + "_VLCRUZ"}
+            nCod   := AScan(aCab, {|x| x == Right(cTab, 2) + "_VENCTO"})
+            nNome  := AScan(aCab, {|x| x == Right(cTab, 2) + "_VALOR"})
+        Case cTab == "SN1"
+            aNovos := {"N1_QUANTD", "N1_PATRIM", "N3_TIPO", "N3_BAIXA", "N3_HISTOR", "N3_TXDEPR1", ;
+                       "N3_CDEPREC", "N3_CCDEPR", "N3_DINDEPR", "N1_CHAPA"}
+            nCod   := AScan(aCab, {|x| x == "N1_CBASE"})
+            nNome  := AScan(aCab, {|x| x == "N1_AQUISIC"})
+        Case cTab == "TN0"
+            aNovos := {"TN0_DTRECO", "TN0_FONTE", "TN0_CODTAR", "TN0_DEPTO", "TN0_ATISAL", "TN0_ATIPER"}
+        Case cTab == "SRF"
+            aNovos := {"RF_STATUS", "RF_DIASDIR"}
+        Case cTab == "SRD"
+            aNovos := {"RD_DATARQ", "RD_MES", "RD_DATPGT", "RD_SEMANA", "RD_ROTEIR", "RD_PROCES", "RD_TIPO1", ;
+                       "RD_TIPO2", "RD_STATUS", "RD_INSS", "RD_IR", "RD_FGTS"}
+            nCod   := AScan(aCab, {|x| x == "RD_PD"})
+            nNome  := AScan(aCab, {|x| x == "RD_PERIODO"})
+        Case cTab == "TN3"
+            aNovos := {"TN3_FORNEC", "TN3_LOJA"}
+        Case cTab == "SRB"
+            aNovos := {"RB_SEXO"}
+            nNome  := AScan(aCab, {|x| x == "RB_NOME"})
+    EndCase
+
+    For nL := 2 To Len(aCsv)
+        cCod  := IIf(nCod > 0, AllTrim(aCsv[nL][nCod]), "")
+        cNome := IIf(nNome > 0, AllTrim(aCsv[nL][nNome]), "")
+        cFil  := IIf(nFil > 0, AllTrim(aCsv[nL][nFil]), "")
+        Do Case
+            Case cTab == "SH1"
+                aVal := {EvCcRec(cCod), "001"}
+            Case cTab == "SR6"
+                aVal := {"220.00"}   // 44 horas semanais x 5
+            Case cTab == "SRV"
+                aVal := {EvTpVerba(cCod), cNome, EvIdVerba(cCod), ;
+                         EvIncid(cCod, "IR"), EvIncid(cCod, "CP"), EvIncid(cCod, "FG")}
+            Case cTab == "SRA"
+                aVal := {"S", "10", EvUfFil(cFil), ;
+                         IIf(cCod $ "0001|0002|0003|0004|0005|0006|0007|0009|0018", "55", "45"), ;
+                         "9B", "00001", "44.00", "7.3333", "M", "10"}
+            Case cTab == "SE1" .Or. cTab == "SE2"
+                aVal := {cCod, DToS(DataValida(SToD(cCod), .T.)), cNome}
+            Case cTab == "SN1"
+                // Taxa deduzida da depreciação acumulada: máquinas 10%, veículos e softwares 20%
+                aVal := {"1", "N", "01", "0", "SALDO ABERTURA 30/06/2027", ;
+                         IIf(Left(cCod, 3) == "MAQ", "10", "20"), EvCtDepr(cCod), ;
+                         IIf(Left(cCod, 3) == "SOF", "1202002", "1201003"), cNome, ;
+                         Left(cCod, 1) + Right(cCod, 5)}   // plaqueta: M00001, V00001, S00001
+            Case cTab == "TN0"
+                // Departamento "*" = todos: o centro de custo e a função já delimitam o risco
+                aVal := {EvCol(aCab, aCsv[nL], "TN0_DTAVAL"), ;
+                         EvFonte(EvCol(aCab, aCsv[nL], "TN0_AGENTE"), EvCol(aCab, aCsv[nL], "TN0_DESAGE"))[1], ;
+                         "T" + EvCol(aCab, aCsv[nL], "TN0_CODFUN"), "*", ;
+                         EvCol(aCab, aCsv[nL], "TN0_INSALU"), EvCol(aCab, aCsv[nL], "TN0_PERICU")}
+            Case cTab == "SRF"
+                aVal := {"1", "30"}   // período em aberto, 30 dias de direito
+            Case cTab == "SRD"
+                // Folha mensal, pagamento 01, paga até o dia 5 do mês seguinte
+                aVal := {cNome, Right(cNome, 2), ;
+                         DToS(DataValida(MonthSum(SToD(cNome + "05"), 1), .F.)), "01", "FOL", "00001", "V", ;
+                         "I", "A", EvIncFol(cCod), EvIncFol(cCod), EvIncFol(cCod)}
+            Case cTab == "TN3"
+                aVal := {"F00007", "01"}
+            Case cTab == "SRB"
+                aVal := {IIf(("|" + Left(cNome, At(" ", cNome) - 1) + "|") $ ;
+                             "|SOFIA|GABRIELA|LAURA|HELENA|CLARA|MANUELA|ALICE|VALENTINA|", "F", "M")}
+        EndCase
+        For nI := 1 To Len(aVal)
+            AAdd(aCsv[nL], aVal[nI])
+        Next nI
+    Next nL
+
+    For nI := 1 To Len(aNovos)
+        AAdd(aCab, aNovos[nI])
+    Next nI
+Return
+
+// Centro de custo de cada recurso
+Static Function EvCcRec(cRec)
+    Local cCusto := ""
+    Do Case
+        Case cRec $ "REC011|REC012|REC013|REC014"        ; cCusto := "012001"
+        Case cRec == "REC015"                            ; cCusto := "012002"
+        Case cRec == "REC016"                            ; cCusto := "012301"
+        Case cRec == "REC017"                            ; cCusto := "012202"
+        Case cRec $ "REC021|REC022|REC023|REC024"        ; cCusto := "022001"
+        Case cRec == "REC025"                            ; cCusto := "022301"
+        Case cRec == "REC026"                            ; cCusto := "022202"
+    EndCase
+Return cCusto
+
+// Unidade da verba: H = horas, D = dias, V = valor
+Static Function EvTpVerba(cVerba)
+    Local cTipo := "V"
+    Do Case
+        Case cVerba $ "002|003|004|101|102|504|506" ; cTipo := "H"
+        Case cVerba $ "201|203"                 ; cTipo := "D"
+    EndCase
+Return cTipo
+
+Static Function EvUfFil(cFil)
+    Local cUf := "ES"
+    Do Case
+        Case cFil == "02" ; cUf := "SC"
+        Case cFil == "03" ; cUf := "SP"
+    EndCase
+Return cUf
+
+// Valor de um campo dentro do registro
+Static Function EvValor(aDados, cCampo)
+    Local nPos := AScan(aDados, {|x| x[1] == cCampo})
+Return IIf(nPos > 0, aDados[nPos][2], "")
+
+Static Function EvPai(cTab, aDados)
+    Local cPai := ""
+    Do Case
+        Case cTab == "SG1" ; cPai := EvValor(aDados, "G1_COD")
+        Case cTab == "SG2" ; cPai := EvValor(aDados, "G2_PRODUTO") + EvValor(aDados, "G2_CODIGO")
+        Case cTab == "SRB" ; cPai := EvValor(aDados, "RB_MAT")
+        Case cTab == "CT2" ; cPai := EvValor(aDados, "CT2_LOTE") + EvValor(aDados, "CT2_SBLOTE") + EvValor(aDados, "CT2_DOC")
+    EndCase
+Return cPai
+
+// Gravação das rotinas com cabeçalho e itens
+Static Function EvGrvGrupo(cTab, aLinhas)
+    Local aCabec := {}
+    Local aItens := {}
+    Local nI     := 0
+    Private lMsErroAuto    := .F.
+    Private lMsHelpAuto    := .T.
+    Private lAutoErrNoFile := .T.
+
+    If cTab == "SG2"
+        Return EvGrvRot(aLinhas)
+    EndIf
+    If cTab == "CT2"
+        Return EvGrvLanc(aLinhas)
+    EndIf
+
+    If cTab == "SG1"
+        aCabec := {{"G1_COD", EvValor(aLinhas[1], "G1_COD"), Nil}, ;
+                   {"G1_QUANT", 1, Nil}, ;
+                   {"NIVALT", "N", Nil}}   // recálculo de níveis exige o novo gestor de procedures
+        For nI := 1 To Len(aLinhas)
+            AAdd(aItens, {{"G1_COD",   EvValor(aLinhas[nI], "G1_COD"), Nil}, ;
+                          {"G1_COMP",  EvValor(aLinhas[nI], "G1_COMP"), Nil}, ;
+                          {"G1_TRT",   Space(TamSX3("G1_TRT")[1]), Nil}, ;
+                          {"G1_QUANT", EvValor(aLinhas[nI], "G1_QUANT"), Nil}, ;
+                          {"G1_PERDA", 0, Nil}, ;
+                          {"G1_INI",   EvValor(aLinhas[nI], "G1_INI"), Nil}, ;
+                          {"G1_FIM",   EvValor(aLinhas[nI], "G1_FIM"), Nil}})
+        Next nI
+        MSExecAuto({|x, y, z| PCPA200(x, y, z)}, aCabec, aItens, 3)
+    Else
+        aCabec := {{"RA_FILIAL", xFilial("SRA"), Nil}, ;
+                   {"RA_MAT", EvValor(aLinhas[1], "RB_MAT"), Nil}}
+        MSExecAuto({|x, y, k, w| GPEA020(x, y, k, w)}, 3, aCabec, aLinhas, 3)
+    EndIf
+Return EvErroAuto()
+
+// Roteiro de operações: produto e código no cabeçalho, operações na grade
+Static Function EvGrvRot(aLinhas)
+    Local oModel  := FWLoadModel("MATA632")
+    Local oCab    := Nil
+    Local oDet    := Nil
+    Local aErro   := {}
+    Local aCampos := {"G2_OPERAC", "G2_RECURSO", "G2_DESCRI", "G2_TEMPAD"}
+    Local cErro   := ""
+    Local xValor  := Nil
+    Local lOk     := .T.
+    Local nI      := 0
+    Local nC      := 0
+
+    oModel:SetOperation(MODEL_OPERATION_INSERT)
+    lOk := oModel:Activate()
+    If lOk
+        oCab := oModel:GetModel("MATA632_CAB")
+        oDet := oModel:GetModel("MATA632_SG2")
+        lOk  := oCab:SetValue("G2_CODIGO", EvValor(aLinhas[1], "G2_CODIGO")) .And. ;
+                oCab:SetValue("G2_PRODUTO", EvValor(aLinhas[1], "G2_PRODUTO"))
+        For nI := 1 To Len(aLinhas)
+            If lOk .And. nI > 1
+                lOk := oDet:AddLine() == nI
+            EndIf
+            For nC := 1 To Len(aCampos)
+                If lOk
+                    If aCampos[nC] == "G2_DESCRI"
+                        // O CSV não traz a descrição da operação: usa a do recurso
+                        xValor := PadR(Posicione("SH1", 1, xFilial("SH1") + EvValor(aLinhas[nI], "G2_RECURSO"), "H1_DESCRI"), ;
+                                       TamSX3("G2_DESCRI")[1])
+                    Else
+                        xValor := EvValor(aLinhas[nI], aCampos[nC])
+                    EndIf
+                    lOk := oDet:SetValue(aCampos[nC], xValor)
+                EndIf
+            Next nC
+        Next nI
+    EndIf
+
+    lOk := lOk .And. oModel:VldData() .And. oModel:CommitData()
+    If !lOk
+        aErro := oModel:GetErrorMessage()
+        cErro := cValToChar(aErro[4]) + " - " + cValToChar(aErro[6]) + " " + cValToChar(aErro[7])
+    EndIf
+
+    oModel:DeActivate()
+    oModel:Destroy()
+Return cErro
+
+// Descrições que ficariam iguais depois do corte em 20 posições
+Static Function EvDescVerba(cDesc)
+    Do Case
+        Case cDesc == "DESCONTO IRRF SOBRE SALARIOS"                    ; cDesc := "IRRF SALARIOS"
+        Case cDesc == "DESCONTO IRRF SOBRE FERIAS"                      ; cDesc := "IRRF FERIAS"
+        Case cDesc == "DESCONTO IRRF SOBRE DECIMO TERCEIRO"             ; cDesc := "IRRF 13 SALARIO"
+    EndCase
+Return cDesc
+
+// Separa as verbas do CSV que juntam mais de um identificador de cálculo
+// A verba nova herda tipo, incidências e natureza da verba de origem
+Static Function EvVerbas(aCab, aCsv)
+    Local aNome  := {{"504", "FALTAS"}, ;
+                     {"801", "BASE INSS ATE LIMITE"}, ;
+                     {"804", "INSS EMPRESA"}, ;
+                     {"806", "PROVISAO FERIAS"}, ;
+                     {"807", "INSS PROV FERIAS"}, ;
+                     {"809", "INSS PROV 13 SALARIO"}}
+    Local aNova  := {{"506", "ATRASOS", "504"}, ;
+                     {"810", "INSS TERCEIROS", "804"}, ;
+                     {"811", "INSS RAT", "804"}, ;
+                     {"812", "PROVISAO 1/3 FERIAS", "806"}, ;
+                     {"813", "FGTS PROV FERIAS", "807"}, ;
+                     {"814", "FGTS PROV 13 SALARIO", "809"}, ;
+                     {"815", "BASE INSS ACIMA LIM", "801"}}
+    Local aLinha := {}
+    Local nCod   := AScan(aCab, {|x| x == "RV_COD"})
+    Local nDesc  := AScan(aCab, {|x| x == "RV_DESC"})
+    Local nFgts  := AScan(aCab, {|x| x == "RV_FGTS"})
+    Local nI     := 0
+    Local nPos   := 0
+
+    For nI := 1 To Len(aNova)
+        nPos := AScan(aCsv, {|x| x[nCod] == aNova[nI][3]})
+        If nPos > 0 .And. AScan(aCsv, {|x| x[nCod] == aNova[nI][1]}) == 0
+            aLinha := AClone(aCsv[nPos])
+            aLinha[nCod]  := aNova[nI][1]
+            aLinha[nDesc] := aNova[nI][2]
+            AAdd(aCsv, aLinha)
+        EndIf
+    Next nI
+
+    For nI := 1 To Len(aNome)
+        nPos := AScan(aCsv, {|x| x[nCod] == aNome[nI][1]})
+        If nPos > 0
+            aCsv[nPos][nDesc] := aNome[nI][2]
+        EndIf
+    Next nI
+
+    // O desconto da 1ª parcela do 13º (Id 0183) precisa abater a base do FGTS
+    nPos := AScan(aCsv, {|x| x[nCod] == "505"})
+    If nPos > 0 .And. nFgts > 0
+        aCsv[nPos][nFgts] := "S"
+    EndIf
+Return
+
+// Identificador de cálculo de cada verba, conferido com a RCN da base
+Static Function EvIdVerba(cVerba)
+    Local aIds := {{"001", "0031"}, {"002", "0032"}, {"003", "0033"}, {"103", "0035"}, ;
+                   {"151", "0038"}, {"152", "0036"}, {"201", "0072"}, {"202", "0077"}, ;
+                   {"203", "0074"}, {"204", "0079"}, {"251", "0022"}, {"252", "0024"}, ;
+                   {"253", "0028"}, {"301", "0052"}, {"303", "0721"}, {"351", "0034"}, ;
+                   {"352", "0040"}, {"401", "0064"}, {"402", "0070"}, {"403", "0066"}, ;
+                   {"404", "0067"}, {"405", "0071"}, {"501", "0007"}, {"502", "0051"}, ;
+                   {"504", "0054"}, {"505", "0183"}, {"506", "0055"}, {"801", "0013"}, ;
+                   {"802", "0017"}, {"803", "0015"}, {"804", "0148"}, {"805", "0018"}, ;
+                   {"806", "0130"}, {"807", "0131"}, {"808", "0136"}, {"809", "0137"}, ;
+                   {"810", "0149"}, {"811", "0150"}, {"812", "0255"}, {"813", "0132"}, ;
+                   {"814", "0138"}, {"815", "0014"}}
+    Local nPos := AScan(aIds, {|x| x[1] == cVerba})
+Return IIf(nPos > 0, aIds[nPos][2], "")
+
+// Códigos de incidência do eSocial das verbas que entram nas bases de IRRF, INSS e FGTS
+// 11 = mensal, 12 = 13º salário, 13 = férias (só IRRF), 21 = salário maternidade (só INSS)
+Static Function EvIncid(cVerba, cTributo)
+    Local cInc := ""
+    Do Case
+        Case cVerba $ "001|002|003|004|005|101|102|103|151|152|504|506"
+            cInc := "11"
+        Case cVerba $ "201|202"
+            cInc := IIf(cTributo == "IR", "13", "11")
+        Case cVerba $ "252|253"
+            cInc := "12"
+        Case cVerba == "352"
+            cInc := IIf(cTributo == "CP", "21", "11")
+    EndCase
+Return cInc
+
+// O CSV do ativo traz campos da SN1 e da SN3 na mesma linha
+Static Function EvAlias(cTab, cCampo)
+Return IIf(Left(cCampo, 3) == "N3_", "SN3", cTab)
+
+// Parâmetros e calendário contábil que afetam a carga de 30/06/2027
+Static Function EvParam4()
+    Local aPar := {"MV_ULMES", "MV_DATAFIN", "MV_ULTDEPR", "MV_ATFMOED"}
+    Local dRef := SToD("20270630")
+    Local cCal := ""
+    Local nI   := 0
+
+    EvLog(CRLF + "=== PARÂMETROS DA ETAPA 4 ===")
+    EvLog("Data base: " + DToC(dDataBase))
+    For nI := 1 To Len(aPar)
+        EvLog(aPar[nI] + ": " + cValToChar(SuperGetMv(aPar[nI], .F., "não existe")))
+    Next nI
+
+    cCal := EvCalend(dRef)
+    If !Empty(cCal)
+        EvLog("Calendário contábil: " + cCal)
+    Else
+        EvLog("ATENÇÃO: não há calendário contábil (CTG) que inclua 30/06/2027.")
+    EndIf
+Return
+
+// Calendário contábil que inclui a data; vazio se não houver
+Static Function EvCalend(dRef)
+    Local cCal := ""
+    DbSelectArea("CTG")
+    CTG->(DbSetOrder(1))
+    CTG->(DbGoTop())
+    While !CTG->(Eof()) .And. Empty(cCal)
+        If CTG->CTG_FILIAL == xFilial("CTG") .And. CTG->CTG_DTINI <= dRef .And. CTG->CTG_DTFIM >= dRef
+            cCal := CTG->CTG_CALEND + " período " + CTG->CTG_PERIOD + " situação " + CTG->CTG_STATUS
+        EndIf
+        CTG->(DbSkip())
+    EndDo
+Return cCal
+
+// Os lançamentos da EV04 (lote 008854) ficam fora até existir a filial dela
+Static Function EvSemEv04(aCab, aCsv)
+    Local nLote := AScan(aCab, {|x| x == "CT2_LOTE"})
+    Local nL    := 0
+    Local nFora := 0
+    For nL := Len(aCsv) To 2 Step -1
+        If AllTrim(aCsv[nL][nLote]) == "008854"
+            ADel(aCsv, nL)
+            ASize(aCsv, Len(aCsv) - 1)
+            nFora++
+        EndIf
+    Next nL
+    EvLog("AVISO: " + cValToChar(nFora) + " linhas do lote 008854 (EV04 BELEM) ficaram de fora.")
+Return
+
+// Conta de despesa de depreciação de cada bem
+Static Function EvCtDepr(cBem)
+    Local cConta := "3401008"   // logística e distribuição
+    Do Case
+        Case Left(cBem, 3) == "SOF"                                   ; cConta := "3401003"   // TI
+        Case cBem $ "MAQ0000001|MAQ0000002|MAQ0000003|MAQ0000004"     ; cConta := "3201004"   // industrial
+        Case cBem == "VEI0000002"                                     ; cConta := "3301005"   // contratos
+    EndCase
+Return cConta
+
+// Ativo: campos N1 no cabeçalho e N3 no item
+Static Function EvGrvAtivo(aDados)
+    Local aCabec := {}
+    Local aItem  := {}
+    Local nI     := 0
+
+    AAdd(aItem, {"N3_CBASE", EvValor(aDados, "N1_CBASE"), Nil})
+    AAdd(aItem, {"N3_ITEM", EvValor(aDados, "N1_ITEM"), Nil})
+    For nI := 1 To Len(aDados)
+        If Left(aDados[nI][1], 3) == "N1_"
+            AAdd(aCabec, aDados[nI])
+        Else
+            AAdd(aItem, aDados[nI])
+        EndIf
+    Next nI
+    MSExecAuto({|x, y, z| ATFA012(x, y, z)}, aCabec, {aItem}, 3)
+Return EvErroAuto()
+
+// Marca o título como já contabilizado: ele está no lançamento de abertura
+Static Function EvMarcaLa(cTab, aDados)
+    Local aChave := EvChave(cTab)
+    Local cChave := ""
+    Local nI     := 0
+    Local nPos   := 0
+
+    If lMsErroAuto
+        Return
+    EndIf
+    For nI := 1 To Len(aChave)
+        cChave += EvValor(aDados, aChave[nI])
+    Next nI
+    nPos := (cTab)->(FieldPos(Right(cTab, 2) + "_LA"))
+    If nPos > 0 .And. EvExiste(cTab, cChave)
+        RecLock(cTab, .F.)
+        (cTab)->(FieldPut(nPos, "S"))
+        (cTab)->(MsUnlock())
+    EndIf
+Return
+
+// Lançamento contábil: um documento com todas as linhas
+Static Function EvGrvLanc(aLinhas)
+    Local aCabec := {}
+    Local aItens := {}
+    Local nI     := 0
+    Private CTF_LOCK := 0
+    Private lSubLote := .T.
+
+    aCabec := {{"DDATALANC",  EvValor(aLinhas[1], "CT2_DATA"), Nil}, ;
+               {"CLOTE",      EvValor(aLinhas[1], "CT2_LOTE"), Nil}, ;
+               {"CSUBLOTE",   EvValor(aLinhas[1], "CT2_SBLOTE"), Nil}, ;
+               {"CDOC",       EvValor(aLinhas[1], "CT2_DOC"), Nil}, ;
+               {"CPADRAO",    "", Nil}, ;
+               {"NTOTINF",    0, Nil}, ;
+               {"NTOTINFLOT", 0, Nil}}
+    For nI := 1 To Len(aLinhas)
+        AAdd(aItens, {{"CT2_FILIAL", xFilial("CT2"), Nil}, ;
+                      {"CT2_LINHA",  EvValor(aLinhas[nI], "CT2_LINHA"), Nil}, ;
+                      {"CT2_MOEDLC", "01", Nil}, ;
+                      {"CT2_DC",     EvValor(aLinhas[nI], "CT2_DC"), Nil}, ;
+                      {"CT2_DEBITO", EvValor(aLinhas[nI], "CT2_DEBITO"), Nil}, ;
+                      {"CT2_CREDIT", EvValor(aLinhas[nI], "CT2_CREDIT"), Nil}, ;
+                      {"CT2_VALOR",  EvValor(aLinhas[nI], "CT2_VALOR"), Nil}, ;
+                      {"CT2_ORIGEM", "EVCARGA", Nil}, ;
+                      {"CT2_HP",     "", Nil}, ;
+                      {"CT2_HIST",   EvValor(aLinhas[nI], "CT2_HIST"), Nil}})
+    Next nI
+    MSExecAuto({|x, y, z| CTBA102(x, y, z)}, aCabec, aItens, 3)
+Return EvErroAuto()
+
+// Valor de uma coluna do CSV pelo nome
+Static Function EvCol(aCab, aLinha, cCampo)
+    Local nPos := AScan(aCab, {|x| x == cCampo})
+Return IIf(nPos > 0, AllTrim(aLinha[nPos]), "")
+
+// Agente do CSV: código, nome, grupo, avaliação (1 quantitativa, 2 qualitativa) e adicional
+// Grupo: 1 físico, 2 químico, 4 ergonômico, 5 acidente. Adicional: 1 insalubridade, 2 periculosidade
+Static Function EvAgente(cNome)
+    Local aAgente := {cNome, cNome, "", "", ""}
+    Do Case
+        Case cNome == "ELETRICIDADE"             ; aAgente := {"ELETRIC", cNome, "5", "2", "2"}
+        Case cNome == "TRABALHO EM ALTURA"       ; aAgente := {"ALTURA", cNome, "5", "2", ""}
+        Case cNome == "RUIDO CONTINUO"           ; aAgente := {"RUIDO", cNome, "1", "1", "1"}
+        Case cNome == "FUMOS METALICOS DE SOLDA" ; aAgente := {"FUMOS", cNome, "2", "2", "1"}
+        Case cNome == "SOLVENTES DE PINTURA"     ; aAgente := {"SOLVENTES", cNome, "2", "2", "1"}
+        Case cNome == "ERGONOMIA"                ; aAgente := {"ERGONOMIA", cNome, "4", "2", ""}
+    EndCase
+Return aAgente
+
+// Fonte geradora: código e nome
+Static Function EvFonte(cAgente, cDescri)
+    Local aFonte := {"F0000", "NAO INFORMADA"}
+    Do Case
+        Case "EMPILHADEIRA" $ cDescri                ; aFonte := {"F0006", "EMPILHADEIRAS"}
+        Case cAgente == "ELETRICIDADE"               ; aFonte := {"F0001", "PAINEIS E REDES ENERGIZADAS"}
+        Case cAgente == "TRABALHO EM ALTURA"         ; aFonte := {"F0002", "ATIVIDADES ACIMA DE 2 METROS"}
+        Case cAgente == "RUIDO CONTINUO"             ; aFonte := {"F0003", "MAQUINAS CNC E PRENSAS"}
+        Case cAgente == "FUMOS METALICOS DE SOLDA"   ; aFonte := {"F0004", "SOLDA MIG MAG"}
+        Case cAgente == "SOLVENTES DE PINTURA"       ; aFonte := {"F0005", "CABINE DE PINTURA"}
+        Case cAgente == "ERGONOMIA"                  ; aFonte := {"F0007", "POSTURA E MOVIMENTACAO DE CARGAS"}
+    EndCase
+Return aFonte
+
+// Agentes, fontes, tarefas e ambientes exigidos pelos riscos da filial logada
+Static Function EvApoio4(lGravar, aCab, aCsv)
+    Local aAgente := {}
+    Local aFonte  := {}
+    Local cFuncao := ""
+    Local nL      := 0
+
+    For nL := 2 To Len(aCsv)
+        If EvCol(aCab, aCsv[nL], "TN0_FILIAL") != AllTrim(cFilAnt)
+            Loop
+        EndIf
+        aAgente := EvAgente(EvCol(aCab, aCsv[nL], "TN0_AGENTE"))
+        aFonte  := EvFonte(EvCol(aCab, aCsv[nL], "TN0_AGENTE"), EvCol(aCab, aCsv[nL], "TN0_DESAGE"))
+        cFuncao := EvCol(aCab, aCsv[nL], "TN0_CODFUN")
+        EvItem4(lGravar, "TMA", {{"TMA_AGENTE", aAgente[1]}, {"TMA_NOMAGE", aAgente[2]}, {"TMA_GRISCO", aAgente[3]}, ;
+                                 {"TMA_AVALIA", aAgente[4]}, {"TMA_TIPADI", aAgente[5]}})
+        EvItem4(lGravar, "TN7", {{"TN7_FONTE", aFonte[1]}, {"TN7_NOMFON", aFonte[2]}})
+        EvItem4(lGravar, "TN5", {{"TN5_CODTAR", "T" + cFuncao}, ;
+                                 {"TN5_NOMTAR", "ATIVIDADES " + AllTrim(Posicione("SRJ", 1, xFilial("SRJ") + ;
+                                                PadR(cFuncao, TamSX3("RJ_FUNCAO")[1]), "RJ_DESC"))}})
+        EvItem4(lGravar, "TNE", {{"TNE_CODAMB", EvCol(aCab, aCsv[nL], "TN0_CODAMB")}, ;
+                                 {"TNE_NOME", EvCol(aCab, aCsv[nL], "TNE_NOME")}})
+    Next nL
+Return
+
+// Inclui um cadastro de apoio se ele ainda não existir; o primeiro campo é a chave
+Static Function EvItem4(lGravar, cTab, aCampos)
+    If EvExiste(cTab, PadR(aCampos[1][2], TamSX3(aCampos[1][1])[1]))
+        Return
+    EndIf
+    If lGravar
+        EvInclui(cTab, aCampos)
+    Else
+        AAdd(aEvApoio, cTab + AllTrim(aCampos[1][2]))
+    EndIf
+    EvLog(IIf(lGravar, "Incluído: ", "Apto a incluir: ") + cTab + " " + aCampos[1][2] + " - " + aCampos[2][2])
+Return
+
+// Saldo inicial dos bancos: movimento a receber em 30/06/2027
+Static Function EvBancos(lGravar)
+    Local aSaldo := {}
+    Local aDados := {}
+    Local cErro  := ""
+    Local cChave := ""
+    Local nI     := 0
+    Private lMsErroAuto    := .F.
+    Private lMsHelpAuto    := .T.
+    Private lAutoErrNoFile := .T.
+
+    EvLog(CRLF + "=== SALDO DOS BANCOS (SE5) ===")
+    Do Case
+        Case AllTrim(cFilAnt) == "01"
+            AAdd(aSaldo, {"901", "1001", "100201", 600000})
+            AAdd(aSaldo, {"902", "2001", "200301", 250000})
+        Case AllTrim(cFilAnt) == "02"
+            AAdd(aSaldo, {"901", "1002", "100202", 370000})
+            AAdd(aSaldo, {"902", "2002", "200302", 150000})
+        Case AllTrim(cFilAnt) == "03"
+            AAdd(aSaldo, {"901", "1003", "100203", 300000})
+            AAdd(aSaldo, {"902", "2003", "200303", 130000})
+    EndCase
+    If Len(aSaldo) == 0
+        EvLog("ATENÇÃO: não há divisão de saldo definida para esta filial.")
+    EndIf
+
+    For nI := 1 To Len(aSaldo)
+        cErro  := ""
+        cChave := PadR(aSaldo[nI][1], TamSX3("A6_COD")[1]) + PadR(aSaldo[nI][2], TamSX3("A6_AGENCIA")[1]) + ;
+                  PadR(aSaldo[nI][3], TamSX3("A6_NUMCON")[1])
+        If !EvExiste("SA6", cChave)
+            EvLog("ERRO " + aSaldo[nI][1] + ": conta não existe (SA6).")
+            Loop
+        EndIf
+        cChave := "20270630" + PadR(aSaldo[nI][1], TamSX3("E5_BANCO")[1]) + PadR(aSaldo[nI][2], TamSX3("E5_AGENCIA")[1]) + ;
+                  PadR(aSaldo[nI][3], TamSX3("E5_CONTA")[1])
+        If EvExiste("SE5", cChave)
+            EvLog("Já existia: banco " + aSaldo[nI][1])
+            Loop
+        EndIf
+        If lGravar
+            lMsErroAuto := .F.
+            aDados := {{"E5_DATA",    SToD("20270630"), Nil}, ;
+                       {"E5_MOEDA",   "M1", Nil}, ;
+                       {"E5_VALOR",   aSaldo[nI][4], Nil}, ;
+                       {"E5_NATUREZ", PadR("NF012", TamSX3("E5_NATUREZ")[1]), Nil}, ;
+                       {"E5_BANCO",   PadR(aSaldo[nI][1], TamSX3("E5_BANCO")[1]), Nil}, ;
+                       {"E5_AGENCIA", PadR(aSaldo[nI][2], TamSX3("E5_AGENCIA")[1]), Nil}, ;
+                       {"E5_CONTA",   PadR(aSaldo[nI][3], TamSX3("E5_CONTA")[1]), Nil}, ;
+                       {"E5_HISTOR",  "SALDO ABERTURA 30/06/2027", Nil}}
+            MSExecAuto({|x, y, z| FINA100(x, y, z)}, 0, aDados, 4)
+            cErro := EvErroAuto()
+            If Empty(cErro) .And. EvExiste("SE5", cChave)
+                // Já está no lançamento de abertura: não contabilizar de novo
+                RecLock("SE5", .F.)
+                SE5->E5_LA := "S"
+                SE5->(MsUnlock())
+            EndIf
+        EndIf
+        If Empty(cErro)
+            EvLog(IIf(lGravar, "Incluído: ", "Apto a incluir: ") + "banco " + aSaldo[nI][1] + ;
+                  " valor " + cValToChar(aSaldo[nI][4]))
+        Else
+            EvLog("ERRO " + aSaldo[nI][1] + ": " + cErro)
+        EndIf
+    Next nI
+Return
+
+// Compara o saldo inicial (SB9) e o saldo atual (SB2) com o CSV.
+// Na gravação, cria com a função padrão o registro da SB2 que faltar (zerado; o MATA300 calcula)
+Static Function EvConfEst(cArquivo, lGravar)
+    Local aCsv   := EvLeCsv(cArquivo)
+    Local cChave := ""
+    Local cProd  := ""
+    Local cSitua := ""
+    Local lSb2   := .F.
+    Local nQtde  := 0
+    Local nValor := 0
+    Local nOk    := 0
+    Local nDif   := 0
+    Local nL     := 0
+
+    EvLog(CRLF + "=== CONFERÊNCIA DO ESTOQUE (SB9 x SB2) ===")
+    For nL := 2 To Len(aCsv)
+        If EvCol(aCsv[1], aCsv[nL], "B9_FILIAL") != AllTrim(cFilAnt)
+            Loop
+        EndIf
+        cProd  := EvCol(aCsv[1], aCsv[nL], "B9_COD")
+        cChave := PadR(cProd, TamSX3("B9_COD")[1]) + ;
+                  PadR(EvCol(aCsv[1], aCsv[nL], "B9_LOCAL"), TamSX3("B9_LOCAL")[1])
+        nQtde  := Val(EvCol(aCsv[1], aCsv[nL], "B9_QINI"))
+        nValor := Val(EvCol(aCsv[1], aCsv[nL], "B9_VINI1"))
+
+        DbSelectArea("SB9")
+        SB9->(DbSetOrder(1))
+        If !SB9->(MsSeek(xFilial("SB9") + cChave))
+            nDif++
+            EvLog("DIFERENÇA " + cProd + ": sem saldo inicial (SB9).")
+            Loop
+        EndIf
+        DbSelectArea("SB2")
+        SB2->(DbSetOrder(1))
+        lSb2 := SB2->(MsSeek(xFilial("SB2") + cChave))
+        If !lSb2 .And. lGravar
+            CriaSB2(SB9->B9_COD, SB9->B9_LOCAL)
+            DbSelectArea("SB2")
+            SB2->(DbSetOrder(1))
+            lSb2 := SB2->(MsSeek(xFilial("SB2") + cChave))
+            EvLog(IIf(lSb2, "SB2 criada para " + cProd + ". Rode o Refaz Saldos (MATA300) para este produto.", ;
+                      "ERRO " + cProd + ": a SB2 não foi criada."))
+        EndIf
+
+        If lSb2 .And. Abs(SB9->B9_QINI - nQtde) < 0.01 .And. Abs(SB9->B9_VINI1 - nValor) < 0.01 .And. ;
+           Abs(SB2->B2_QATU - nQtde) < 0.01 .And. Abs(SB2->B2_VATU1 - nValor) < 0.01
+            nOk++
+        Else
+            nDif++
+            cSitua := IIf(lSb2, cValToChar(SB2->B2_QATU) + " / " + cValToChar(SB2->B2_VATU1), "não existe")
+            EvLog("DIFERENÇA " + cProd + ": CSV " + cValToChar(nQtde) + " / " + cValToChar(nValor) + ;
+                  " | SB9 " + cValToChar(SB9->B9_QINI) + " / " + cValToChar(SB9->B9_VINI1) + " | SB2 " + cSitua)
+        EndIf
+    Next nL
+    EvLog("Conferem: " + cValToChar(nOk) + " | Diferenças: " + cValToChar(nDif))
+Return
+
+// Proventos com incidência de INSS, IRRF e FGTS entre as verbas dos acumulados
+Static Function EvIncFol(cVerba)
+Return IIf(cVerba $ "001|151|152", "S", "N")
+
+// Mostra os períodos de cálculo (RCH) de 2027 do processo 00001, só para conferência
+Static Function EvParFol()
+    Local nTotal := 0
+
+    EvLog(CRLF + "=== PERÍODOS DE CÁLCULO DA FOLHA (RCH) ===")
+    DbSelectArea("RCH")
+    RCH->(DbSetOrder(1))
+    RCH->(MsSeek(xFilial("RCH")))
+    While !RCH->(Eof()) .And. RCH->RCH_FILIAL == xFilial("RCH")
+        If AllTrim(RCH->RCH_PROCES) == "00001" .And. Left(RCH->RCH_PER, 4) == "2027"
+            nTotal++
+            EvLog("Período " + AllTrim(RCH->RCH_PER) + " pagamento " + RCH->RCH_NUMPAG + ;
+                  " roteiro " + RCH->RCH_ROTEIR)
+        EndIf
+        RCH->(DbSkip())
+    EndDo
+    If nTotal == 0
+        EvLog("ATENÇÃO: não há períodos de 2027 para o processo 00001.")
+    EndIf
+Return
+
+// ASOs (TMY) e treinamentos de NR (RA4): as duas tabelas vêm do mesmo CSV
+Static Function EvSaude(cArquivo, lGravar)
+    Local aCsv := EvLeCsv(cArquivo)
+
+    If Len(aCsv) < 2
+        EvLog(CRLF + "ERRO: arquivo não encontrado ou vazio: " + cArquivo)
+        Return
+    EndIf
+    EvAsos(aCsv, lGravar)
+    EvTreina(aCsv, lGravar)
+Return
+
+// Lista uma tabela genérica no log, para conferir os códigos aceitos
+Static Function EvListaX5(cTabela)
+    Local aItens := FWGetSX5(cTabela)
+    Local cTexto := ""
+    Local nI     := 0
+
+    For nI := 1 To Len(aItens)
+        cTexto += AllTrim(aItens[nI][3]) + "=" + AllTrim(aItens[nI][4]) + "; "
+    Next nI
+    EvLog("Tabela SX5-" + cTabela + ": " + IIf(Empty(cTexto), "vazia", cTexto))
+Return
+
+// Exames periódicos com parecer apto, ligados à ficha médica do funcionário
+Static Function EvAsos(aCsv, lGravar)
+    Local cMedico := "000000000901"
+    Local cExame  := "NR7"
+    Local cFicha  := ""
+    Local cMat    := ""
+    Local cErro   := ""
+    Local cNumero := ""
+    Local dData   := SToD("")
+    Local lExiste := .F.
+    Local nOk     := 0
+    Local nExiste := 0
+    Local nErro   := 0
+    Local nL      := 0
+
+    EvLog(CRLF + "=== ASO (TMY) ===")
+    EvListaX5("P1")
+    EvObrigat("TMK", {"TMK_CODUSU", "TMK_NOMUSU", "TMK_ENTCLA", "TMK_NUMENT", "TMK_UF", "TMK_DTINIC", ;
+                      "TMK_SESMT", "TMK_INDFUN", "TMK_RESAMB", "TMK_QTDHRS"})
+    EvObrigat("TM4", {"TM4_EXAME", "TM4_NOMEXA", "TM4_DESEXA", "TM4_INDRES", "TM4_ADMISS", "TM4_DEMISS", "TM4_RETORN"})
+    EvObrigat("TMY", {"TMY_NUMASO", "TMY_NUMFIC", "TMY_EXAME", "TMY_DTPROG", "TMY_DTGERA", "TMY_DTEMIS", ;
+                      "TMY_INDPAR", "TMY_CODUSU", "TMY_NATEXA", "TMY_INDEXA"})
+    If !EvExisteX5("P1", "1")
+        EvLog("ATENÇÃO: função 1 do usuário SESMT não existe (SX5-P1).")
+    EndIf
+    EvItem4(lGravar, "TMK", {{"TMK_CODUSU", cMedico}, {"TMK_NOMUSU", "MEDICO COORDENADOR PCMSO FIC"}, ;
+                             {"TMK_ENTCLA", "CRM"}, {"TMK_NUMENT", "000000"}, {"TMK_UF", "ES"}, ;
+                             {"TMK_DTINIC", SToD("20270101")}, {"TMK_SESMT", "1"}, {"TMK_INDFUN", "1"}, ;
+                             {"TMK_RESAMB", "2"}, {"TMK_QTDHRS", "04:00"}})
+    // O Protheus usa o código NR7 para a avaliação clínica do ASO
+    EvItem4(lGravar, "TM4", {{"TM4_EXAME", cExame}, {"TM4_NOMEXA", "AVALIACAO CLINICA"}, ;
+                             {"TM4_DESEXA", "AVALIACAO CLINICA OCUPACIONAL"}, {"TM4_INDRES", "1"}, ;
+                             {"TM4_ADMISS", "1"}, {"TM4_DEMISS", "1"}, {"TM4_RETORN", "1"}})
+
+    For nL := 2 To Len(aCsv)
+        If EvCol(aCsv[1], aCsv[nL], "FILIAL") != AllTrim(cFilAnt) .Or. EvCol(aCsv[1], aCsv[nL], "TIPO_REG") != "ASO"
+            Loop
+        EndIf
+        cErro   := ""
+        cFicha  := ""
+        cMat    := PadR(EvCol(aCsv[1], aCsv[nL], "MAT"), TamSX3("RA_MAT")[1])
+        dData   := SToD(EvCol(aCsv[1], aCsv[nL], "DATA_REALIZ"))
+        lExiste := .F.
+
+        If !EvExiste("SRA", cMat)
+            cErro := "Funcionário não existe (SRA). "
+        EndIf
+        If !EvExiste("TM4", PadR(cExame, TamSX3("TM4_EXAME")[1]))
+            cErro += "Exame " + cExame + " não existe (TM4). "
+        EndIf
+        If EvCol(aCsv[1], aCsv[nL], "RESULTADO") != "APTO"
+            cErro += "Resultado diferente de APTO. "
+        EndIf
+        // Índice 3: filial do funcionário + matrícula
+        DbSelectArea("TM0")
+        TM0->(DbSetOrder(3))
+        If TM0->(MsSeek(PadR(cFilAnt, TamSX3("TM0_FILFUN")[1]) + cMat))
+            cFicha := TM0->TM0_NUMFIC
+        Else
+            cErro += "Sem ficha médica (TM0): rode Gerar Fichas Med. (MDTA001). "
+        EndIf
+
+        If !Empty(cFicha)
+            DbSelectArea("TMY")
+            TMY->(DbSetOrder(2))
+            TMY->(MsSeek(xFilial("TMY") + cFicha))
+            While !TMY->(Eof()) .And. TMY->TMY_FILIAL == xFilial("TMY") .And. TMY->TMY_NUMFIC == cFicha
+                If TMY->TMY_DTEMIS == dData
+                    lExiste := .T.
+                EndIf
+                TMY->(DbSkip())
+            EndDo
+        EndIf
+
+        If !Empty(cErro)
+            nErro++
+            EvLog("ERRO " + cMat + ": " + cErro)
+        ElseIf lExiste
+            nExiste++
+        Else
+            If lGravar
+                cNumero := EvProxAso()
+                EvInclui("TMY", {{"TMY_NUMASO", cNumero}, {"TMY_NUMFIC", cFicha}, {"TMY_EXAME", cExame}, ;
+                                 {"TMY_DTPROG", dData}, {"TMY_DTGERA", dData}, {"TMY_DTEMIS", dData}, ;
+                                 {"TMY_INDPAR", "1"}, {"TMY_CODUSU", cMedico}, {"TMY_NATEXA", "2"}, ;
+                                 {"TMY_INDEXA", "2"}})
+            EndIf
+            nOk++
+        EndIf
+    Next nL
+    EvLog(IIf(lGravar, "Incluídos: ", "Aptos a incluir: ") + cValToChar(nOk) + ;
+          " | Já existiam: " + cValToChar(nExiste) + " | Erros: " + cValToChar(nErro))
+Return
+
+// Próximo número de ASO da filial
+Static Function EvProxAso()
+    Local cUltimo := StrZero(0, TamSX3("TMY_NUMASO")[1])
+
+    DbSelectArea("TMY")
+    TMY->(DbSetOrder(1))
+    TMY->(MsSeek(xFilial("TMY")))
+    While !TMY->(Eof()) .And. TMY->TMY_FILIAL == xFilial("TMY")
+        cUltimo := TMY->TMY_NUMASO
+        TMY->(DbSkip())
+    EndDo
+Return Soma1(cUltimo)
+
+// Curso de cada NR: código, descrição e carga horária
+Static Function EvCurso(cNr)
+    Local aCurso := {"", "", 0}
+    Do Case
+        Case cNr == "NR01" ; aCurso := {"0001", "NR-01 GRO E PGR", 4}
+        Case cNr == "NR05" ; aCurso := {"0005", "NR-05 CIPA", 16}
+        Case cNr == "NR06" ; aCurso := {"0006", "NR-06 USO DE EPI", 4}
+        Case cNr == "NR10" ; aCurso := {"0010", "NR-10 SEGURANCA ELETRICIDADE", 40}
+        Case cNr == "NR11" ; aCurso := {"0011", "NR-11 MOVIMENTACAO DE CARGAS", 16}
+        Case cNr == "NR12" ; aCurso := {"0012", "NR-12 MAQUINAS E EQUIPAMENTOS", 8}
+        Case cNr == "NR35" ; aCurso := {"0035", "NR-35 TRABALHO EM ALTURA", 8}
+    EndCase
+Return aCurso
+
+// Treinamentos de NR realizados, com validade
+Static Function EvTreina(aCsv, lGravar)
+    Local aCurso  := {}
+    Local cEntida := "0001"
+    Local cUnid   := IIf(EvExisteX5("R5", "H"), "H", "")
+    Local cMat    := ""
+    Local cErro   := ""
+    Local dData   := SToD("")
+    Local nOk     := 0
+    Local nExiste := 0
+    Local nErro   := 0
+    Local nL      := 0
+
+    EvLog(CRLF + "=== TREINAMENTOS DE NR (RA4) ===")
+    EvListaX5("R1")
+    EvListaX5("R5")
+    EvListaX5("R6")
+    EvObrigat("RA0", {"RA0_ENTIDA", "RA0_DESC"})
+    EvObrigat("RA1", {"RA1_CURSO", "RA1_DESC", "RA1_DURACA", "RA1_HORAS", IIf(Empty(cUnid), "", "RA1_UNDURA")})
+    EvObrigat("RA9", {"RA9_SINONI", "RA9_DESCR", "RA9_CURSO"})
+    EvObrigat("RA4", {"RA4_MAT", "RA4_CURSO", "RA4_SINONI", "RA4_ENTIDA", "RA4_DATAIN", "RA4_DATAFI", ;
+                      "RA4_VALIDA", "RA4_DURACA", "RA4_HORAS", "RA4_PRESEN", "RA4_EFICSN", ;
+                      IIf(Empty(cUnid), "", "RA4_UNDURA")})
+    EvItem4(lGravar, "RA0", {{"RA0_ENTIDA", cEntida}, {"RA0_DESC", "TREINAMENTO INTERNO SESMT FIC"}})
+
+    For nL := 2 To Len(aCsv)
+        If EvCol(aCsv[1], aCsv[nL], "FILIAL") != AllTrim(cFilAnt) .Or. EvCol(aCsv[1], aCsv[nL], "TIPO_REG") != "NR"
+            Loop
+        EndIf
+        cErro  := ""
+        cMat   := PadR(EvCol(aCsv[1], aCsv[nL], "MAT"), TamSX3("RA_MAT")[1])
+        dData  := SToD(EvCol(aCsv[1], aCsv[nL], "DATA_REALIZ"))
+        aCurso := EvCurso(EvCol(aCsv[1], aCsv[nL], "CODIGO_NR"))
+        If !EvExiste("SRA", cMat)
+            cErro := "Funcionário não existe (SRA). "
+        EndIf
+        If Empty(aCurso[1])
+            cErro += "Curso sem definição: " + EvCol(aCsv[1], aCsv[nL], "CODIGO_NR") + ". "
+        EndIf
+
+        If !Empty(cErro)
+            nErro++
+            EvLog("ERRO " + cMat + ": " + cErro)
+            Loop
+        EndIf
+        EvItem4(lGravar, "RA1", {{"RA1_CURSO", aCurso[1]}, {"RA1_DESC", aCurso[2]}, {"RA1_DURACA", aCurso[3]}, ;
+                                 {"RA1_HORAS", aCurso[3]}, {"RA1_UNDURA", cUnid}, {"RA1_TIPO", "C"}, {"RA1_AREA", "001"}})
+        EvItem4(lGravar, "RA9", {{"RA9_SINONI", aCurso[1]}, {"RA9_DESCR", aCurso[2]}, {"RA9_CURSO", aCurso[1]}})
+
+        If EvExiste("RA4", cMat + PadR(aCurso[1], TamSX3("RA4_CURSO")[1]))
+            nExiste++
+            Loop
+        EndIf
+        If lGravar
+            EvInclui("RA4", {{"RA4_MAT", cMat}, {"RA4_CURSO", aCurso[1]}, {"RA4_SINONI", aCurso[1]}, ;
+                             {"RA4_ENTIDA", cEntida}, {"RA4_DATAIN", dData}, {"RA4_DATAFI", dData}, ;
+                             {"RA4_VALIDA", SToD(EvCol(aCsv[1], aCsv[nL], "DATA_VALID"))}, ;
+                             {"RA4_DURACA", aCurso[3]}, {"RA4_HORAS", aCurso[3]}, {"RA4_UNDURA", cUnid}, ;
+                             {"RA4_PRESEN", 100}, {"RA4_EFICSN", "1"}})
+        EndIf
+        nOk++
+    Next nL
+    EvLog(IIf(lGravar, "Incluídos: ", "Aptos a incluir: ") + cValToChar(nOk) + ;
+          " | Já existiam: " + cValToChar(nExiste) + " | Erros: " + cValToChar(nErro))
+Return
+
+/*/{Protheus.doc} EVCOMPART
+Prepara as tabelas da empresa 99 para o compartilhamento entre filiais.
+O modo de acesso é mudado no Configurador, entre as opções 2 e 3; aqui só os dados são tratados.
+1 = confere, sem alterar nada
+2 = copia as tabelas para EVBK_xxx e esvazia as originais
+3 = devolve os registros com a filial em branco
+/*/
+User Function EVCOMPART()
+    Local aTabs  := {"CTT", "CTD", "CTG", "CTE", "CTO", "SE4", "SED", "SF4", "SBM", "SH7"}
+    Local cArq   := ""
+    Local nOpcao := 0
+    Private cEvLog := ""
+
+    If Select("SX2") == 0
+        RpcSetEnv(EV_EMP, EV_FIL)
+    EndIf
+    If cEmpAnt != EV_EMP
+        MsgStop("Execute somente na empresa " + EV_EMP + ".")
+        Return
+    EndIf
+
+    // Opção digitada: os botões do Aviso podem não caber na tela do WebApp
+    MsgInfo("1 = Conferir (não altera nada)" + CRLF + ;
+            "2 = Copiar e esvaziar (antes do Configurador)" + CRLF + ;
+            "3 = Devolver sem filial (depois do Configurador)" + CRLF + CRLF + ;
+            "Digite o número na próxima tela.", "Compartilhamento das tabelas")
+    nOpcao := Val(AllTrim(cValToChar(FWInputBox("Digite a opção: 1, 2 ou 3", "1"))))
+    If nOpcao != 1 .And. nOpcao != 2 .And. nOpcao != 3
+        MsgStop("Nenhuma opção válida foi informada. Nada foi feito.")
+        Return
+    EndIf
+    If nOpcao > 1 .And. !MsgYesNo("A opção " + cValToChar(nOpcao) + " altera dados." + CRLF + ;
+                                  "O backup completo do banco está feito e ninguém mais está no Protheus?", "Confirmação")
+        Return
+    EndIf
+
+    EvLog("Compartilhamento - empresa " + cEmpAnt + " - opção " + cValToChar(nOpcao) + " - " + ;
+          DToC(Date()) + " " + Time())
+    Do Case
+        Case nOpcao == 1
+            EvCompVer(aTabs)
+        Case nOpcao == 2
+            EvCompFaz(aTabs, .T.)
+        Case nOpcao == 3
+            EvCompFaz(aTabs, .F.)
+    EndCase
+
+    MakeDir("\eletrovertice")
+    cArq := "\eletrovertice\compartilhar_" + DToS(Date()) + "_" + StrTran(Time(), ":", "") + ".log"
+    MemoWrite(cArq, cEvLog)
+    EvLog("Log salvo no servidor em " + cArq)
+    EvMostra()
+Return
+
+// Primeiro campo de uma consulta que devolve um número com o nome NTOT
+Static Function EvSqlNum(cQuery)
+Return MPSysExecScalar(cQuery, "NTOT")
+
+// Verdadeiro se a tabela física existe no banco
+Static Function EvSqlTem(cTabela)
+Return EvSqlNum("SELECT COUNT(*) NTOT FROM sys.objects WHERE type = 'U' AND name = '" + cTabela + "'") > 0
+
+// Nome do campo de filial: CTT_FILIAL, E4_FILIAL
+Static Function EvCpoFil(cTab)
+Return IIf(Left(cTab, 1) == "S", SubStr(cTab, 2, 2), cTab) + "_FILIAL"
+
+// Mostra modo, quantidades e vínculos; devolve quantas tabelas vinculadas impedem a mudança
+Static Function EvCompVer(aTabs)
+    Local aVazias := {"CT5", "CT8", "CTH", "SB5"}
+    Local aTodas  := {}
+    Local aVistas := {}
+    Local cTemp   := ""
+    Local cQuery  := ""
+    Local cVinc   := ""
+    Local cDicio  := ""
+    Local nTotal  := 0
+    Local nImpede := 0
+    Local nI      := 0
+
+    AEval(aTabs, {|x| AAdd(aTodas, x)})
+    AEval(aVazias, {|x| AAdd(aTodas, x)})
+
+    EvLog(CRLF + "=== TABELAS A COMPARTILHAR ===")
+    For nI := 1 To Len(aTodas)
+        nTotal := 0
+        If EvSqlTem(RetSqlName(aTodas[nI]))
+            nTotal := EvSqlNum("SELECT COUNT(*) NTOT FROM " + RetSqlName(aTodas[nI]) + " WHERE D_E_L_E_T_ = ' '")
+        EndIf
+        EvLog(aTodas[nI] + ": modo " + FWModeAccess(aTodas[nI], 3) + " | registros " + cValToChar(nTotal) + ;
+              IIf(EvSqlTem("EVBK_" + aTodas[nI]), " | cópia EVBK já existe", ""))
+    Next nI
+
+    // Vínculo de compartilhamento: a tabela de destino acompanha a de origem
+    EvLog(CRLF + "=== TABELAS VINCULADAS QUE MUDAM JUNTO (SX9) ===")
+    // RetSqlName não atende o dicionário; o nome segue o padrão da SX2990
+    cDicio := "SX9" + cEmpAnt + "0"
+    If !EvSqlTem(cDicio)
+        EvLog("ATENÇÃO: " + cDicio + " não existe no banco; os vínculos não foram conferidos.")
+        Return 1
+    EndIf
+    cQuery := "SELECT DISTINCT X9_DOM, X9_CDOM FROM " + cDicio + ;
+              " WHERE D_E_L_E_T_ = ' ' AND X9_VINFIL IN ('S', '1') AND X9_DOM <> X9_CDOM ORDER BY X9_DOM, X9_CDOM"
+    cTemp  := MPSysOpenQuery(cQuery)
+    While !(cTemp)->(Eof())
+        cVinc := AllTrim((cTemp)->X9_CDOM)
+        If AScan(aTodas, {|x| x == AllTrim((cTemp)->X9_DOM)}) > 0 .And. AScan(aTodas, {|x| x == cVinc}) == 0 ;
+           .And. FWAliasInDic(cVinc) .And. FWModeAccess(cVinc, 3) != "C"
+            nTotal := 0
+            If EvSqlTem(RetSqlName(cVinc))
+                nTotal := EvSqlNum("SELECT COUNT(*) NTOT FROM " + RetSqlName(cVinc) + " WHERE D_E_L_E_T_ = ' '")
+            EndIf
+            EvLog(AllTrim((cTemp)->X9_DOM) + " -> " + cVinc + ": registros " + cValToChar(nTotal) + ;
+                  IIf(nTotal > 0, " | ATENÇÃO: tem dados", ""))
+            If nTotal > 0 .And. AScan(aVistas, {|x| x == cVinc}) == 0
+                AAdd(aVistas, cVinc)
+                nImpede++
+            EndIf
+        EndIf
+        (cTemp)->(DbSkip())
+    EndDo
+    (cTemp)->(DbCloseArea())
+    EvLog("Vinculadas exclusivas com dados: " + cValToChar(nImpede))
+Return nImpede
+
+// Copia e esvazia (lCopiar) ou devolve as tabelas.
+// A alteração de todas vai em um único comando com transação do próprio SQL Server. Consultas
+// dentro de uma transação do Protheus podem usar outra conexão e ficar presas esperando a primeira.
+Static Function EvCompFaz(aTabs, lCopiar)
+    Local cErro  := ""
+    Local cSql   := ""
+    Local cParte := ""
+    Local nI     := 0
+
+    If lCopiar .And. EvCompVer(aTabs) > 0
+        EvLog(CRLF + "NADA FOI ALTERADO: há tabelas vinculadas com dados ou não conferidas. Envie este log antes de continuar.")
+        Return
+    EndIf
+
+    EvLog(CRLF + IIf(lCopiar, "=== COPIAR E ESVAZIAR ===", "=== DEVOLVER SEM FILIAL ==="))
+    For nI := 1 To Len(aTabs)
+        cParte := ""
+        cErro  := IIf(lCopiar, EvCompSai(aTabs[nI], @cParte), EvCompVem(aTabs[nI], @cParte))
+        If !Empty(cErro)
+            EvLog("ERRO " + aTabs[nI] + ": " + cErro)
+            EvLog("NADA FOI ALTERADO nas tabelas originais.")
+            Return
+        EndIf
+        cSql += cParte + "; "
+    Next nI
+
+    If TCSqlExec("SET XACT_ABORT ON; BEGIN TRANSACTION; " + cSql + "COMMIT TRANSACTION;") < 0
+        EvLog("ERRO: " + TCSQLError())
+        EvLog("NADA FOI ALTERADO: o banco desfez a operação em todas as tabelas.")
+        Return
+    EndIf
+
+    For nI := 1 To Len(aTabs)
+        cErro += EvCompFim(aTabs[nI], lCopiar)
+    Next nI
+    Do Case
+        Case !Empty(cErro)
+            EvLog("ATENÇÃO: pare aqui e envie este log. As cópias EVBK foram mantidas.")
+        Case lCopiar
+            EvLog("CONCLUÍDO. Mude o Ac. Filial das tabelas no Configurador e depois rode a opção 3.")
+        Otherwise
+            EvLog("CONCLUÍDO. Reinicie o Protheus e rode a carga com NÃO para conferir.")
+    EndCase
+Return
+
+// Copia uma tabela para EVBK_xxx e monta o comando que esvazia a original
+Static Function EvCompSai(cTab, cSql)
+    Local cTabela := RetSqlName(cTab)
+    Local cCopia  := "EVBK_" + cTab
+    Local nTotal  := EvSqlNum("SELECT COUNT(*) NTOT FROM " + cTabela)
+
+    If FWModeAccess(cTab, 3) != "E"
+        Return "já não está exclusiva."
+    EndIf
+    If nTotal == 0
+        Return "a tabela já está vazia; a opção 2 pode já ter sido executada."
+    EndIf
+    If EvSqlNum("SELECT COUNT(*) NTOT FROM " + cTabela + " WHERE D_E_L_E_T_ = ' ' AND " + ;
+                EvCpoFil(cTab) + " <> '" + EV_FIL + "'") > 0
+        Return "há registros fora da filial " + EV_FIL + "."
+    EndIf
+
+    // A original ainda tem os dados: uma cópia existente é sobra de tentativa anterior
+    If EvSqlTem(cCopia) .And. TCSqlExec("DROP TABLE " + cCopia) < 0
+        Return TCSQLError()
+    EndIf
+    If TCSqlExec("SELECT * INTO " + cCopia + " FROM " + cTabela) < 0
+        Return TCSQLError()
+    EndIf
+    If EvSqlNum("SELECT COUNT(*) NTOT FROM " + cCopia) != nTotal
+        Return "a cópia ficou incompleta."
+    EndIf
+    cSql := "DELETE FROM " + cTabela
+    EvLog(cTab + ": " + cValToChar(nTotal) + " registros copiados para " + cCopia)
+Return ""
+
+// Monta o comando que devolve os registros da cópia para a tabela já compartilhada
+Static Function EvCompVem(cTab, cSql)
+    Local cTabela  := RetSqlName(cTab)
+    Local cCopia   := "EVBK_" + cTab
+    Local cCpoFil  := EvCpoFil(cTab)
+    Local cTemp    := ""
+    Local cCampos  := ""
+    Local cValores := ""
+    Local cNome    := ""
+
+    If FWModeAccess(cTab, 3) != "C"
+        Return "ainda está exclusiva; mude no Configurador antes."
+    EndIf
+    If !EvSqlTem(cCopia)
+        Return "a cópia " + cCopia + " não existe."
+    EndIf
+    If !EvSqlTem(cTabela)
+        Return "a tabela " + cTabela + " não existe no banco."
+    EndIf
+    If EvSqlNum("SELECT COUNT(*) NTOT FROM " + cTabela) > 0
+        Return "a tabela já tem registros; a opção 3 já rodou ou o Protheus gravou nela."
+    EndIf
+
+    // Colunas presentes nas duas tabelas, menos as calculadas e as de versão de linha
+    cTemp := MPSysOpenQuery("SELECT o.name CAMPO, o.max_length TAMANHO FROM sys.columns o" + ;
+                            " INNER JOIN sys.columns b ON b.object_id = OBJECT_ID('" + cCopia + "') AND b.name = o.name" + ;
+                            " WHERE o.object_id = OBJECT_ID('" + cTabela + "')" + ;
+                            " AND o.is_computed = 0 AND o.system_type_id <> 189 ORDER BY o.column_id")
+    While !(cTemp)->(Eof())
+        cNome    := AllTrim((cTemp)->CAMPO)
+        cCampos  += IIf(Empty(cCampos), "", ", ") + cNome
+        cValores += IIf(Empty(cValores), "", ", ") + ;
+                    IIf(Upper(cNome) == cCpoFil, "SPACE(" + cValToChar((cTemp)->TAMANHO) + ")", cNome)
+        (cTemp)->(DbSkip())
+    EndDo
+    (cTemp)->(DbCloseArea())
+
+    cSql := "INSERT INTO " + cTabela + " (" + cCampos + ") SELECT " + cValores + ;
+            " FROM " + cCopia + " WHERE D_E_L_E_T_ = ' '"
+    If EvSqlNum("SELECT OBJECTPROPERTY(OBJECT_ID('" + cTabela + "'), 'TableHasIdentity') NTOT") == 1
+        cSql := "SET IDENTITY_INSERT " + cTabela + " ON; " + cSql + "; SET IDENTITY_INSERT " + cTabela + " OFF"
+    EndIf
+Return ""
+
+// Confere o resultado de uma tabela depois da alteração
+Static Function EvCompFim(cTab, lCopiar)
+    Local nAtual  := EvSqlNum("SELECT COUNT(*) NTOT FROM " + RetSqlName(cTab) + ;
+                              IIf(lCopiar, "", " WHERE D_E_L_E_T_ = ' ' AND " + EvCpoFil(cTab) + " = ' '"))
+    Local nEspera := 0
+
+    If !lCopiar
+        nEspera := EvSqlNum("SELECT COUNT(*) NTOT FROM EVBK_" + cTab + " WHERE D_E_L_E_T_ = ' '")
+    EndIf
+    EvLog(cTab + ": ficou com " + cValToChar(nAtual) + " registros; esperado " + cValToChar(nEspera))
+Return IIf(nAtual == nEspera, "", cTab + " ")
+
+// O cadastro de funcionário gera sozinho o período de férias da admissão, sem verba e com 30 dias
+// em aberto. Quando o período atual do CSV já está gravado, esse inicial sobra e é excluído.
+Static Function EvFerIni(lGravar)
+    Local aExcluir := {}
+    Local cMat     := ""
+    Local dAdmissa := SToD("")
+    Local lAtual   := .F.
+    Local nInicial := 0
+    Local nI       := 0
+
+    EvLog(CRLF + "=== PERÍODOS DE FÉRIAS DA ADMISSÃO (SRF) ===")
+    DbSelectArea("SRA")
+    SRA->(DbSetOrder(1))
+    SRA->(MsSeek(xFilial("SRA")))
+    While !SRA->(Eof()) .And. SRA->RA_FILIAL == xFilial("SRA")
+        cMat     := SRA->RA_MAT
+        dAdmissa := SRA->RA_ADMISSA
+        lAtual   := .F.
+        nInicial := 0
+        DbSelectArea("SRF")
+        SRF->(DbSetOrder(1))
+        SRF->(MsSeek(xFilial("SRF") + cMat))
+        While !SRF->(Eof()) .And. SRF->RF_FILIAL == xFilial("SRF") .And. SRF->RF_MAT == cMat
+            If !Empty(SRF->RF_PD)
+                lAtual := .T.
+            ElseIf SRF->RF_DATABAS == dAdmissa .And. SRF->RF_DFERVAT == 0 .And. SRF->RF_DFERAAT == 0 ;
+                   .And. Empty(SRF->RF_DATAINI)
+                nInicial := SRF->(Recno())
+            EndIf
+            SRF->(DbSkip())
+        EndDo
+        If lAtual .And. nInicial > 0
+            AAdd(aExcluir, nInicial)
+        EndIf
+        SRA->(DbSkip())
+    EndDo
+
+    For nI := 1 To Len(aExcluir)
+        SRF->(DbGoTo(aExcluir[nI]))
+        EvLog(IIf(lGravar, "Excluído: ", "A excluir: ") + SRF->RF_MAT + " período de " + ;
+              DToC(SRF->RF_DATABAS) + " a " + DToC(SRF->RF_DATAFIM))
+        If lGravar
+            RecLock("SRF", .F.)
+            SRF->(DbDelete())
+            SRF->(MsUnlock())
+        EndIf
+    Next nI
+    EvLog(IIf(lGravar, "Excluídos: ", "A excluir: ") + cValToChar(Len(aExcluir)))
+Return
+
+// Dados de jornada do eSocial que o cadastro de funcionários exige no turno. Só preenche o que está
+// em branco: horário noturno (1=Sim, 2=Não) e tipo 4, horário diário fixo com folga fixa no domingo
+Static Function EvTurnos(lGravar)
+    Local aCampos := {}
+    Local cTexto  := ""
+    Local nPos    := 0
+    Local nTotal  := 0
+    Local nI      := 0
+
+    EvLog(CRLF + "=== JORNADA DOS TURNOS (SR6) ===")
+    DbSelectArea("SR6")
+    SR6->(DbSetOrder(1))
+    SR6->(MsSeek(xFilial("SR6")))
+    While !SR6->(Eof()) .And. SR6->R6_FILIAL == xFilial("SR6")
+        cTexto  := ""
+        aCampos := {{"R6_ESNOTU", IIf("NOTURNO" $ Upper(SR6->R6_DESC), "1", "2")}, ;
+                    {"R6_TPJORN", "04"}, {"R6_TPJOR1", "4"}}
+        For nI := 1 To Len(aCampos)
+            nPos := SR6->(FieldPos(aCampos[nI][1]))
+            If nPos > 0 .And. Empty(SR6->(FieldGet(nPos)))
+                cTexto += aCampos[nI][1] + "=" + aCampos[nI][2] + " "
+                If lGravar
+                    RecLock("SR6", .F.)
+                    SR6->(FieldPut(nPos, aCampos[nI][2]))
+                    SR6->(MsUnlock())
+                EndIf
+            EndIf
+        Next nI
+        If !Empty(cTexto)
+            nTotal++
+            EvLog(IIf(lGravar, "Completado: ", "A completar: ") + SR6->R6_TURNO + " " + cTexto)
+        EndIf
+        SR6->(DbSkip())
+    EndDo
+    EvLog(IIf(lGravar, "Completados: ", "A completar: ") + cValToChar(nTotal))
+Return

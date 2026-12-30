@@ -1,0 +1,30 @@
+CENARIO;OPERACAO;TES_ENTRADA;TES_SAIDA
+CF01;Venda interna produção própria a contribuinte;—;501
+CF02;Venda interestadual produção própria a contribuinte;—;502
+CF03;Venda interna produção própria a consumidor final;—;501
+CF04;Venda interestadual produção própria a consumidor final;—;503
+CF05;Venda para Órgãos Públicos (interna/interestadual);—;501, 504, 503, 524
+CF06;Revenda interna de mercadoria adquirida de terceiros;—;504
+CF07;Revenda interestadual de mercadoria de terceiros;—;505, 524
+CF08;Revenda como substituído tributário (interna/interest.);—;506 (int.) / 507 (inter.)
+CF09;Aquisição de matéria-prima e insumos industriais;001;—
+CF10;Aquisição de mercadoria para revenda (normal / ST ES);002 (norm.) / 003 (ST);—
+CF11;Aquisição de material de uso/consumo e ativo imobilizado;004 (cons.) / 005 (ativo);—
+CF12;Fornecimento com instalação (segregado NF-e + NFS-e);—;501 (equip.) + 516 (serv.)
+CF13;Transferência interestadual entre EV01, EV02 e EV03;015, 016;508, 522
+CF14;Transferências destinadas a EV04 (Belém/PA);—;508, 522 (merc.), 509 (ativo), 510 (cons.)
+CF15;Transferência de ativo e uso/consumo (EV01–EV03);017 (ativo), 018 (cons.);509 (ativo), 510 (cons.)
+CF16;Aquisição de serviço de transporte de cargas (CT-e);006;—
+CF17;Aquisição de energia elétrica e serviços de comunicação;007 (energ.) / 008 (com.);—
+CF18;Venda de bem do ativo imobilizado;—;511
+CF19;Remessa em bonificação e amostra grátis;—;512 (bonif.) / 513 (amostra)
+CF20;Venda para entrega futura (1ª fatura, 2ª remessa física);—;514 (1ª), 515 (2ª prod.), 526 (2ª rev.)
+CF21;Prestação de serviço de engenharia/projetos (NFS-e);—;516
+CF22;Prestação de serviço de instalação/manutenção (NFS-e);—;516
+CF23;Contratação de serviço tomado de terceiros (NFS-e);009;—
+CF24;Venda/revenda como substituto tributário (ICMS-ST);—;517 (prod.), 525 (rev.)
+CF25;Industrialização por encomenda (remessa, retorno e cobrança);010 (ret.) + 011 (cobr.);518 (remessa)
+CF26;Remessa para conserto ou garantia e retorno;012;519
+CF27;Remessa para demonstração e retorno (até 60 dias);013;520
+CF28;Devolução de venda (entrada por devolução/recusa de cliente);014, 019, 020, 021;—
+CF29;Devolução de compra (saída por devolução a fornecedor);—;521, 523, 527, 528, 529

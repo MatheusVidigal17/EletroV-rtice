@@ -1,0 +1,87 @@
+﻿TM4;Exames;Apoio criado na carga;E;C;DEVERIA SER COMPARTILHADA;E;E;0;1;0;0
+TMA;Agente;Apoio criado na carga;E;C;DEVERIA SER COMPARTILHADA;E;E;0;4;0;0
+TMK;Usuários de Medic e Segur;Apoio criado na carga;E;C;DEVERIA SER COMPARTILHADA;E;E;0;1;0;0
+TN5;Tarefas;Apoio criado na carga;E;C;DEVERIA SER COMPARTILHADA;E;E;0;4;0;0
+TN7;Fonte Geradora de Risco;Apoio criado na carga;E;C;DEVERIA SER COMPARTILHADA;E;E;0;4;0;0
+CT5;Lançamento Padrão;Base geral;E;C;DEVERIA SER COMPARTILHADA;E;E;0;0;0;0
+CT8;Histórico Padrão;Base geral;E;C;DEVERIA SER COMPARTILHADA;E;E;0;0;0;0
+CTE;Amarração Moeda x Calendário;Base geral;E;C;DEVERIA SER COMPARTILHADA;E;E;0;2;0;0
+CTG;Calendário Contábil;Base geral;E;C;DEVERIA SER COMPARTILHADA;E;E;0;12;0;0
+CTH;Classes de Valores;Base geral;E;C;DEVERIA SER COMPARTILHADA;E;E;0;0;0;0
+CTO;Moedas Contábeis;Base geral;E;C;DEVERIA SER COMPARTILHADA;E;E;0;1;0;0
+SB5;Dados Adicionais do Produto;Base geral;E;C;DEVERIA SER COMPARTILHADA;E;E;0;0;0;0
+SBM;Grupo de Produto;Base geral;E;C;DEVERIA SER COMPARTILHADA;E;E;0;7;0;0
+SH7;Calendário;Base geral;E;C;DEVERIA SER COMPARTILHADA;E;E;0;1;0;0
+CTD;Item Contábil;Cadastro do CSV sem filial;E;C;DEVERIA SER COMPARTILHADA;E;E;0;15;0;0
+CTT;Centro de Custo;Cadastro do CSV sem filial;E;C;DEVERIA SER COMPARTILHADA;E;E;0;52;0;0
+SE4;Condições de Pagamento;Cadastro do CSV sem filial;E;C;DEVERIA SER COMPARTILHADA;E;E;0;10;0;0
+SED;Naturezas;Cadastro do CSV sem filial;E;C;DEVERIA SER COMPARTILHADA;E;E;0;18;0;0
+SF4;Tipos de Entrada e Saida;Cadastro do CSV sem filial;E;C;DEVERIA SER COMPARTILHADA;E;E;0;50;0;0
+TN3;Fornecedores de EPI;Cadastro do CSV sem filial;E;C;DEVERIA SER COMPARTILHADA;E;E;0;4;0;0
+RA0;Entidades;Apoio criado na carga;C;C;OK;E;E;1;0;0;0
+RA1;Cursos;Apoio criado na carga;C;C;OK;E;E;6;0;0;0
+RA9;Sinônimos;Apoio criado na carga;C;C;OK;E;E;6;0;0;0
+SAH;Unidades de Medida;Apoio criado na carga;C;C;OK;E;E;35;0;0;0
+SYD;Nomenclatura Comum do Mercosul;Apoio criado na carga;C;C;OK;E;E;10341;0;0;0
+CC2;Tabelas de municipios do IBGE;Base geral;C;C;OK;C;C;5507;0;0;0
+SX5;Tabelas;Base geral;C;C;OK;C;C;12188;0;0;0
+CT1;Plano de Contas;Cadastro do CSV sem filial;C;C;OK;E;E;107;0;0;0
+RCE;Sindicatos;Cadastro do CSV sem filial;C;C;OK;E;E;4;0;0;0
+SA1;Clientes;Cadastro do CSV sem filial;C;C;OK;E;E;30;0;0;0
+SA2;Fornecedores;Cadastro do CSV sem filial;C;C;OK;E;E;25;0;0;0
+SA4;Transportadoras;Cadastro do CSV sem filial;C;C;OK;E;E;6;0;0;0
+SB1;Descrição Genérica do Produto;Cadastro do CSV sem filial;C;C;OK;E;E;45;0;0;0
+SRJ;Funções;Cadastro do CSV sem filial;C;C;OK;E;E;18;0;0;0
+SRV;Verbas;Cadastro do CSV sem filial;C;C;OK;C;C;49;0;0;0
+RC2;Cabeçalho de Fórmulas;Folha: definicoes de calculo;C;C;OK;C;C;409;0;0;0
+RC3;Fórmulas;Folha: definicoes de calculo;C;C;OK;C;C;7638;0;0;0
+RCA;Mnemônicos;Folha: definicoes de calculo;C;C;OK;E;E;932;0;0;0
+RCB;Configuração de Parâmetros;Folha: definicoes de calculo;C;C;OK;E;E;774;0;0;0
+RCC;Parâmetros;Folha: definicoes de calculo;C;C;OK;E;E;4358;0;0;0
+SRM;Itens Roteiro de Cálculo;Folha: definicoes de calculo;C;C;OK;E;E;780;0;0;0
+SRY;Roteiros de Cálculo;Folha: definicoes de calculo;C;C;OK;E;E;18;0;0;0
+RCF;Períodos;Folha: processos e periodos (as 6 iguais);C;C;OK;E;E;0;0;0;0
+RCG;Itens Calendário de Pagto;Folha: processos e periodos (as 6 iguais);C;C;OK;E;E;0;0;0;0
+RCH;Periodo de Calculo;Folha: processos e periodos (as 6 iguais);C;C;OK;E;E;0;0;0;0
+RCJ;Cadastro de Processo;Folha: processos e periodos (as 6 iguais);C;C;OK;E;E;4;0;0;0
+RFQ;Cadastro de Períodos;Folha: processos e periodos (as 6 iguais);C;C;OK;E;E;0;0;0;0
+RG3;Controle de Acesso GPE;Folha: processos e periodos (as 6 iguais);C;C;OK;E;E;0;0;0;0
+CQ0;Saldo por Conta no Mês;Ativo e contabilidade;E;E;OK;E;E;0;17;0;0
+CQ1;Saldo por Conta no Dia;Ativo e contabilidade;E;E;OK;E;E;0;17;0;0
+CT2;Lançamentos Contábeis;Ativo e contabilidade;E;E;OK;E;E;0;17;0;0
+SN1;Ativo Imobilizado;Ativo e contabilidade;E;E;OK;E;E;0;4;0;0
+SN3;Saldos e Valores;Ativo e contabilidade;E;E;OK;E;E;0;4;0;0
+SN4;Movimentações do Ativo Fixo;Ativo e contabilidade;E;E;OK;E;E;0;8;0;0
+NNR;Locais de Estoque;Cadastro proprio de cada filial;E;E;OK;E;E;0;1;0;0
+SA6;Bancos;Cadastro proprio de cada filial;E;E;OK;E;E;0;2;0;0
+SBZ;Indicadores de Produtos;Cadastro proprio de cada filial;E;E;OK;E;E;0;0;0;0
+SG1;Estruturas dos Produtos;Cadastro proprio de cada filial;E;E;OK;E;E;0;24;0;0
+SG2;Roteiro de Operações;Cadastro proprio de cada filial;E;E;OK;E;E;0;15;0;0
+SH1;Recursos;Cadastro proprio de cada filial;E;E;OK;E;E;0;7;0;0
+SR6;Turnos de Trabalho;Cadastro proprio de cada filial;E;E;OK;E;E;0;4;0;0
+TNE;Ambiente Fisico de Risco;Cadastro proprio de cada filial;E;E;OK;E;E;0;2;0;0
+SB2;Saldos Físico e Financeiro;Estoque e notas;E;E;OK;E;E;0;15;0;0
+SB9;Saldos Iniciais;Estoque e notas;E;E;OK;E;E;0;15;0;0
+SD1;Itens das NF de Entrada;Estoque e notas;E;E;OK;E;E;0;0;0;0
+SD2;Itens de Venda da NF;Estoque e notas;E;E;OK;E;E;0;0;0;0
+SD3;Movimentações Internas;Estoque e notas;E;E;OK;E;E;0;0;0;0
+SF1;Cabeçalho das NF de Entrada;Estoque e notas;E;E;OK;E;E;0;0;0;0
+SF2;Cabeçalho das NF de Saída;Estoque e notas;E;E;OK;E;E;0;0;0;0
+FK1;Baixas a Receber;Financeiro;E;E;OK;E;E;0;0;0;0
+FK2;Baixas a Pagar;Financeiro;E;E;OK;E;E;0;0;0;0
+FK5;Movimentos Bancários;Financeiro;E;E;OK;E;E;0;2;0;0
+FK7;Tabela Auxiliar;Financeiro;E;E;OK;E;E;0;8;0;0
+SE1;Contas a Receber;Financeiro;E;E;OK;E;E;0;4;0;0
+SE2;Contas a Pagar;Financeiro;E;E;OK;E;E;0;4;0;0
+SE5;Movimentação Bancaria;Financeiro;E;E;OK;E;E;0;2;0;0
+SE8;Saldos Bancários;Financeiro;E;E;OK;E;E;0;2;0;0
+RA4;Cursos do Funcionário;Funcionarios e SESMT;E;E;OK;E;E;0;9;0;0
+RGB;Incidências;Funcionarios e SESMT;E;E;OK;E;E;0;0;0;0
+SRA;Funcionários;Funcionarios e SESMT;E;E;OK;E;E;0;14;0;0
+SRB;Dependentes;Funcionarios e SESMT;E;E;OK;E;E;0;8;0;0
+SRC;Movimento do Período;Funcionarios e SESMT;E;E;OK;E;E;0;0;0;0
+SRD;Histórico de Movimentos;Funcionarios e SESMT;E;E;OK;E;E;0;420;0;0
+SRF;Programação de Férias;Funcionarios e SESMT;E;E;OK;E;E;0;28;0;0
+TM0;Ficha Médica;Funcionarios e SESMT;E;E;OK;E;E;0;14;0;0
+TMY;Atestado Saúde Ocupacional;Funcionarios e SESMT;E;E;OK;E;E;0;14;0;0
+TN0;Risco;Funcionarios e SESMT;E;E;OK;E;E;0;6;0;0

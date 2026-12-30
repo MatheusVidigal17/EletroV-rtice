@@ -1,0 +1,906 @@
+﻿"  ";0001;"Anuenio                                                     ";2;"          ";260;" ";1;0
+"  ";0002;"Bienio                                                      ";2;"          ";260;" ";2;0
+"  ";0003;"Trienio                                                     ";2;"          ";260;" ";3;0
+"  ";0004;"Quadrienio                                                  ";2;"          ";260;" ";4;0
+"  ";0005;"Quinquenio                                                  ";2;"          ";260;" ";5;0
+"  ";0006;"Pagto do Adiantamento                                       ";1;GPEXCOD006;260;" ";6;0
+"  ";0007;"Desconto de Adiantamento                                    ";1;GPEXCOD007;260;" ";7;0
+"  ";0008;"Arredondamento do Adto (Desconto)                           ";2;"          ";260;" ";8;0
+"  ";0009;"I.R. DO ADIANTAMENTO                                        ";1;GPEXCOD009;260;" ";9;0
+"  ";0010;"Base I.R. Adto                                              ";1;GPEXCOD010;260;" ";10;0
+"  ";0011;"Dif. I.R. Mês Anterior Adto                                 ";2;"          ";260;" ";11;0
+"  ";0012;"I.R. DO ADIANTAMENTO Cód. Base Demo Folha                   ";1;GPEXCOD012;260;" ";12;0
+"  ";0013;"Sal Contr. Até Limite Base                                  ";1;GPEXCOD013;260;" ";13;0
+"  ";0014;"Sal Contr. Acima Limite Base                                ";1;GPEXCOD014;260;" ";14;0
+"  ";0015;"Base Imposto de Renda                                       ";1;GPEXCOD015;260;" ";15;0
+"  ";0016;"Base I.R. Férias                                            ";1;GPEXCOD016;260;" ";16;0
+"  ";0017;"Base FGTS                                                   ";1;GPEXCOD017;260;" ";17;0
+"  ";0018;"Código FGTS Depósito                                        ";1;GPEXCOD018;260;" ";18;0
+"  ";0019;"Base INSS Até Lim p/ 13º Sal.                               ";1;GPEXCOD019;260;" ";19;0
+"  ";0020;"Base INSS Aci Lim p/ 13º Sal.                               ";1;GPEXCOD020;260;" ";20;0
+"  ";0021;"Líquido 2ª Parc. 13º Salário                                ";1;GPEXCOD021;260;" ";21;0
+"  ";0022;"1¦ Parc. 13º Sal.                                           ";1;GPEXCOD022;260;" ";22;0
+"  ";0023;"Desc. Adiantamento 13º Salário                              ";1;GPEXCOD023;260;" ";23;0
+"  ";0024;"Parcela Final 13º Sal                                       ";1;GPEXCOD024;260;" ";24;0
+"  ";0025;"Desc. Insuf. Saldo                                          ";1;GPEXCOD025;260;" ";25;0
+"  ";0026;"Remuner. Arred 13º Salário                                  ";2;"          ";260;" ";26;0
+"  ";0027;"Base I.R. 13º Sal                                           ";1;GPEXCOD027;260;" ";27;0
+"  ";0028;"Diferença 13º Salário.                                      ";1;GPEXCOD028;260;" ";28;0
+"  ";0029;"Desc. Arre 13º Salário                                      ";2;"          ";260;" ";29;0
+"  ";0030;"Insf. 13º Sal.                                              ";1;"          ";260;" ";30;0
+"  ";0031;"Salário Mensalista                                          ";1;GPEXCOD031;260;" ";31;0
+"  ";0032;"Salário Horista                                             ";1;GPEXCOD032;260;" ";32;0
+"  ";0033;"DSR Horista                                                 ";1;"          ";260;" ";33;0
+"  ";0034;"Salário Família                                             ";1;GPEXCOD034;260;" ";34;0
+"  ";0035;"DSR Hora Extra                                              ";2;"          ";260;" ";35;0
+"  ";0036;"Periculosidade                                              ";2;"          ";260;" ";36;0
+"  ";0037;"Insalubridade Mínimo                                        ";2;"          ";260;" ";37;0
+"  ";0038;"Insalubridade Médio                                         ";2;"          ";260;" ";38;0
+"  ";0039;"Insalubridade Máximo                                        ";2;"          ";260;" ";39;0
+"  ";0040;"Salário Maternidade                                         ";2;"          ";260;" ";40;0
+"  ";0041;"Aux. Doença                                                 ";2;"          ";260;" ";41;0
+"  ";0042;"Aux. Seguro                                                 ";2;"          ";260;" ";42;0
+"  ";0043;"Remuneração Arredondamento                                  ";2;"          ";260;" ";43;0
+"  ";0044;"Desconto Arredondamento                                     ";2;"          ";260;" ";44;0
+"  ";0045;"Prov. Insuficiência Saldo                                   ";1;GPEXCOD045;260;" ";45;0
+"  ";0046;"Desc. Insuficiência Saldo                                   ";1;GPEXCOD046;260;" ";46;0
+"  ";0047;"Líquido a Receber                                           ";1;GPEXCOD047;260;" ";47;0
+"  ";0048;"Saldo de Salário                                            ";1;GPEXCOD048;260;" ";48;0
+"  ";0049;"Assistência Médica                                          ";2;"          ";260;" ";49;0
+"  ";0050;"Vale Refeição                                               ";2;"          ";260;" ";50;0
+"  ";0051;"Vale Transporte Desconto                                    ";2;"          ";260;" ";51;0
+"  ";0052;"Vale Transporte Prov                                        ";2;"          ";260;" ";52;0
+"  ";0053;"Auxílio Natalidade                                          ";2;"          ";260;" ";53;0
+"  ";0054;"Faltas                                                      ";2;"          ";260;" ";54;0
+"  ";0055;"Atrasos                                                     ";2;"          ";260;" ";55;0
+"  ";0056;"Pensão Alimentícia Folha                                    ";2;"          ";260;" ";56;0
+"  ";0057;"Base Pensão Alimentícia Folha Ded I.R.                      ";2;"          ";260;" ";57;0
+"  ";0058;"Pensão Alimentícia Adiant. Salário                          ";2;"          ";260;" ";58;0
+"  ";0059;"Ded. Dep. Folha/Adto                                        ";1;GPEXCOD059;260;" ";59;0
+"  ";0060;"Ded. Dep. Férias                                            ";1;GPEXCOD060;260;" ";60;0
+"  ";0061;"Ded. Dep. IR p/ Dif Férias                                  ";1;GPEXCOD061;260;" ";61;0
+"  ";0062;"Ded. Dep. 13º Salário                                       ";1;GPEXCOD062;260;" ";62;0
+"  ";0063;"Ded. Resíduo IR pago >                                      ";2;"          ";260;" ";63;0
+"  ";0064;"INSS                                                        ";1;GPEXCOD064;260;" ";64;0
+"  ";0065;"INSS férias                                                 ";1;GPEXCOD065;260;" ";65;0
+"  ";0066;"I.R.                                                        ";1;GPEXCOD066;260;" ";66;0
+"  ";0067;"I.R. Férias                                                 ";1;GPEXCOD067;260;" ";67;0
+"  ";0068;"Desc. Contr. Sindical                                       ";2;"          ";260;" ";68;0
+"  ";0069;"Desc. Contr. Assistencial                                   ";2;"          ";260;" ";69;0
+"  ";0070;"INSS 13º Salário                                            ";2;"          ";260;" ";70;0
+"  ";0071;"IR 13º Salário                                              ";1;GPEXCOD071;260;" ";71;0
+"  ";0072;"Pagto Férias                                                ";1;GPEXCOD072;260;" ";72;0
+"  ";0073;"Pagto Férias Mês Seguinte                                   ";1;GPEXCOD073;260;" ";73;0
+"  ";0074;"Abono Pecun. Férias                                         ";1;GPEXCOD074;260;" ";74;0
+"  ";0075;"Média Férias Valor                                          ";1;GPEXCOD075;260;" ";75;0
+"  ";0076;"Média Férias Valor Mês Seguinte                             ";1;GPEXCOD076;260;" ";76;0
+"  ";0077;"Adicional 1/3 sobre Férias                                  ";1;GPEXCOD077;260;" ";77;0
+"  ";0078;"Adicional 1/3 Mês Seguinte                                  ";1;GPEXCOD078;260;" ";78;0
+"  ";0079;"Adic. 1/3 Sobre Abono Pecun.                                ";1;GPEXCOD079;260;" ";79;0
+"  ";0080;"DSR sobre Médias                                            ";2;"          ";260;" ";80;0
+"  ";0081;"DSR s/ Médias Mês Seguinte                                  ";2;"          ";260;" ";81;0
+"  ";0082;"Médias s/ Horas Extras Mês                                  ";1;GPEXCOD082;260;" ";82;0
+"  ";0083;"Médias s/ Horas Mês Seguinte                                ";1;GPEXCOD083;260;" ";83;0
+"  ";0084;"Outros Adicionais                                           ";1;GPEXCOD084;260;" ";84;0
+"  ";0085;"Outros Adicionais Mês Seg.                                  ";1;GPEXCOD085;260;" ";85;0
+"  ";0086;"Férias Indenizadas                                          ";1;GPEXCOD086;260;" ";86;0
+"  ";0087;"Férias Proporcionais                                        ";1;GPEXCOD087;260;" ";87;0
+"  ";0088;"Dif Férias                                                  ";1;GPEXCOD088;260;" ";88;0
+"  ";0089;"Dif Férias Mês seguinte                                     ";1;GPEXCOD089;260;" ";89;0
+"  ";0090;"Dif 1/3 Férias                                              ";1;GPEXCOD090;260;" ";90;0
+"  ";0091;"Dif 1/3 Férias Mês seguinte                                 ";1;GPEXCOD091;260;" ";91;0
+"  ";0092;"Dif DSR s/ Férias                                           ";2;"          ";260;" ";92;0
+"  ";0093;"Dif DSR s/ Férias mês Seguinte                              ";2;"          ";260;" ";93;0
+"  ";0094;"Dif Abono Pecun Férias                                      ";1;GPEXCOD094;260;" ";94;0
+"  ";0095;"Dif 1/3 sobre Abono Férias                                  ";1;GPEXCOD095;260;" ";95;0
+"  ";0096;"Dif Médias H. Extras no mês                                 ";1;GPEXCOD096;260;" ";96;0
+"  ";0097;"Dif Médias H. Extras mês seg.                               ";1;GPEXCOD097;260;" ";97;0
+"  ";0098;"Dif Outros Adicionais                                       ";1;GPEXCOD098;260;" ";98;0
+"  ";0099;"Dif Outros Adic. Mês Seg.                                   ";1;GPEXCOD099;260;" ";99;0
+"  ";0100;"Cód Dif. Base I.R Férias                                    ";1;GPEXCOD100;260;" ";100;0
+"  ";0101;"Cód Dif. I.Renda Férias                                     ";1;GPEXCOD101;260;" ";101;0
+"  ";0102;"Líq Pago Férias                                             ";1;GPEXCOD102;260;" ";102;0
+"  ";0103;"Lic. Remunerada Férias Col.                                 ";2;"          ";260;" ";103;0
+"  ";0104;"Prov. Arred. Férias                                         ";1;GPEXCOD104;260;" ";104;0
+"  ";0105;"Desc. Arred. Férias                                         ";1;GPEXCOD105;260;" ";105;0
+"  ";0106;"Rend. Bruto Ir. Anter.                                      ";1;GPEXCOD106;260;" ";106;0
+"  ";0107;"Desc. Ir. Anterior                                          ";1;GPEXCOD107;260;" ";107;0
+"  ";0108;"Base FGTS 13º Salário                                       ";1;GPEXCOD108;260;" ";108;0
+"  ";0109;"Valor FGTS 13º Salário                                      ";1;GPEXCOD109;260;" ";109;0
+"  ";0110;"Indenização Rescisão                                        ";2;GPEXCOD110;260;" ";110;0
+"  ";0111;"Aviso Prévio Indenizado                                     ";2;GPEXCOD111;260;" ";111;0
+"  ";0112;"Aviso Prévio Trabalhado                                     ";2;"          ";260;" ";112;0
+"  ";0113;"Aviso Prévio Descontado                                     ";2;GPEXCOD113;260;" ";113;0
+"  ";0114;"13º Salário na Indenização Rescisão                         ";2;GPEXCOD114;260;" ";114;0
+"  ";0115;"13º Salário Sobre Aviso Prévio                              ";2;"          ";260;" ";115;0
+"  ";0116;"Desconto 13º Salário Rescisão                               ";1;GPEXCOD116;260;" ";116;0
+"  ";0117;"FGTS Mês Anterior                                           ";2;"          ";260;" ";117;0
+"  ";0118;"FGTS Depositado                                             ";2;"          ";260;" ";118;0
+"  ";0119;"FGTS Pago na Rescisão                                       ";1;GPEXCOD119;260;" ";119;0
+"  ";0120;"FGTS Artigo 22 (Pgto) Rescisão                              ";2;"          ";260;" ";120;0
+"  ";0121;"Comissões Rescisão                                          ";2;"          ";260;" ";121;0
+"  ";0122;"DSR Sobre Comissões Rescisão                                ";2;"          ";260;" ";122;0
+"  ";0123;"Total de Médias em Valor                                    ";1;"          ";260;" ";123;0
+"  ";0124;"Total de Médias em Horas                                    ";1;"          ";260;" ";124;0
+"  ";0125;"1/3 Férias Rescisão                                         ";1;"          ";260;" ";125;0
+"  ";0126;"Líquido pago na Rescisão                                    ";2;"          ";260;" ";126;0
+"  ";0127;"Valor do Arredondamento Rescisão                            ";2;"          ";260;" ";127;0
+"  ";0128;"Pensão Alimentícia 13º Salário 2¦ Parcela                   ";2;"          ";260;" ";128;0
+"  ";0129;"Base Pensão Alimentícia 13º Sal 2¦ Parcela                  ";2;"          ";260;" ";129;0
+"  ";0130;"Provisão de Férias                                          ";2;"          ";260;" ";130;0
+"  ";0131;"INSS Provisão de Férias                                     ";2;"          ";260;" ";131;0
+"  ";0132;"FGTS Provisão de Férias                                     ";2;"          ";260;" ";132;0
+"  ";0133;"Correção Provisão de Férias                                 ";2;"          ";260;" ";133;0
+"  ";0134;"Correção INSS Provisão de Férias                            ";2;"          ";260;" ";134;0
+"  ";0135;"Correção FGTS Provisão de Férias                            ";2;"          ";260;" ";135;0
+"  ";0136;"Provisão de 13º Salário                                     ";2;"          ";260;" ";136;0
+"  ";0137;"INSS Provisão 13º Salário                                   ";2;"          ";260;" ";137;0
+"  ";0138;"FGTS Provisão 13º Salário                                   ";2;"          ";260;" ";138;0
+"  ";0139;"Correção Provisão 13º Salário                               ";2;"          ";260;" ";139;0
+"  ";0140;"Correção INSS Provisão 13º Salário                          ";2;"          ";260;" ";140;0
+"  ";0141;"Correção FGTS Provisão 14º Salário                          ";2;"          ";260;" ";141;0
+"  ";0142;"Provisão 14º Salário                                        ";2;"          ";260;" ";142;0
+"  ";0143;"INSS Provisão 14º Salário                                   ";2;"          ";260;" ";143;0
+"  ";0144;"FGTS Provisão 14º Salário                                   ";2;"          ";260;" ";144;0
+"  ";0145;"Correção Provisão 14º Salário                               ";2;"          ";260;" ";145;0
+"  ";0146;"Correção INSS Provisão 14º Salário                          ";2;"          ";260;" ";146;0
+"  ";0147;"Correção FGTS Provisão 14º Salário                          ";2;"          ";260;" ";147;0
+"  ";0148;"INSS Empresa                                                ";1;GPEXCOD148;260;" ";148;0
+"  ";0149;"Percentual de Terceiros                                     ";1;GPEXCOD149;260;" ";149;0
+"  ";0150;"Percentual Acidente Trabalho                                ";1;GPEXCOD150;260;" ";150;0
+"  ";0151;"Distribuiçäo de Lucros                                      ";2;"          ";260;" ";151;0
+"  ";0152;"Imposto de Renda Distrib. Lucros                            ";2;"          ";260;" ";152;0
+"  ";0153;"Desconto Seguro de Vida                                     ";2;"          ";260;" ";153;0
+"  ";0154;"Base Parte Empresa Seguro Vida                              ";2;"          ";260;" ";154;0
+"  ";0155;"Base Seguro de Vida                                         ";2;"          ";260;" ";155;0
+"  ";0156;"Desconto de Cesta Básica                                    ";2;"          ";260;" ";156;0
+"  ";0157;"Base de Cesta Básica                                        ";2;"          ";260;" ";157;0
+"  ";0158;"Convenção Coletiva Rescisão                                 ";2;"          ";260;" ";158;0
+"  ";0159;"Convenção Coletiva Férias                                   ";2;"          ";260;" ";159;0
+"  ";0160;"Convenção Coletiva Férias Mês Seguinte                      ";2;"          ";260;" ";160;0
+"  ";0161;"Diferença Convenção Coletiva Férias                         ";2;"          ";260;" ";161;0
+"  ";0162;"Diferença Convenção Coletiva Férias Mês Seguinte            ";2;"          ";260;" ";162;0
+"  ";0163;"Dif. 1¦ Parcela 13º Salário                                 ";2;"          ";260;" ";163;0
+"  ";0164;"Férias Pagas Mês Anterior                                   ";1;GPEXCOD164;260;" ";164;0
+"  ";0165;"Comissões                                                   ";2;"          ";260;" ";165;0
+"  ";0166;"DSR Sobre Comissões                                         ";2;"          ";260;" ";166;0
+"  ";0167;"Dedução INSS Base IR Folha                                  ";1;GPEXCOD167;260;" ";167;0
+"  ";0168;"Dedução INSS Base IR Férias                                 ";1;GPEXCOD168;260;" ";168;0
+"  ";0169;"Dedução INSS Base IR 13º Salário                            ";1;GPEXCOD169;260;" ";169;0
+"  ";0170;"Pensão Alimentícia nas Férias                               ";2;"          ";260;" ";170;0
+"  ";0171;"Base Pensão Alimentícia Férias DED IR                       ";2;"          ";260;" ";171;0
+"  ";0172;"Pensão Alimentícia 13º 1¦ Parcela                           ";2;"          ";260;" ";172;0
+"  ";0173;"Base Pensão Alimentícia 13º 1¦ Parcela Ded IR               ";2;"          ";260;" ";173;0
+"  ";0174;"Base Pensão Alimentícia Adiant. Salário Ded IR              ";2;"          ";260;" ";174;0
+"  ";0175;"Contribuiçäo Confederativa                                  ";2;"          ";260;" ";175;0
+"  ";0176;"Pagto.Multa Contrato Exp.                                   ";2;"          ";260;" ";176;0
+"  ";0177;"Desc.Multa.Contrato Exp.                                    ";2;"          ";260;" ";177;0
+"  ";0178;"Multa por Disp.30 dias Antes do Dissídio.                   ";2;"          ";260;" ";178;0
+"  ";0179;"Outras Remunerações Arredondamento Val. Extras.             ";2;"          ";260;" ";179;0
+"  ";0180;"Desconto Arredondamento Val. Extras.                        ";2;"          ";260;" ";180;0
+"  ";0181;"Pagto Peric. Sobre Médias 13º Salário                       ";2;"          ";260;" ";181;0
+"  ";0182;"Pagto Insal. Sobre Médias 13º Salário                       ";2;"          ";260;" ";182;0
+"  ";0183;"Desc. Ant. 13º Salário na 2ª Parcela                        ";1;GPEXCOD183;260;" ";183;0
+"  ";0184;"Contr. INCRA.                                               ";2;"          ";260;" ";184;0
+"  ";0185;"Contr. SENAI                                                ";2;"          ";260;" ";185;0
+"  ";0186;"Contr. SESI                                                 ";2;"          ";260;" ";186;0
+"  ";0187;"Contr. SENAC                                                ";2;"          ";260;" ";187;0
+"  ";0188;"Contr. SESC                                                 ";2;"          ";260;" ";188;0
+"  ";0189;"Contr. SEBRAE.                                              ";2;"          ";260;" ";189;0
+"  ";0190;"Contr. DPC.                                                 ";2;"          ";260;" ";190;0
+"  ";0191;"Contr. FAER.                                                ";2;"          ";260;" ";191;0
+"  ";0192;"Contr. SENAR.                                               ";2;"          ";260;" ";192;0
+"  ";0193;"Contr. SECONC.                                              ";2;"          ";260;" ";193;0
+"  ";0194;"Prov. Férias p/ Custo .                                     ";2;"          ";260;" ";194;0
+"  ";0195;"Prov. 13º Sal. p/ Custo.                                    ";2;"          ";260;" ";195;0
+"  ";0196;"Prov. Rescis. p/ Custo .                                    ";2;"          ";260;" ";196;0
+"  ";0197;"Inss s/ Pro.Lab                                             ";2;"          ";260;" ";197;0
+"  ";0198;"Inss s/ Vl. Receita.                                        ";2;"          ";260;" ";198;0
+"  ";0199;"% Ac. Trab. s/ Vl. Receita                                  ";2;"          ";260;" ";199;0
+"  ";0200;"Contr. SEST                                                 ";2;"          ";260;" ";200;0
+"  ";0201;"Contr. SENAT                                                ";2;"          ";260;" ";201;0
+"  ";0202;"Líquido 1¦ Parcela Férias.                                  ";2;"          ";260;" ";202;0
+"  ";0203;"Faltas Mês Anterior.                                        ";2;"          ";260;" ";203;0
+"  ";0204;"Contr. Salário Educação.                                    ";2;"          ";260;" ";204;0
+"  ";0205;"Abono Mês Seguinte                                          ";1;"          ";260;" ";205;0
+"  ";0206;"1/3 Abono Mês. Seg.                                         ";1;"          ";260;" ";206;0
+"  ";0207;"Dif. Abono Mês. Seg.                                        ";1;"          ";260;" ";207;0
+"  ";0208;"Dif. 1/3 Abono Mês. Seg.                                    ";1;"          ";260;" ";208;0
+"  ";0209;"INSS s/ Autônomo                                            ";2;"          ";260;" ";209;0
+"  ";0210;"Base parte Empresa V.Transporte                             ";2;"          ";260;" ";210;0
+"  ";0211;"Base parte Empresa C.Básica                                 ";2;"          ";260;" ";211;0
+"  ";0212;"Base parte Empresa V.Refeição                               ";2;"          ";260;" ";212;0
+"  ";0213;"Base parte Empresa Assist.Médica                            ";2;"          ";260;" ";213;0
+"  ";0214;"FGTS 13º Sal. na rescisão                                   ";1;GPEXCOD214;260;" ";214;0
+"  ";0215;"Base Previdência Privada Folha                              ";2;"          ";260;" ";215;0
+"  ";0216;"Base Previdência Privada Ferias                             ";2;"          ";260;" ";216;0
+"  ";0217;"Pró-Labore                                                  ";2;"          ";260;" ";217;0
+"  ";0218;"Autônomo                                                    ";2;"          ";260;" ";218;0
+"  ";0219;"Estágio Mensalista                                          ";2;"          ";260;" ";219;0
+"  ";0220;"Estágio Horista                                             ";2;"          ";260;" ";220;0
+"  ";0221;"Base INSS Aut./Pró-Labore                                   ";2;"          ";260;" ";221;0
+"  ";0222;"INSS Pró-Lab./Autônomo                                      ";2;"          ";260;" ";222;0
+"  ";0223;"Base PIS Empresa                                            ";2;"          ";260;" ";223;0
+"  ";0224;"Férias em Dobro.                                            ";2;GPEXCOD224;260;" ";224;0
+"  ";0225;"Base INSS Aut./Pró-Labore 20%                               ";2;"          ";260;" ";225;0
+"  ";0226;"1/3 Férias em Dobro                                         ";2;"          ";260;" ";226;0
+"  ";0227;"Dif. de Férias em Dobro                                     ";2;"          ";260;" ";227;0
+"  ";0228;"Dif. de 1/3 Férias em Dobro                                 ";2;"          ";260;" ";228;0
+"  ";0229;"PIS Empresa                                                 ";2;"          ";260;" ";229;0
+"  ";0230;"Ferias s/ Av.Previo Indenizado                              ";1;GPEXCOD230;260;" ";230;0
+"  ";0231;"1/3 Férias s/Av.Previo Indenizado                           ";1;"          ";260;" ";231;0
+"  ";0232;"INSS Férias Mês Seg.p/Desc. no Mês Corrente                 ";2;"          ";260;" ";232;0
+"  ";0233;"Baixa Provisão Férias                                       ";2;"          ";260;" ";233;0
+"  ";0234;"Baixa INSS Provisão Férias                                  ";2;"          ";260;" ";234;0
+"  ";0235;"Baixa FGTS Provisão Férias                                  ";2;"          ";260;" ";235;0
+"  ";0236;"Base IR Férias Outros Períodos                              ";2;"          ";260;" ";236;0
+"  ";0237;"IR Férias Outros Períodos                                   ";2;"          ";260;" ";237;0
+"  ";0238;"Base Salário Maternidade                                    ";2;"          ";260;" ";238;0
+"  ";0239;"Baixa Provisão Férias Transferidos                          ";2;"          ";260;" ";239;0
+"  ";0240;"Baixa INSS Provisão Férias Transferidos                     ";2;"          ";260;" ";240;0
+"  ";0241;"Baixa FGTS Provisão Férias Transferidos                     ";2;"          ";260;" ";241;0
+"  ";0242;"Faltas (II)                                                 ";2;"          ";260;" ";242;0
+"  ";0243;"Atrasos (II)                                                ";2;"          ";260;" ";243;0
+"  ";0244;"Reembolso de Faltas                                         ";2;"          ";260;" ";244;0
+"  ";0245;"Reembolso de Atrasos                                        ";2;"          ";260;" ";245;0
+"  ";0246;"Contribuição Sindical Outras Empresas/Ent. Classe           ";2;"          ";260;" ";246;0
+"  ";0247;"Desc. Líquido 13º Sal. 2ª Parc. Rescisão                    ";1;GPEXCOD247;260;" ";247;0
+"  ";0248;"Média Férias Vencidas Rescisão                              ";2;"          ";260;" ";248;0
+"  ";0249;"Média Férias Proporcionais Rescisão                         ";2;"          ";260;" ";249;0
+"  ";0250;"Média Aviso Prévio Rescisão                                 ";2;"          ";260;" ";250;0
+"  ";0251;"Média 13º Salário Rescisão                                  ";2;"          ";260;" ";251;0
+"  ";0252;"Média Férias Aviso Prévio Indenizado Rescisão               ";2;"          ";260;" ";252;0
+"  ";0253;"Média 13º Salário Aviso Prévio Indenizado Rescisão          ";2;"          ";260;" ";253;0
+"  ";0254;"Adicional Provisão de Férias                                ";2;"          ";260;" ";254;0
+"  ";0255;"Um Terço Provisão de Férias                                 ";2;"          ";260;" ";255;0
+"  ";0256;"Correção Adicional Provisão de Férias                       ";2;"          ";260;" ";256;0
+"  ";0257;"Correção Um Terco Provisão de Férias                        ";2;"          ";260;" ";257;0
+"  ";0258;"Baixa Adicional Provisão de Férias                          ";2;"          ";260;" ";258;0
+"  ";0259;"Baixa Um Terco Provisão de Férias                           ";2;"          ";260;" ";259;0
+"  ";0260;"Baixa Adicional Provisão de Férias Transferidos             ";2;"          ";260;" ";260;0
+"  ";0261;"Baixa Um Terco Provisão de Férias Transferidos              ";2;"          ";260;" ";261;0
+"  ";0262;"Baixa Provisão Férias Rescisão                              ";2;"          ";260;" ";262;0
+"  ";0263;"Baixa Adicional Provisão de Férias Rescisão                 ";2;"          ";260;" ";263;0
+"  ";0264;"Baixa Um Terço Provisão de Férias Rescisão                  ";2;"          ";260;" ";264;0
+"  ";0265;"Baixa INSS Provisão Férias Rescisão                         ";2;"          ";260;" ";265;0
+"  ";0266;"Baixa FGTS Provisão Férias Rescisão                         ";2;"          ";260;" ";266;0
+"  ";0267;"Adicional Provisão de 13º Salário                           ";2;"          ";260;" ";267;0
+"  ";0268;"Adiant. 1¦ Parcela de 13º Salário Provisão                  ";2;"          ";260;" ";268;0
+"  ";0269;"Correção Adicional Provisão de 13º Salário                  ";2;"          ";260;" ";269;0
+"  ";0270;"Baixa Provisão 13º Salário Transferido                      ";2;"          ";260;" ";270;0
+"  ";0271;"Baixa Adicional Provisão de 13º Salário Transferido         ";2;"          ";260;" ";271;0
+"  ";0272;"Baixa INSS Provisão 13º Salário Transferido                 ";2;"          ";260;" ";272;0
+"  ";0273;"Baixa FGTS Provisão 13º Salário Transferido                 ";2;"          ";260;" ";273;0
+"  ";0274;"Baixa Provisão 13º Salário Rescisão                         ";2;"          ";260;" ";274;0
+"  ";0275;"Baixa Adicional Provisão de 13º Salário Rescisão            ";2;"          ";260;" ";275;0
+"  ";0276;"Baixa INSS Provisão 13º Salário Rescisão                    ";2;"          ";260;" ";276;0
+"  ";0277;"Baixa FGTS Provisão 13º Salário Rescisão                    ";2;"          ";260;" ";277;0
+"  ";0278;"Adicional Provisão de 14º Salário                           ";2;"          ";260;" ";278;0
+"  ";0279;"Correção Adicional Provisão de 14º Salário                  ";2;"          ";260;" ";279;0
+"  ";0280;"Baixa Provisão 14º Salário Transferido                      ";2;"          ";260;" ";280;0
+"  ";0281;"Baixa Adicional Provisão de 14º Salário Transferido         ";2;"          ";260;" ";281;0
+"  ";0282;"Baixa INSS Provisão 14º Salário Transferido                 ";2;"          ";260;" ";282;0
+"  ";0283;"Baixa FGTS Provisão 14º Salário Transferido                 ";2;"          ";260;" ";283;0
+"  ";0284;"Baixa Provisão 14º Salário Rescisão                         ";2;"          ";260;" ";284;0
+"  ";0285;"Baixa Adicional Provisão de 14º Salário Rescisão            ";2;"          ";260;" ";285;0
+"  ";0286;"Baixa INSS Provisão 14º Salário Rescisão                    ";2;"          ";260;" ";286;0
+"  ";0287;"Baixa FGTS Provisão 14º Salário Rescisão                    ";2;"          ";260;" ";287;0
+"  ";0288;"Salário de Contribuição INSS Outras Empresas                ";2;"          ";260;" ";288;0
+"  ";0289;"Desconto do INSS Outras Empresas                            ";2;"          ";260;" ";289;0
+"  ";0290;"Salário de Contribuição INSS 13º Sal. Outras Empresas       ";2;"          ";260;" ";290;0
+"  ";0291;"Desconto do INSS 13º Salário Outras Empresas                ";2;"          ";260;" ";291;0
+"  ";0292;"FGTS a Recuperar Rescisão                                   ";2;"          ";260;" ";292;0
+"  ";0293;"Base FGTS rescisão por dispensa                             ";1;GPEXCOD293;260;" ";293;0
+"  ";0294;"Base FGTS 13º Sal. Rescisão por dispensa                    ";1;GPEXCOD294;260;" ";294;0
+"  ";0295;"Contrib. 0.5% s/Rescisão                                    ";1;GPEXCOD295;260;" ";295;0
+"  ";0296;"Contrib. 0.5% s/13o. Rescisão                               ";1;GPEXCOD296;260;" ";296;0
+"  ";0297;"Contrib. 10% s/Montante Dep. FGTS Rescisão                  ";1;GPEXCOD297;260;" ";297;0
+"  ";0298;"Contrib. 0.5% s/Rem. Folha.                                 ";1;GPEXCOD298;260;" ";298;0
+"  ";0299;"Contrib. 0.5% s/Rem. 13º Folha                              ";1;GPEXCOD299;260;" ";299;0
+"  ";0300;"Deduc.Dependente Distr. Lucro                               ";2;"          ";260;" ";300;0
+"  ";0301;"Indenização na rescisão (multa ao funcionário)              ";2;GPEXCOD301;260;" ";301;0
+"  ";0302;"Base Previdência Privada 13º Salário                        ";2;"          ";260;" ";302;0
+"  ";0303;"Líquido da Rescisão Anterior (Para Rescisão Complementar no ";1;GPEXCOD303;260;" ";303;0
+"  ";0313;"Vl. INSS s/ Vl. Cooperativa                                 ";2;"          ";260;" ";304;0
+"  ";0314;"Valor da NF                                                 ";2;"          ";260;" ";305;0
+"  ";0315;"Valor Produtor Rural PF                                     ";2;"          ";260;" ";306;0
+"  ";0316;"Valor Produtor Rural PJ                                     ";2;"          ";260;" ";307;0
+"  ";0317;"Hora Atividade (Calculo de Professores)                     ";2;"          ";260;" ";308;0
+"  ";0318;"Salário do Mês                                              ";1;GPEXCOD318;260;" ";309;0
+"  ";0332;"Baixa Provisão 13º Salário                                  ";2;"          ";260;" ";310;0
+"  ";0333;"Baixa Adicional Provisão de 13º Salário                     ";2;"          ";260;" ";311;0
+"  ";0334;"Baixa Adiantamento 1ª Parcela do 13º Salário                ";2;"          ";260;" ";312;0
+"  ";0335;"Baixa INSS Provisão 13º Salário                             ";2;"          ";260;" ";313;0
+"  ";0336;"Baixa FGTS Provisão 13º Salário                             ";2;"          ";260;" ";314;0
+"  ";0337;"Base de FGTS Diferença Dissídio                             ";2;"          ";260;" ";315;0
+"  ";0338;"Base de INSS Diferença de Dissídio                          ";2;"          ";260;" ";316;0
+"  ";0339;"Valor FGTS Diferença Dissídio                               ";2;"          ";260;" ";317;0
+"  ";0340;"Valor INSS Diferença Dissídio                               ";2;"          ";260;" ";318;0
+"  ";0341;"Diferença de Dissídio - Outras Remunerações                 ";2;"          ";260;" ";319;0
+"  ";0342;"Diferença de Dissídio - Desconto                            ";2;"          ";260;" ";320;0
+"  ";0343;"Média Férias de Comissão no Mês                             ";2;"          ";260;" ";321;0
+"  ";0344;"Média Férias de Comissão no Mês Seguinte                    ";2;"          ";260;" ";322;0
+"  ";0345;"Média Férias de Tarefa no Mês                               ";2;"          ";260;" ";323;0
+"  ";0346;"Média Férias de Tarefa no Mês Seguinte                      ";2;"          ";260;" ";324;0
+"  ";0347;"Garantia de Comissão                                        ";2;"          ";260;" ";325;0
+"  ";0348;"Diferença de 13º Sal. negativa                              ";2;"          ";260;" ";326;0
+"  ";0349;"Pagto serviços prestados P.FÍSICA                           ";2;"          ";260;" ";327;0
+"  ";0350;"Base do INSS P.FÍSICA                                       ";2;"          ";260;" ";328;0
+"  ";0351;"Valor do INSS P.FÍSICA                                      ";2;"          ";260;" ";329;0
+"  ";0352;"Pagto serviços prestados P.JURÍDICA                         ";2;"          ";260;" ";330;0
+"  ";0353;"Base de INSS P.JURÍDICA                                     ";2;"          ";260;" ";331;0
+"  ";0354;"Valor do INSS P.JURÍDICA                                    ";2;"          ";260;" ";332;0
+"  ";0396;"Base INSS Férias Outros Períodos                            ";2;"          ";260;" ";333;0
+"  ";0397;"INSS Férias Outros Períodos                                 ";2;"          ";260;" ";334;0
+"  ";0398;"Base de FGTS Diferença Dissídio 13º Salário                 ";2;"          ";260;" ";335;0
+"  ";0399;"Base de INSS Diferença de Dissídio 13º Salário              ";2;"          ";260;" ";336;0
+"  ";0400;"Valor FGTS Diferença Dissídio 13º Salário                   ";2;"          ";260;" ";337;0
+"  ";0401;"Valor INSS Diferença Dissídio 13º Salário                   ";2;"          ";260;" ";338;0
+"  ";0402;"Dif. Dissídio 13º Salário ( Outras remunerações )           ";2;"          ";260;" ";339;0
+"  ";0403;"Dif. Dissídio 13º ( Desconto )                              ";2;"          ";260;" ";340;0
+"  ";0404;"Substituto de Carteirinha - Férias Rescisão                 ";2;GPEXCOD404;260;" ";341;0
+"  ";0405;"Adicional Sal.Fér.Provisão de Férias                        ";2;"          ";260;" ";342;0
+"  ";0406;"Baixa Adicional Sal.Fér. Provisão de Férias                 ";2;"          ";260;" ";343;0
+"  ";0407;"Pagto Médias Auxílio Maternidade                            ";1;"          ";260;" ";344;0
+"  ";0408;"Dedução de IR, folha/2004                                   ";2;"          ";260;" ";345;0
+"  ";0409;"Dedução de IR, 13º Salário/2004                             ";2;"          ";260;" ";346;0
+"  ";0410;"Dedução de IR, férias/2004                                  ";2;"          ";260;" ";347;0
+"  ";0411;"Dedução de IR, PLR/2004                                     ";2;"          ";260;" ";348;0
+"  ";0416;"PIS Provisão de Férias                                      ";2;"          ";260;" ";349;0
+"  ";0417;"Correção PIS Provisão de Férias                             ";2;"          ";260;" ";350;0
+"  ";0418;"Baixa PIS Provisão Férias                                   ";2;"          ";260;" ";351;0
+"  ";0419;"Baixa PIS Provisão Férias Transferidos                      ";2;"          ";260;" ";352;0
+"  ";0420;"Baixa PIS Provisão Férias Rescisão                          ";2;"          ";260;" ";353;0
+"  ";0421;"PIS Provisão 13º Salário                                    ";2;"          ";260;" ";354;0
+"  ";0422;"Correção PIS Provisão 13º Salário                           ";2;"          ";260;" ";355;0
+"  ";0423;"Baixa PIS Provisão 13º Salário                              ";2;"          ";260;" ";356;0
+"  ";0424;"Baixa PIS Provisão 13º Salário Transferido                  ";2;"          ";260;" ";357;0
+"  ";0425;"Baixa PIS Provisão 13º Salário Rescisão                     ";2;"          ";260;" ";358;0
+"  ";0426;"PIS Provisão 14º Salário                                    ";2;"          ";260;" ";359;0
+"  ";0427;"Correção PIS Provisão 14º Salário                           ";2;"          ";260;" ";360;0
+"  ";0428;"Baixa PIS Provisão 14º Salário Transferido                  ";2;"          ";260;" ";361;0
+"  ";0429;"Baixa PIS Provisão 14º Salário Rescisão                     ";2;"          ";260;" ";362;0
+"  ";0430;"Dsr Indenizado para demissão na sexta-feira                 ";2;"          ";260;" ";363;0
+"  ";0437;"Desconto INSS Sest/Senat Fretes/Transportador               ";2;"          ";260;" ";364;0
+"  ";0546;"Líquido de Adiantamento                                     ";1;"          ";260;" ";365;0
+"  ";0584;"Valor da Compensação para GPS                               ";2;"          ";260;" ";366;0
+"  ";0602;"D.S.R. Professor variável                                   ";2;"          ";260;" ";367;0
+"  ";0603;"H. Atividade Professor variável                             ";2;"          ";260;" ";368;0
+"  ";0607;"Dep. Assist. Médica - Funcionário                           ";2;"          ";260;" ";369;0
+"  ";0608;"Dep. Assist. Médica - Parte Empresa                         ";2;"          ";260;" ";370;0
+"  ";0609;"Agreg. Assist. Médica - Funcionário                         ";2;"          ";260;" ";371;0
+"  ";0610;"Agreg. Assist. Médica - Parte Empresa                       ";2;"          ";260;" ";372;0
+"  ";0611;"Previdência Prefeitura - Base                               ";2;"          ";260;" ";373;0
+"  ";0612;"Previdência Prefeitura - Desconto                           ";2;"          ";260;" ";374;0
+"  ";0613;"Previdência Estado - Base                                   ";2;"          ";260;" ";375;0
+"  ";0614;"Previdência Estado - Desconto                               ";2;"          ";260;" ";376;0
+"  ";0615;"Fundo de Aposentadoria - Base                               ";2;"          ";260;" ";377;0
+"  ";0616;"Fundo de Aposentadoria - Desconto                           ";2;"          ";260;" ";378;0
+"  ";0617;"Abono Família                                               ";2;"          ";260;" ";379;0
+"  ";0618;"Salário Inativo                                             ";2;"          ";260;" ";380;0
+"  ";0619;"INSS Inativos                                               ";2;"          ";260;" ";381;0
+"  ";0620;"Conselho Tutelar                                            ";2;"          ";260;" ";382;0
+"  ";0621;"Complemento de Aposentadoria                                ";2;"          ";260;" ";383;0
+"  ";0622;"Média Horas sobre Abono                                     ";1;"          ";260;" ";384;0
+"  ";0623;"Média Valor sobre Abono                                     ";1;"          ";260;" ";385;0
+"  ";0624;"Dedução I.R. Inativos mais de 65 anos                       ";2;"          ";260;" ";386;0
+"  ";0625;"1/3 Férias Proporcionais Rescisão                           ";1;"          ";260;" ";387;0
+"  ";0632;"Adicionais sobre Abono Pecuniário                           ";2;"          ";260;" ";388;0
+"  ";0633;"Média Horas sobre Abono Mês seguinte                        ";1;"          ";260;" ";389;0
+"  ";0634;"Média valor sobre Abono Mês seguinte                        ";1;"          ";260;" ";390;0
+"  ";0635;"Adicionais sobre Abono Mês Seguinte                         ";2;"          ";260;" ";391;0
+"  ";0636;"Média Férias (cálculo professor)                            ";2;"          ";260;" ";392;0
+"  ";0637;"Média Férias Mês Seguinte (cálculo professor)               ";2;"          ";260;" ";393;0
+"  ";0638;"Horas efetivas trabalhadas                                  ";2;"          ";260;" ";394;0
+"  ";0639;"Pagto Peric. Sobre Médias Férias                            ";2;"          ";260;" ";395;0
+"  ";0640;"Pagto Insalub. Sobre Médias Férias                          ";2;"          ";260;" ";396;0
+"  ";0641;"Subsídio do Prefeito                                        ";2;"          ";260;" ";397;0
+"  ";0642;"Subsídio do Vice-Prefeito                                   ";2;"          ";260;" ";398;0
+"  ";0643;"Subsídio do Agente Político                                 ";2;"          ";260;" ";399;0
+"  ";0644;"Salário Estatutário                                         ";2;"          ";260;" ";400;0
+"  ";0645;"Cargo em Comissão                                           ";2;"          ";260;" ";401;0
+"  ";0648;"Rescisão em Período Posterior                               ";2;"          ";260;" ";402;0
+"  ";0649;"Base FGTS semanas anteriores                                ";2;"          ";260;" ";403;0
+"  ";0650;"Valor FGTS semanas anteriores                               ";2;"          ";260;" ";404;0
+"  ";0651;"Contrib 0,5% semanas anteriores                             ";2;"          ";260;" ";405;0
+"  ";0652;"Garantia de Tarefa                                          ";2;"          ";260;" ";406;0
+"  ";0653;"Previdência Prefeitura - Base - 13º Salário                 ";2;"          ";260;" ";407;0
+"  ";0654;"Previdência Prefeitura - Desconto - 13º Salário             ";2;"          ";260;" ";408;0
+"  ";0655;"Previdência Estado - Base - 13º Salário                     ";2;"          ";260;" ";409;0
+"  ";0656;"Previdência Estado - Desconto - 13º Salário                 ";2;"          ";260;" ";410;0
+"  ";0657;"Fundo de Aposentadoria - Base - 13º Salário                 ";2;"          ";260;" ";411;0
+"  ";0658;"Fundo de Aposentadoria - Desconto - 13º Salário             ";2;"          ";260;" ";412;0
+"  ";0659;"IRRF Compensação                                            ";2;"          ";260;" ";413;0
+"  ";0660;"Previdência Prefeitura - Base - Fer                         ";2;"          ";260;" ";414;0
+"  ";0661;"Previdência Prefeitura - Desconto - Fer                     ";2;"          ";260;" ";415;0
+"  ";0662;"Previdência Estado - Base - Fer                             ";2;"          ";260;" ";416;0
+"  ";0663;"Previdência Estado - Desconto - Fer                         ";2;"          ";260;" ";417;0
+"  ";0664;"Fundo de Aposentadoria - Base - Fer                         ";2;"          ";260;" ";418;0
+"  ";0665;"Fundo de Aposentadoria - Desconto - Fer                     ";2;"          ";260;" ";419;0
+"  ";0668;"Valor Excedente ao Limite de Dedução da Licença Maternidade ";1;GPEXCOD668;260;" ";420;0
+"  ";0669;Valor de Médias Excedente ao Limite de Dedução da Licença Ma;1;GPEXCOD669;260;" ";421;0
+"  ";0670;"Abatimento Salário Maternidade de 13º salário na GPS        ";1;GPEXCOD670;260;" ";422;0
+"  ";0671;"Adicional de Tempo de Serviço do Mês                        ";2;"          ";260;" ";423;0
+"  ";0672;"Adicional de Insalubridade do Mês                           ";2;"          ";260;" ";424;0
+"  ";0673;"Adicional de Periculosidade do Mês                          ";2;"          ";260;" ";425;0
+"  ";0678;"Líquido 1ª Parc. 13º Sal.                                   ";2;"          ";260;" ";426;0
+"  ";0712;"FGTS Artigo 22 (Pgto) Rescisão Dissídio                     ";2;"          ";260;" ";427;0
+"  ";0713;"Arredondamento no Adiantamento                              ";2;"          ";260;" ";428;0
+"  ";0714;"Desconto Assist.Odontológica Titular                        ";2;"          ";260;" ";429;0
+"  ";0715;"Desconto Assist.Odontológica Dependente                     ";2;"          ";260;" ";430;0
+"  ";0716;"Desconto Assist.Odontólogica Agregado                       ";2;"          ";260;" ";431;0
+"  ";0717;"Base Parte Empresa Assist.Odontológica Titular              ";2;"          ";260;" ";432;0
+"  ";0718;"Base Parte Empresa Assist.Odontológica Dependente           ";2;"          ";260;" ";433;0
+"  ";0719;"Base Parte Empresa Assist.Odontologica Agregado             ";2;"          ";260;" ";434;0
+"  ";0720;"Mensalidade Sindical                                        ";2;"          ";260;" ";435;0
+"  ";0721;"Auxílio Creche Mês Atual                                    ";2;"          ";260;" ";436;0
+"  ";0722;"FGTS 13º Sal. 2ª Parc. Rescisão                             ";2;"          ";260;" ";437;0
+"  ";0723;"Desc.Ass.Medica Dependentes                                 ";2;"          ";260;" ";438;0
+"  ";0724;"Desconto Ass.Médica Agregados                               ";2;"          ";260;" ";439;0
+"  ";0725;"Base Parte Empresa Ass.Medica Dependentes                   ";2;"          ";260;" ";440;0
+"  ";0726;"Base Parte Empresa Ass.Medica Agregados                     ";2;"          ";260;" ";441;0
+"  ";0727;"Contrib. 10% s/ Montante Dep. FGTS Resc. Dissídio           ";2;"          ";260;" ";442;0
+"  ";0782;"Contr. SESCOOP                                              ";2;"          ";260;" ";443;0
+"  ";0823;"FGTS Recuperar Salário                                      ";2;"          ";260;" ";444;0
+"  ";0835;"Base IRF PLR                                                ";2;"          ";260;" ";445;0
+"  ";0836;"Líquido PLR                                                 ";2;"          ";260;" ";446;0
+"  ";0838;"Diferença de Média de Valor no Mês                          ";2;"          ";260;" ";447;0
+"  ";0839;"Diferença de Média de Valor Mês Seguinte                    ";2;"          ";260;" ";448;0
+"  ";0840;"Diferença 1/3 sobre Média de Valor no Mês                   ";2;"          ";260;" ";449;0
+"  ";0841;"Diferença 1/3 sobre Média de Valor Mês Seguinte             ";2;"          ";260;" ";450;0
+"  ";0891;"Recesso de Estagiário                                       ";2;"          ";260;" ";451;0
+"  ";0920;"Retificação de Remuneração                                  ";2;"          ";260;" ";452;0
+"  ";0925;"Férias em Dobro Rescisão                                    ";2;"          ";260;" ";453;0
+"  ";0926;"1/3 Férias em Dobro Rescisão                                ";2;"          ";260;" ";454;0
+"  ";0927;"Prorrogação do Aux. Maternidade                             ";2;"          ";260;" ";455;0
+"  ";0928;"Pagto de Médias Prorrogação do Aux. Maternidade             ";2;"          ";260;" ";456;0
+"  ";0943;"INSS Empresa Dissídio                                       ";1;"          ";260;" ";457;0
+"  ";0944;"Contr. Terceiros Dissídio                                   ";1;"          ";260;" ";458;0
+"  ";0945;"Contr. Acidente Trabalho Dissídio                           ";1;"          ";260;" ";459;0
+"  ";0946;"Contr. INCRA Dissídio                                       ";2;"          ";260;" ";460;0
+"  ";0947;"Contr. SENAI Dissídio                                       ";2;"          ";260;" ";461;0
+"  ";0948;"Contr. SESI Dissídio                                        ";2;"          ";260;" ";462;0
+"  ";0949;"Contr. SENAC Dissídio                                       ";2;"          ";260;" ";463;0
+"  ";0950;"Contr. SESC Dissídio                                        ";2;"          ";260;" ";464;0
+"  ";0951;"Contr. SEBRAE Dissídio                                      ";2;"          ";260;" ";465;0
+"  ";0952;"Contr. DPC Dissídio                                         ";2;"          ";260;" ";466;0
+"  ";0953;"Contr. FAER Dissídio                                        ";2;"          ";260;" ";467;0
+"  ";0954;"Contr. SENAR Dissídio                                       ";2;"          ";260;" ";468;0
+"  ";0955;"Contr. SECONC Dissídio                                      ";2;"          ";260;" ";469;0
+"  ";0956;"Contr. SEST Dissídio                                        ";2;"          ";260;" ";470;0
+"  ";0957;"Contr. SENAT Dissídio                                       ";2;"          ";260;" ";471;0
+"  ";0958;"Contr. SESCOOP Dissídio                                     ";2;"          ";260;" ";472;0
+"  ";0959;"Contr. Sal. Educ. Dissídio                                  ";2;"          ";260;" ";473;0
+"  ";0960;"Prov. Mês Férias                                            ";2;"          ";260;" ";474;0
+"  ";0961;"Prov. Mês 1/3 de Férias                                     ";2;"          ";260;" ";475;0
+"  ";0962;"Prov. Mês Adicional de Férias                               ";2;"          ";260;" ";476;0
+"  ";0963;"Prov. Mês INSS de Férias                                    ";2;"          ";260;" ";477;0
+"  ";0964;"Prov. Mês FGTS de Férias                                    ";2;"          ";260;" ";478;0
+"  ";0965;"Prov. Mês PIS de Férias                                     ";2;"          ";260;" ";479;0
+"  ";0966;"Prov. Mês 13º Salário                                       ";2;"          ";260;" ";480;0
+"  ";0967;"Prov. Mês Adcional de 13º Salário                           ";2;"          ";260;" ";481;0
+"  ";0968;"Prov. Mês 1ª Parc. de 13º Salário                           ";2;"          ";260;" ";482;0
+"  ";0969;"Prov. Mês INSS de 13º Salário                               ";2;"          ";260;" ";483;0
+"  ";0970;"Prov. Mês FGTS de 13º Salário                               ";2;"          ";260;" ";484;0
+"  ";0971;"Prov. Mês PIS de 13º Salário                                ";2;"          ";260;" ";485;0
+"  ";0972;"Desc. Média Av. Prévio Rescisão                             ";2;"          ";260;" ";486;0
+"  ";0973;"INSS Empresa s/ Faturamento                                 ";1;"          ";260;" ";487;0
+"  ";0974;"Base IR RRA                                                 ";2;"          ";260;" ";488;0
+"  ";0975;"Contrib. Previdenc. RRA                                     ";2;"          ";260;" ";489;0
+"  ";0976;"Pensão Aliment. RRA                                         ";2;"          ";260;" ";490;0
+"  ";0977;"Líquido RRA                                                 ";2;"          ";260;" ";491;0
+"  ";0978;"IR RRA                                                      ";2;"          ";260;" ";492;0
+"  ";0979;"Base IR 13º Sal. RRA                                        ";2;"          ";260;" ";493;0
+"  ";0980;"Contr. Previdenciária 13º Sal. RRA                          ";2;"          ";260;" ";494;0
+"  ";0981;"Pensão Aliment. 13º Sal. RRA                                ";2;"          ";260;" ";495;0
+"  ";0982;"Líquido RRA 13º Sal.                                        ";2;"          ";260;" ";496;0
+"  ";0983;"IR RRA 13º Sal.                                             ";2;"          ";260;" ";497;0
+"  ";0984;"Adicional para Cargo de Confiança                           ";2;"          ";260;" ";498;0
+"  ";0985;"Média da multa por dissídio                                 ";2;"          ";260;" ";499;0
+"  ";0986;"Dif. Dissídio RRA - Remunerações                            ";2;"          ";260;" ";500;0
+"  ";0987;"Dif. Dissídio RRA - Desconto                                ";2;"          ";260;" ";501;0
+"  ";0988;"Adicional de Transferência                                  ";2;"          ";260;" ";502;0
+"  ";0989;"Dias Trabalhados                                            ";2;"          ";260;" ";503;0
+"  ";0990;"Dias de Descanso                                            ";2;"          ";260;" ";504;0
+"  ";0991;"Salário Contribuição Anterior a Desoneração (13º Sal.)      ";2;"          ";260;" ";505;0
+"  ";0992;"Base IRF Outras Empresas                                    ";2;"          ";260;" ";506;0
+"  ";0993;"IRF Outras Empresas                                         ";2;"          ";260;" ";507;0
+"  ";0994;"Base IRF Outras Empresas 13º Sal.                           ";2;"          ";260;" ";508;0
+"  ";0995;"IRF Outras Empresas 13º Sal.                                ";2;"          ";260;" ";509;0
+"  ";0996;"Base IRF Outras Empresas Adiantamento                       ";2;"          ";260;" ";510;0
+"  ";0997;"IRF Outras Empresas Adiantamento                            ";2;"          ";260;" ";511;0
+"  ";1279;"Distribuição de Lucro 1ª Parcela (Desconto)                 ";2;"          ";260;" ";512;0
+"  ";1280;"Des. Sal Maternidade                                        ";2;"          ";260;" ";513;0
+"  ";1281;"Periculosidade sobre verbas                                 ";2;"          ";260;" ";514;0
+"  ";1282;"Insalubridade sobre verbas                                  ";2;"          ";260;" ";515;0
+"  ";1283;"Anuênio sobre verbas                                        ";2;"          ";260;" ";516;0
+"  ";1284;"Biênio sobre verbas                                         ";2;"          ";260;" ";517;0
+"  ";1285;"Triênio sobre verbas                                        ";2;"          ";260;" ";518;0
+"  ";1286;"Quadriênio sobre verbas                                     ";2;"          ";260;" ";519;0
+"  ";1287;"Quinquênio sobre verbas                                     ";2;"          ";260;" ";520;0
+"  ";1288;"ATS 13º Salário                                             ";2;"          ";260;" ";521;0
+"  ";1289;"ATS 13º Salário sobre verbas                                ";2;"          ";260;" ";522;0
+"  ";1290;"Periculosidade 13º Salário                                  ";2;"          ";260;" ";523;0
+"  ";1291;"Periculosidade 13º Salário sobre verbas                     ";2;"          ";260;" ";524;0
+"  ";1292;"Insalubridade 13º Salário                                   ";2;"          ";260;" ";525;0
+"  ";1293;"Insalubridade 13º Salário sobre verbas                      ";2;"          ";260;" ";526;0
+"  ";1294;"Adicional Cargo de Confiança 13º Salário                    ";2;"          ";260;" ";527;0
+"  ";1295;"Adicional Transferencia 13º Salário                         ";2;"          ";260;" ";528;0
+"  ";1296;"ATS Férias Mês                                              ";2;"          ";260;" ";529;0
+"  ";1297;"ATS Férias Mês Seguinte                                     ";2;"          ";260;" ";530;0
+"  ";1298;"ATS Férias Mês s/ Verbas                                    ";2;"          ";260;" ";531;0
+"  ";1299;"ATS Férias Mês Seg. s/ Verbas                               ";2;"          ";260;" ";532;0
+"  ";1300;"Periculosidade Férias Mês                                   ";2;"          ";260;" ";533;0
+"  ";1301;"Periculosidade Férias Mês Seg.                              ";2;"          ";260;" ";534;0
+"  ";1302;"Periculosidade Férias Mês s/ Verbas                         ";2;"          ";260;" ";535;0
+"  ";1303;"Periculosidade Férias Mês Seg. s/ Verbas                    ";2;"          ";260;" ";536;0
+"  ";1304;"Insalubridade Férias Mês                                    ";2;"          ";260;" ";537;0
+"  ";1305;"Insalubridade Férias Mês Seg.                               ";2;"          ";260;" ";538;0
+"  ";1306;"Insalubridade Férias Mês s/ Verbas                          ";2;"          ";260;" ";539;0
+"  ";1307;"Insalubridade Férias Mês Seg. s/ Verbas                     ";2;"          ";260;" ";540;0
+"  ";1308;"Adic. Cargo Confiança Férias Mês                            ";2;"          ";260;" ";541;0
+"  ";1309;"Adic. Cargo Confiança Férias Mês Seg.                       ";2;"          ";260;" ";542;0
+"  ";1310;"Adic. Transferência Férias Mês                              ";2;"          ";260;" ";543;0
+"  ";1311;"Adic. Transferência Férias Mês Seg.                         ";2;"          ";260;" ";544;0
+"  ";1312;"ATS Abono Mês                                               ";2;"          ";260;" ";545;0
+"  ";1313;"ATS Abono Mês Seg.                                          ";2;"          ";260;" ";546;0
+"  ";1314;"ATS Abono Mês s/ Verbas                                     ";2;"          ";260;" ";547;0
+"  ";1315;"ATS Abono Mês Seg. s/ Verbas                                ";2;"          ";260;" ";548;0
+"  ";1316;"Periculosidade Abono Mês                                    ";2;"          ";260;" ";549;0
+"  ";1317;"Periculosidade Abono Mês Seg.                               ";2;"          ";260;" ";550;0
+"  ";1318;"Periculosidade Abono Mês s/ Verbas                          ";2;"          ";260;" ";551;0
+"  ";1319;"Periculosidade Abono Mês Seg. s/ Verbas                     ";2;"          ";260;" ";552;0
+"  ";1320;"Insalubridade Abono Mês                                     ";2;"          ";260;" ";553;0
+"  ";1321;"Insalubridade Abono Mês Seg.                                ";2;"          ";260;" ";554;0
+"  ";1322;"Insalubridade Abono Mês s/ Verbas                           ";2;"          ";260;" ";555;0
+"  ";1323;"Insalubridade Abono Mês Seg. s/ Verbas                      ";2;"          ";260;" ";556;0
+"  ";1324;"Adic. Cargo Confiança Abono Mês                             ";2;"          ";260;" ";557;0
+"  ";1325;"Adic. Cargo Confiança Abono Mês Seg.                        ";2;"          ";260;" ";558;0
+"  ";1326;"Adic. Transferência Abono Mês                               ";2;"          ";260;" ";559;0
+"  ";1327;"Adic. Transferência Abono Mês Seg.                          ";2;"          ";260;" ";560;0
+"  ";1328;"IR PLR Mês Anterior (Base)                                  ";2;"          ";260;" ";561;0
+"  ";1329;"Arredondamento do Adiantamento (Provento)                   ";2;"          ";260;" ";562;0
+"  ";1330;"DSR sobre Médias Abono                                      ";2;"          ";260;" ";563;0
+"  ";1331;"DSR sobre Médias Abono Mês Seguinte                         ";2;"          ";260;" ";564;0
+"  ";1332;"Licença Prêmio - Gozo                                       ";2;"          ";260;" ";565;0
+"  ";1333;"Licença Prêmio - Indenização                                ";2;"          ";260;" ";566;0
+"  ";1334;"Exercício Cumulativo                                        ";2;"          ";260;" ";567;0
+"  ";1335;"Férias Compensatórias                                       ";2;"          ";260;" ";568;0
+"  ";1336;"Subsídio Isento de IRPF                                     ";2;"          ";260;" ";569;0
+"  ";1337;"Plantão Indenizado                                          ";2;"          ";260;" ";570;0
+"  ";1338;"ATS Maternidade                                             ";2;"          ";260;" ";571;0
+"  ";1339;"Insalubridade Maternidade                                   ";2;"          ";260;" ";572;0
+"  ";1340;"Periculosidade Maternidade                                  ";2;"          ";260;" ";573;0
+"  ";1341;"Adic. Cargo Confiança Maternidade                           ";2;"          ";260;" ";574;0
+"  ";1342;"Adic. Transferência Maternidade                             ";2;"          ";260;" ";575;0
+"  ";1351;"Prorrogação - ATS Maternidade                               ";2;"          ";260;" ";576;0
+"  ";1352;"Prorrogação - Insalubridade Maternidade                     ";2;"          ";260;" ";577;0
+"  ";1353;"Prorrogação - Periculosidade Maternidade                    ";2;"          ";260;" ";578;0
+"  ";1354;"Prorrogação - Adic. Cargo Confiança Maternidade             ";2;"          ";260;" ";579;0
+"  ";1355;"Prorrogação - Adic. Transferência Maternidade               ";2;"          ";260;" ";580;0
+"  ";1363;"Devolução Faltas II                                         ";2;"          ";260;" ";581;0
+"  ";1364;"Faltas III                                                  ";2;"          ";260;" ";582;0
+"  ";1365;"Faltas IV                                                   ";2;"          ";260;" ";583;0
+"  ";1366;"Devolução Faltas III                                        ";2;"          ";260;" ";584;0
+"  ";1367;"Devolução Faltas IV                                         ";2;"          ";260;" ";585;0
+"  ";1368;"Vale Cultura (Provento)                                     ";2;"          ";260;" ";586;0
+"  ";1369;"Vale Cultura (Desconto)                                     ";2;"          ";260;" ";587;0
+"  ";1370;"Redutor de Teto                                             ";2;"          ";260;" ";588;0
+"  ";1371;"Redução de Jornada                                          ";2;"          ";260;" ";589;0
+"  ";1372;"Abono Permanência                                           ";2;"          ";260;" ";590;0
+"  ";1373;"Substituições                                               ";2;"          ";260;" ";591;0
+"  ";1374;"Prev. Própria Desconto - RPPS                               ";2;"          ";260;" ";592;0
+"  ";1375;"Subsídio Proporcional CNE                                   ";2;"          ";260;" ";593;0
+"  ";1379;"Férias Indenizadas em Folha                                 ";2;"          ";260;" ";594;0
+"  ";1380;"Adicionais Férias Indenizadas em Folha                      ";2;"          ";260;" ";595;0
+"  ";1381;"Abono Permanência Retroativo                                ";2;"          ";260;" ";596;0
+"  ";1382;"Prev. Própria Desconto 13º - RPPS                           ";2;"          ";260;" ";597;0
+"  ";1384;"Base INSS Contr. Indiv. Cooperado                           ";2;"          ";260;" ";598;0
+"  ";1385;"Salário Contribuição Após a Desoneração (13º Sal.)          ";2;"          ";260;" ";599;0
+"  ";1395;"Contribuição Adicional Senai                                ";2;"          ";260;" ";600;0
+"  ";1396;"Contribuição Adicional Senai Dissídio                       ";2;"          ";260;" ";601;0
+"  ";1397;"Redução Salário - PPE                                       ";2;"          ";260;" ";602;0
+"  ";1398;"Abono FAT - PPE                                             ";2;"   			    ";260;" ";603;0
+"  ";1399;"DSR Saldo Salário                                           ";2;"   		  	  ";260;" ";604;0
+"  ";1400;"Provisão de Recesso                                         ";2;"          ";260;" ";605;0
+"  ";1401;"Correção Provisão Recesso                                   ";2;"          ";260;" ";606;0
+"  ";1402;"Baixa Provisão Recesso                                      ";2;"   			    ";260;" ";607;0
+"  ";1403;"Baixa Prov. Recesso Transf                                  ";2;"          ";260;" ";608;0
+"  ";1404;"Baixa Prov. Recesso Rescisão                                ";2;"          ";260;" ";609;0
+"  ";1405;"Pagto Peric. Sobre Médias Férias Mês Seguinte               ";2;"          ";260;" ";610;0
+"  ";1406;"Pagto Insalub. Sobre Médias Férias Mês Seguinte             ";2;"          ";260;" ";611;0
+"  ";1407;"Pagto Peric. Sobre Médias Abono                             ";2;"          ";260;" ";612;0
+"  ";1408;"Pagto Insalub. Sobre Médias Abono                           ";2;"   			    ";260;" ";613;0
+"  ";1409;"Pagto Peric. Sobre Médias Abono Mês Seguinte                ";2;"          ";260;" ";614;0
+"  ";1410;"Pagto Insalub. Sobre Médias Abono Mês Seguinte              ";2;"   			    ";260;" ";615;0
+"  ";1411;"Liquido valores extras                                      ";2;"   			    ";260;" ";616;0
+"  ";1412;"Devolução INSS (Férias com alíquota superior)               ";2;"          ";260;" ";617;0
+"  ";1413;"Autônomo MEI sem INSS                                       ";2;"          ";260;" ";618;0
+"  ";1414;"Auxílio-Creche com Imposto de Renda                         ";2;"          ";260;" ";619;0
+"  ";1415;"1 Parc. 13º Antecipado mesmo mês rescisão                   ";1;"          ";260;" ";620;0
+"  ";1416;"Dif Média Horas sobre Abono                                 ";1;"          ";260;" ";621;0
+"  ";1417;"Dif Média Valor sobre Abono                                 ";1;"          ";260;" ";622;0
+"  ";1418;"Dif Média Horas sobre Abono Mês Seg.                        ";1;"          ";260;" ";623;0
+"  ";1419;"Dif Média valor sobre Abono Mês Seg.                        ";1;"          ";260;" ";624;0
+"  ";1420;"Valor de afastamento por doença pago pela Previdência       ";1;"				      ";260;" ";625;0
+"  ";1421;"Adicional de Confiança do Mês                               ";2;"				      ";260;" ";626;0
+"  ";1422;"Adicional de Transferência do Mês                           ";2;"				      ";260;" ";627;0
+"  ";1423;"Insalubridade Gestante                                      ";2;"				      ";260;" ";628;0
+"  ";1424;"Recesso Indenizado                                          ";2;"				      ";260;" ";629;0
+"  ";1425;"Recesso Proporcional                                        ";2;"				      ";260;" ";630;0
+"  ";1426;"Base parte Empresa Diferença Assist.Médica                  ";2;"				      ";260;" ";631;0
+"  ";1427;"Base parte Empresa Diferença Assist.Medica Dep/Agreg.       ";2;"				      ";260;" ";632;0
+"  ";1428;"Base parte Empresa Diferença Assist.Odontológica            ";2;"				      ";260;" ";633;0
+"  ";1429;"Base parte Empresa Diferença Assist.Odontológica Dep/Agreg. ";2;"				      ";260;" ";634;0
+"  ";1430;"Pró-Labore - Diretores não funcionários                     ";2;"				      ";260;" ";635;0
+"  ";1431;"Pró-Labore - Proprietários ou sócios                        ";2;"				      ";260;" ";636;0
+"  ";1432;Valor da base do FGTS de afastamento de acidente de trabalho;1;"				      ";260;" ";637;0
+"  ";1433;"Valor de remuneração a que teria direito (Serviço Militar)  ";1;"				      ";260;" ";638;0
+"  ";1434;"1ª Parc. 13º Sal. Maternidade                               ";1;"				      ";260;" ";639;0
+"  ";1435;"Parcela Final 13º Sal Maternidade                           ";1;"				      ";260;" ";640;0
+"  ";1436;"Total de Médias em Valor Salário Maternidade                ";1;"				      ";260;" ";641;0
+"  ";1437;"Total de Médias em Horas Maternidade                        ";1;"				      ";260;" ";642;0
+"  ";1438;"ATS 13º Salário Maternidade                                 ";1;"          ";260;" ";643;0
+"  ";1439;"ATS 13º Salário sobre verbas Maternidade                    ";1;"          ";260;" ";644;0
+"  ";1440;"Periculosidade 13º Salário Maternidade                      ";1;"          ";260;" ";645;0
+"  ";1441;"Periculosidade 13º Salário sobre verbas Maternidade         ";1;"          ";260;" ";646;0
+"  ";1442;"Insalubridade 13º Salário Maternidade                       ";1;"         	";260;" ";647;0
+"  ";1443;"Insalubridade 13º Salário sobre verbas Maternidade          ";1;"          ";260;" ";648;0
+"  ";1444;"Adicional Cargo de Confiança 13º Salário Maternidade        ";1;"         	";260;" ";649;0
+"  ";1445;"Adicional Transferência 13º Salário Maternidade             ";1;"        		";260;" ";650;0
+"  ";1446;"13º na Indenização Rescisão Maternidade                     ";1;"        		";260;" ";651;0
+"  ";1447;"Média 13º Salário Rescisão Maternidade                      ";1;"        		";260;" ";652;0
+"  ";1448;"Autônomo cooperado                                          ";2;"        		";260;" ";653;0
+"  ";1449;"Abonos Pagos Mês Anterior                                   ";1;"        		";260;" ";654;0
+"  ";1450;"Dif. Adic. sobre Abono Mês                                  ";1;"        	 ";260;" ";655;0
+"  ";1451;"Dif. Adic. sobre Abono Mês Seg.                             ";1;"        	 ";260;" ";656;0
+"  ";1456;"Desconto INSS Senat Fretes/Transportador                    ";2;"        		";260;" ";657;0
+"  ";1549;"Saldo de banco de horas anterior ao e-Social                ";2;"          ";260;" ";658;0
+"  ";1550;"Horas descontadas em banco de horas no mês                  ";2;"          ";260;" ";659;0
+"  ";1551;"Horas creditadas em banco de horas no mês                   ";2;"   			    ";260;" ";660;0
+"  ";1562;"Base de IRRF Férias s/ desconto                             ";1;"				      ";260;" ";661;0
+"  ";1563;"Valor do Frete - Incidência INSS                            ";2;"				      ";260;" ";662;0
+"  ";1564;"Valor do Frete - Incidência IRRF                            ";2;"				      ";260;" ";663;0
+"  ";1565;"Valor do Frete - Sem Incidência                             ";2;"				      ";260;" ";664;0
+"  ";1628;"Total de Médias em Valor 1ª Parc.                           ";1;"				      ";260;" ";665;0
+"  ";1629;"Total de Médias em Horas 1ª Parc.                           ";1;"				      ";260;" ";666;0
+"  ";1630;"ATS 13º Salário 1ª Parc.                                    ";1;"				      ";260;" ";667;0
+"  ";1631;"ATS 13. Salário sobre verbas 1ª Parc.                       ";1;"				      ";260;" ";668;0
+"  ";1632;"Periculosidade 13º Salário 1ª Parc.                         ";1;"				      ";260;" ";669;0
+"  ";1633;"Periculosidade 13º Salário sobre verbas 1ª Parc.            ";1;"				      ";260;" ";670;0
+"  ";1634;"Insalubridade 13º Salário 1ª Parc.                          ";1;"				      ";260;" ";671;0
+"  ";1635;"Insalubridade 13º Salário sobre verbas 1ª Parc.             ";1;"				      ";260;" ";672;0
+"  ";1636;"Adicional Cargo de Confiança 13º Salário 1ª Parc.           ";1;"				      ";260;" ";673;0
+"  ";1637;"Adicional Transferência 13º Salário 1ª Parc.                ";1;"				      ";260;" ";674;0
+"  ";1638;"ISS Retido                                                  ";2;"				      ";260;" ";675;0
+"  ";1639;"Total de Médias em Valor Maternidade 1ª Parc.               ";1;"        	 ";260;" ";676;0
+"  ";1640;"Total de Médias em Horas Maternidade 1ª Parc.               ";1;"        	 ";260;" ";677;0
+"  ";1641;"ATS 13º Salário Maternidade 1ª Parc.                        ";1;"        	 ";260;" ";678;0
+"  ";1642;"ATS 13º Salário sobre verbas Maternidade 1ª Parc.           ";1;"        	 ";260;" ";679;0
+"  ";1643;"Periculosidade 13º Salário Maternidade 1ª Parc.             ";1;"        	 ";260;" ";680;0
+"  ";1644;Periculosidade 13º Salário sobre verbas Maternidade 1ª Parc.;1;"        	 ";260;" ";681;0
+"  ";1645;"Insalubridade 13º Salário Maternidade 1ª Parc               ";1;"        	 ";260;" ";682;0
+"  ";1646;"Insalubridade 13º Salário sobre verbas Maternidade 1ª Parc. ";1;"        	 ";260;" ";683;0
+"  ";1647;Adicional Cargo de Confiança 13º Salário Maternidade 1ª Parc;1;"        	 ";260;" ";684;0
+"  ";1648;"Adicional Transferência 13º Salário Maternidade 1ª Parc.    ";1;"        	 ";260;" ";685;0
+"  ";1649;"Pagto Peric. Sobre Médias 13º 1ª Parc.                      ";2;"				      ";260;" ";686;0
+"  ";1650;"Pagto Insal. Sobre Médias 13º 1ª Parc.                      ";2;"				      ";260;" ";687;0
+"  ";1651;"Pagto Peric. Sobre Médias 13º Sal. Maternidade              ";2;"				      ";260;" ";688;0
+"  ";1652;"Pagto Insal. Sobre Médias 13º Sal. Maternidade              ";2;"				      ";260;" ";689;0
+"  ";1653;"Pagto Peric. Sobre Médias 13º Sal. Maternidade 1ª Parc.     ";2;"				      ";260;" ";690;0
+"  ";1654;"Pagto Insal. Sobre Médias 13º Sal. Maternidade 1ª Parc.     ";2;"				      ";260;" ";691;0
+"  ";1655;"13º integral pago antes de Dezembro                         ";2;"				      ";260;" ";692;0
+"  ";1656;Indenização por término da obra ou serviço da construção civ;2;"				      ";260;" ";693;0
+"  ";1658;"Contrapartida – Dif. Sal. a receber                         ";2;"				      ";260;" ";694;0
+"  ";1659;"'Dif. Sal a receber Mês. Ant.'                              ";2;"				      ";260;" ";695;0
+"  ";1660;"'Base de cálculo IRRF Dif. Mês Ant.'                        ";2;"				      ";260;" ";696;0
+"  ";1661;"Base dedutora INSS 13º                                      ";2;"				      ";260;" ";697;0
+"  ";1662;"Base Previdência Própria - Folha - RPPS                     ";2;"				      ";260;" ";698;0
+"  ";1663;"Base Previdência Própria - 13º - RPPS                       ";2;"				      ";260;" ";699;0
+"  ";1664;"Base Previdência Própria - Férias - RPPS                    ";2;"				      ";260;" ";700;0
+"  ";1665;"Previdência Própria Desconto - Férias - RPPS                ";2;"				      ";260;" ";701;0
+"  ";1666;"Baixa Provisão 14o Salário                                  ";2;"				      ";260;" ";702;0
+"  ";1667;"Baixa Adicionais Provisão 14o Salário                       ";2;"				      ";260;" ";703;0
+"  ";1668;"Baixa Antecipação 1a Parcela do 14o Salário                 ";2;"				      ";260;" ";704;0
+"  ";1669;"Baixa INSS Provisão 14o Salário                             ";2;"				      ";260;" ";705;0
+"  ";1670;"Baixa FGTS Provisão 14o Salário                             ";2;"				      ";260;" ";706;0
+"  ";1671;"Baixa PIS Provisão 14o Salário                              ";2;"				      ";260;" ";707;0
+"  ";1672;"Inss 13o Devolução                                          ";2;"          ";260;" ";708;0
+"  ";1673;"Base Inss 13o Devolução                                     ";2;"          ";260;" ";709;0
+"  ";1676;"FGTS 13o Devolução                                          ";2;"          ";260;" ";710;0
+"  ";1677;"Base FGTS 13o Devolução                                     ";2;"          ";260;" ";711;0
+"  ";1678;"Base Inss Acima 13o Devolução                               ";2;"          ";260;" ";712;0
+"  ";1679;"Base Pensão 13 Salário Devolução                            ";2;"          ";260;" ";713;0
+"  ";1680;"Periculosidade Férias Indenizadas                           ";1;"        	 ";260;" ";714;0
+"  ";1681;"Periculosidade Férias Proporcionais                         ";1;"        	 ";260;" ";715;0
+"  ";1682;"Periculosidade Férias sobre Aviso                           ";1;"        	 ";260;" ";716;0
+"  ";1683;"Periculosidade Aviso Prévio                                 ";1;"        	 ";260;" ";717;0
+"  ";1684;"Periculosidade 13. Indenizado                               ";1;"        	 ";260;" ";718;0
+"  ";1685;"Periculosidade 13. Aviso                                    ";1;"        	 ";260;" ";719;0
+"  ";1686;"Periculosidade s/ Média Férias Indenizadas                  ";1;"        	 ";260;" ";720;0
+"  ";1687;"Periculosidade s/ Média Férias Proporcionais                ";1;"        	 ";260;" ";721;0
+"  ";1688;"Periculosidade s/ Média Férias Aviso                        ";1;"        	 ";260;" ";722;0
+"  ";1689;"Periculosidade s/ Média Aviso                               ";1;"        	 ";260;" ";723;0
+"  ";1690;"Periculosidade s/ Média 13. Indenizado                      ";1;"        	 ";260;" ";724;0
+"  ";1691;"Periculosidade s/ Média 13. Aviso                           ";1;"        	 ";260;" ";725;0
+"  ";1692;"Insalubridade Férias Indenizadas                            ";1;"        	 ";260;" ";726;0
+"  ";1693;"Insalubridade Férias Proporcionais                          ";1;"        	 ";260;" ";727;0
+"  ";1694;"Insalubridade Férias sobre Aviso                            ";1;"        	 ";260;" ";728;0
+"  ";1695;"Insalubridade Aviso Prévio                                  ";1;"        	 ";260;" ";729;0
+"  ";1696;"Insalubridade 13. Indenizado                                ";1;"        	 ";260;" ";730;0
+"  ";1697;"Insalubridade 13. Aviso                                     ";1;"        	 ";260;" ";731;0
+"  ";1698;"Insalubridade s/ Média Férias Indenizadas                   ";1;"        	 ";260;" ";732;0
+"  ";1699;"Insalubridade s/ Média Férias Proporcionais                 ";1;"        	 ";260;" ";733;0
+"  ";1700;"Insalubridade s/ Média Férias sobre Aviso                   ";1;"        	 ";260;" ";734;0
+"  ";1701;"Insalubridade s/ Média Aviso                                ";1;"        	 ";260;" ";735;0
+"  ";1702;"Insalubridade s/ Média 13. Indenizado                       ";1;"        	 ";260;" ";736;0
+"  ";1703;"Insalubridade s/ Média 13. Aviso                            ";1;"        	 ";260;" ";737;0
+"  ";1704;"ATS Férias Indenizadas                                      ";1;"        	 ";260;" ";738;0
+"  ";1705;"ATS Férias Proporcionais                                    ";1;"        	 ";260;" ";739;0
+"  ";1706;"ATS Férias sobre Aviso                                      ";1;"        	 ";260;" ";740;0
+"  ";1707;"ATS Aviso Prévio                                            ";1;"        	 ";260;" ";741;0
+"  ";1708;"ATS 13. Indenizado                                          ";1;"        	 ";260;" ";742;0
+"  ";1709;"ATS 13. Aviso                                               ";1;"        	 ";260;" ";743;0
+"  ";1710;"Adic. Transferência Férias Indenizadas                      ";1;"        	 ";260;" ";744;0
+"  ";1711;"Adic. Transferência Férias Proporcionais                    ";1;"        	 ";260;" ";745;0
+"  ";1712;"Adic. Transferência Férias sobre Aviso                      ";1;"        	 ";260;" ";746;0
+"  ";1713;"Adic. Transferência Aviso Prévio                            ";1;"        	 ";260;" ";747;0
+"  ";1714;"Adic. Transferência 13. Indenizado                          ";1;"        	 ";260;" ";748;0
+"  ";1715;"Adic. Transferência 13. Aviso                               ";1;"        	 ";260;" ";749;0
+"  ";1716;"Adic. Confiança Férias Indenizadas                          ";1;"        	 ";260;" ";750;0
+"  ";1717;"Adic. Confiança Férias Proporcionais                        ";1;"        	 ";260;" ";751;0
+"  ";1718;"Adic. Confiança Férias sobre Aviso                          ";1;"        	 ";260;" ";752;0
+"  ";1719;"Adic. Confiança Aviso Prévio                                ";1;"        	 ";260;" ";753;0
+"  ";1720;"Adic. Confiança 13. Indenizado                              ";1;"        	 ";260;" ";754;0
+"  ";1721;"Adic. Confiança 13. Aviso                                   ";1;"        	 ";260;" ";755;0
+"  ";1722;"Informativa Dedutora do Abono Férias                        ";2;"          ";260;" ";756;0
+"  ";1723;"Informativa da Dedução INSS Base IR Férias                  ";2;"          ";260;" ";757;0
+"  ";1724;"Férias Antecipadas Intermitente (Desconto)                  ";2;"          ";260;" ";758;0
+"  ";1725;"13. Antecipado Intermitente (Desconto)                      ";2;"          ";260;" ";759;0
+"  ";1726;"Base Imposto de Renda negativa                              ";2;"          ";260;" ";760;0
+"  ";1727;"Base Imposto de Renda negativa MS                           ";2;"          ";260;" ";761;0
+"  ";1730;"Afastamento por acidente pago pela Previdência 13º          ";1;"				      ";260;" ";762;0
+"  ";1731;"Multa FGTS contrato Verde/Amarelo                           ";1;"				      ";260;" ";763;0
+"  ";1732;"Diferença 13o. - Maternidade                                ";1;"				      ";260;" ";764;0
+"  ";1733;"Diferença de 13o. negativa - Maternidade                    ";1;"				      ";260;" ";765;0
+"  ";1734;"INSS Folha Faixa 1                                          ";2;"				      ";260;" ";766;0
+"  ";1735;"INSS Folha Faixa 2                                          ";2;"				      ";260;" ";767;0
+"  ";1736;"INSS Folha Faixa 3                                          ";2;"				      ";260;" ";768;0
+"  ";1737;"INSS Folha Faixa 4                                          ";2;"				      ";260;" ";769;0
+"  ";1738;"INSS Férias Faixa 1                                         ";2;"				      ";260;" ";770;0
+"  ";1739;"INSS Férias Faixa 2                                         ";2;"				      ";260;" ";771;0
+"  ";1740;"INSS Férias Faixa 3                                         ";2;"				      ";260;" ";772;0
+"  ";1741;"INSS Férias Faixa 4                                         ";2;"				      ";260;" ";773;0
+"  ";1742;"INSS 13. Faixa 1                                            ";2;"				      ";260;" ";774;0
+"  ";1743;"INSS 13. Faixa 2                                            ";2;"				      ";260;" ";775;0
+"  ";1744;"INSS 13. Faixa 3                                            ";2;"				      ";260;" ";776;0
+"  ";1745;"INSS 13. Faixa 4                                            ";2;"				      ";260;" ";777;0
+"  ";1846;"Salário Base 13º                                            ";2;"				      ";260;" ";778;0
+"  ";1847;"Bs. INSS Aut. Out. Emp.                                     ";2;"				      ";260;" ";779;0
+"  ";1848;"Base Fgts 13 - Afast Militar                                ";2;"				      ";260;" ";780;0
+"  ";1849;"Base Fgts 13 Resc. - Afast Militar                          ";2;"				      ";260;" ";781;0
+"  ";1850;"Devolução redução salarial                                  ";2;"				      ";260;" ";782;0
+"  ";1851;"Benefício BEm                                               ";2;"				      ";260;" ";783;0
+"  ";1852;"Ajuda compensatória Aposentados                             ";2;"				      ";260;" ";784;0
+"  ";1853;"Indenização garantia provisória MP 936/2020                 ";2;"				      ";260;" ";785;0
+"  ";1854;"Baixa antecipação 1ª parcela do 13º Salário Resc.           ";2;"				      ";260;" ";786;0
+"  ";1855;"Desconto insalubridade sobre verbas                         ";2;"				      ";260;" ";787;0
+"  ";1856;"Desc. 13º. na 2ª. Parcela - Reintegração                    ";2;"				      ";260;" ";788;0
+"  ";1857;"Margem Consignável (Empréstimo Consignado)                  ";2;"				      ";260;" ";789;0
+"  ";1858;"Desconto férias antecipadas (MP 1.046/2021/Lei 14.457/2022) ";2;"				      ";260;" ";790;0
+"  ";1859;"Desconto abono antecipado (MP 1.046/2021/Lei 14.457/2022)   ";2;"				      ";260;" ";791;0
+"  ";1860;"Base INSS Férias Mês Seguinte Outras Empresas               ";2;"				      ";260;" ";792;0
+"  ";1861;"INSS Férias Mês Seguinte Outras Empresas                    ";2;"				      ";260;" ";793;0
+"  ";1862;"Valor Assist. Med. Titular                                  ";2;"				      ";260;" ";794;0
+"  ";1863;"Valor Assist. Med. Dependente                               ";2;"				      ";260;" ";795;0
+"  ";1864;"Valor Assist. Med. Agregado                                 ";2;"				      ";260;" ";796;0
+"  ";1865;"Valor Assist. Odo. Titular                                  ";2;"				      ";260;" ";797;0
+"  ";1866;"Valor Assist. Odo. Dependente                               ";2;"				      ";260;" ";798;0
+"  ";1867;"Valor Assist. Odo. Agregado                                 ";2;"				      ";260;" ";799;0
+"  ";1868;"Valor Vale Refeição                                         ";2;"				      ";260;" ";800;0
+"  ";1869;"Desconto periculosidade sobre verbas                        ";2;"				      ";260;" ";801;0
+"  ";1870;"Informativo dedução Base INSS Férias                        ";2;"				      ";260;" ";802;0
+"  ";1871;"Informativo dedução INSS Férias                             ";2;"				      ";260;" ";803;0
+"  ";1872;"Informativo dedução Base FGTS Férias                        ";2;"				      ";260;" ";804;0
+"  ";1873;"Periculosidade sem incidências                              ";2;"				      ";260;" ";805;0
+"  ";1874;"Insalubridade sem incidências                               ";2;"				      ";260;" ";806;0
+"  ";1875;"Adic. Tempo Serviço sem incidências                         ";2;"				      ";260;" ";807;0
+"  ";1876;"Adic. Transferência sem incidências                         ";2;"				      ";260;" ";808;0
+"  ";1877;"Adic. Confiança sem incidências                             ";2;"				      ";260;" ";809;0
+"  ";1878;"Base dedutora maternidade 13º                               ";2;"				      ";260;" ";810;0
+"  ";1879;"Dedução salário família                                     ";2;"				      ";260;" ";811;0
+"  ";1880;"Indenização contrato determinado                            ";2;"				      ";260;" ";812;0
+"  ";1881;"Ministro de confissão religiosa                             ";2;"				      ";260;" ";813;0
+"  ";1882;"Dedução Base FGTS 13o Salario Ferias                        ";2;"				      ";260;" ";814;0
+"  ";1883;"Base FGTS 13o Acidente de Trabalho                          ";2;"				      ";260;" ";815;0
+"  ";1884;"Faltas descontadas no adiantamento                          ";2;"				      ";260;" ";816;0
+"  ";1887;"Base FGTS rescisão sobre aviso                              ";2;"				      ";260;" ";817;0
+"  ";1890;"1/3 Abono Pago Mes Anterior                                 ";2;"				      ";260;" ";818;0
+"  ";1891;"Informativo dedução base INSS Ferias - Incid = 91           ";2;"				      ";260;" ";819;0
+"  ";1892;"Informativo dedução base INSS Ferias - Incid = 95           ";2;"				      ";260;" ";820;0
+"  ";1893;"Informativo dedução IRRF Ferias                             ";2;"				      ";260;" ";821;0
+"  ";1894;"Base médias auxílio maternidade                             ";2;"				      ";260;" ";822;0
+"  ";1896;"Desconto Vale Transporte Rescisão                           ";2;"          ";260;" ";823;0
+"  ";1897;"Desconto Vale Refeição Rescisão                             ";2;"          ";260;" ";824;0
+"  ";1898;"Desconto Vale Alimentação Rescisão                          ";2;"          ";260;" ";825;0
+"  ";1899;"Desconto acima do teto na rescisão                          ";2;"          ";260;" ";826;0
+"  ";1901;"Pagamento multa convocação                                  ";2;"          ";260;" ";827;0
+"  ";1902;"Desconto multa convocação                                   ";2;"          ";260;" ";828;0
+"  ";1903;"Informativo dedução base INSS Férias Mês Seg.               ";2;"          ";260;" ";829;0
+"  ";1904;"Base dedutora INSS 13º rescisão                             ";2;"          ";260;" ";830;0
+"  ";1905;"Base INSS sem Licença Maternidade                           ";2;"          ";260;" ";831;0
+"  ";1906;"ATS Maternidade Adoção                                      ";2;"          ";260;" ";832;0
+"  ";1907;"Insalubridade Maternidade Adoção                            ";2;"          ";260;" ";833;0
+"  ";1908;"Periculosidade Maternidade Adoção                           ";2;"         	";260;" ";834;0
+"  ";1909;"Adic. Cargo Confiança Maternidade Adoção                    ";2;"         	";260;" ";835;0
+"  ";1910;"Adic. Transferencia Maternidade Adoção                      ";2;"         	";260;" ";836;0
+"  ";1913;"Base IR Folha calculado no outro modelo de tributação       ";2;"				      ";260;" ";837;0
+"  ";1914;"IR Folha calculado no outro modelo de tributação            ";2;"				      ";260;" ";838;0
+"  ";1915;"Base IR Férias calculado no outro modelo de tributação      ";2;"				      ";260;" ";839;0
+"  ";1916;"IR Férias calculado no outro modelo de tributação           ";2;"				      ";260;" ";840;0
+"  ";1917;"Base IR 13º calculado no outro modelo de tributação         ";2;"				      ";260;" ";841;0
+"  ";1918;"IR 13º calculado no outro modelo de tributação              ";2;"				      ";260;" ";842;0
+"  ";1919;Base IR adiantamento calculado no outro modelo de tributação;2;"				      ";260;" ";843;0
+"  ";1920;"IR adiantamento calculado no outro modelo de tributação     ";2;"				      ";260;" ";844;0
+"  ";1921;"Dedução modelo simplificado Folha                           ";2;"				      ";260;" ";845;0
+"  ";1922;"Dedução modelo simplificado Férias                          ";2;"				      ";260;" ";846;0
+"  ";1923;"Dedução modelo simplificado 13º Salário                     ";2;"				      ";260;" ";847;0
+"  ";1924;"Dedução modelo simplificado Adiantamento                    ";2;"				      ";260;" ";848;0
+"  ";1925;"ATS 13º Lic. Adoção 1ª Parc.                                ";2;"        	 ";260;" ";849;0
+"  ";1926;"ATS 13º Salário sobre verbas Lic. Adoção 1ª Parc.           ";2;"        	 ";260;" ";850;0
+"  ";1927;"Periculosidade 13º Lic. Adoção 1ª Parc.                     ";2;"        	 ";260;" ";851;0
+"  ";1928;Periculosidade 13º Salário sobre verbas Lic. Adoção 1ª Parc.;2;"        	 ";260;" ";852;0
+"  ";1929;"Periculosidade Sobre Médias 13º Lic. Adoção 1ª Parc.        ";2;"				      ";260;" ";853;0
+"  ";1930;"Insalubridade 13º Lic. Adoção 1ª Parc.                      ";2;"        	 ";260;" ";854;0
+"  ";1931;"Insalubridade 13º Salário sobre verbas Lic. Adoção 1ª Parc. ";2;"        	 ";260;" ";855;0
+"  ";1932;"Insalubridade Sobre Médias 13º Lic. Adoção 1ª Parc.         ";2;"				      ";260;" ";856;0
+"  ";1933;"Adicional Cargo de Confiança 13º Lic. Adoção 1ª Parc.       ";2;"        	 ";260;" ";857;0
+"  ";1934;"Adicional Transferência 13º Lic. Adoção 1ª Parc.            ";2;"        	 ";260;" ";858;0
+"  ";1935;"Total de Médias em Valor Lic. Adoção 1ª Parc.               ";2;"        	 ";260;" ";859;0
+"  ";1936;"Total de Médias em Horas Lic. Adoção 1ª Parc.               ";2;"        	 ";260;" ";860;0
+"  ";1937;"ATS 13º Lic. Adoção                                         ";2;"          ";260;" ";861;0
+"  ";1938;"ATS 13º Salário sobre verbas Lic. Adoção                    ";2;"          ";260;" ";862;0
+"  ";1939;"Periculosidade 13º Lic. Adoção                              ";2;"          ";260;" ";863;0
+"  ";1940;"Periculosidade 13º Salário sobre verbas Lic. Adoção         ";2;"          ";260;" ";864;0
+"  ";1941;"Periculosidade Sobre Médias 13º Lic. Adoção                 ";2;"				      ";260;" ";865;0
+"  ";1942;"Insalubridade 13º Lic. Adoção                               ";2;"         	";260;" ";866;0
+"  ";1943;"Insalubridade 13º Salário sobre verbas Lic. Adoção          ";2;"          ";260;" ";867;0
+"  ";1944;"Insalubridade Sobre Médias 13º Lic. Adoção                  ";2;"				      ";260;" ";868;0
+"  ";1945;"Adicional Cargo de Confiança 13º Lic. Adoção                ";2;"         	";260;" ";869;0
+"  ";1946;"Adicional Transferência 13º Lic. Adoção                     ";2;"        		";260;" ";870;0
+"  ";1947;"Total de Médias em Valor Lic. Adoção                        ";2;"				      ";260;" ";871;0
+"  ";1948;"Total de Médias em Horas Lic. Adoção                        ";2;"				      ";260;" ";872;0
+"  ";1949;"13º na Indenização Rescisão Lic. Adoção                     ";2;"        		";260;" ";873;0
+"  ";1950;"Deduções modelo completo IR Folha no período anterior       ";2;"        		";260;" ";874;0
+"  ";1951;"Deduções não realizadas outros vínculos - IR Simplificado   ";2;"          ";260;" ";875;0
+"  ";1952;"Média 13º Salário Rescisão Lic. Adoção                      ";2;"          ";260;" ";876;0
+"  ";1953;"1ª Parc. 13º Sal. Lic. Adoção                               ";2;"          ";260;" ";877;0
+"  ";1954;"Parcela Final 13º Lic. Adoção                               ";2;"          ";260;" ";878;0
+"  ";1955;"Base FGTS - Funcionário público                             ";2;"          ";260;" ";879;0
+"  ";1956;"Base FGTS 13º - Funcionário público                         ";2;"          ";260;" ";880;0
+"  ";1957;"Média de Férias em Dobro - Horas                            ";2;"          ";260;" ";881;0
+"  ";1958;"Média de Férias em Dobro - Valor                            ";2;"          ";260;" ";882;0
+"  ";1959;"Média de Férias em Dobro Rescisão                           ";2;"          ";260;" ";883;0
+"  ";1960;"Base Informativa FGTS                                       ";2;"          ";260;" ";884;0
+"  ";1961;Pensão 13º. 1ª Parc - Dedução da Base do IR 2ª Parc. eSocial;2;"          ";260;" ";885;0
+"  ";1962;"FGTS sobre o líquido 13º- Base Provento                     ";2;"          ";260;" ";886;0
+"  ";1963;"FGTS sobre o líquido 13º- Base Desconto                     ";2;"          ";260;" ";887;0
+"  ";1964;"Baixa antecipação 1ª parcela do 13º Transf.                 ";2;"          ";260;" ";888;0
+"  ";1966;"Base FGTS Acidente de Trabalho Mês Anterior                 ";2;"          ";260;" ";889;0
+"  ";1969;"Informativo dedução base PIS Férias                         ";2;"          ";260;" ";890;0
+"  ";1970;"Informativo dedução base PIS Férias - Incid = 91            ";2;"          ";260;" ";891;0
+"  ";1971;"Prov. eConsignado Férias                                    ";2;"          ";260;" ";892;0
+"  ";1972;"Prov. eConsignado Férias Mês Seguinte                       ";2;"          ";260;" ";893;0
+"  ";1973;"eConsignado provisionado nas Férias                         ";2;"          ";260;" ";894;0
+"  ";1974;"Prov. eConsignado Adiantamento                              ";2;"          ";260;" ";895;0
+"  ";1975;"eConsignado provisionado no Adiantamento                    ";2;"          ";260;" ";896;0
+"  ";1976;"Contabilização da provisão do eConsignado - Férias          ";2;"          ";260;" ";897;0
+"  ";1977;"Contabilização da provisão do eConsignado - ADI             ";2;"          ";260;" ";898;0
+"  ";1978;"Base Informativa Férias Antecipadas Intermitente            ";2;"          ";260;" ";899;0
+"  ";1979;"Dev. eConsignado Férias                                     ";2;"          ";260;" ";900;0
+"  ";1982;"Redução IRRF Folha                                          ";2;"          ";260;" ";901;0
+"  ";1983;"Redução IRRF Férias                                         ";2;"          ";260;" ";902;0
+"  ";1984;"Redução IRRF 13º                                            ";2;"          ";260;" ";903;0
+"  ";1985;"Redução IRRF Adiantamento                                   ";2;"          ";260;" ";904;0
+"  ";1986;"Informativa Dedutora Diferença de Férias                    ";2;"				      ";260;" ";905;0
+"  ";1987;"Informativa Dedutora Abono PIS nas Férias                   ";2;"				      ";260;" ";906;0
